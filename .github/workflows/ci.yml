@@ -126,7 +126,7 @@ jobs:
             FE_IMAGE=${{ needs.build-and-push-docker.outputs.image }}
 
             echo "Logging in to GHCR..."
-            echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+            echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
             echo "Pulling image..."
             docker pull ${FE_IMAGE}
