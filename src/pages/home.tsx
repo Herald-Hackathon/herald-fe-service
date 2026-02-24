@@ -39,11 +39,9 @@ function saveLayoutsToStorage(layouts: ResponsiveLayouts) {
 
 export default function HomePage() {
 	const { width, containerRef, mounted } = useContainerWidth();
-	const [layouts, setLayouts] = useState<ResponsiveLayouts>(defaultLayouts);
-
-	useEffect(() => {
-		setLayouts(loadLayoutsFromStorage());
-	}, []);
+	const [layouts, setLayouts] = useState<ResponsiveLayouts>(
+		loadLayoutsFromStorage,
+	);
 
 	useEffect(() => {
 		const handleResetLayout = () => {
