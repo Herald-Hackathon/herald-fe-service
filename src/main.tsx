@@ -9,23 +9,23 @@ import { queryClient } from "./lib/queryClient";
 import { initAppKit, wagmiConfig } from "./lib/appkit";
 
 async function bootstrap() {
-  try {
-    await initAppKit();
-  } catch (error) {
-    console.error("Failed to initialize AppKit:", error);
-  }
+	try {
+		await initAppKit();
+	} catch (error) {
+		console.error("Failed to initialize AppKit:", error);
+	}
 
-  createRoot(document.getElementById("root")!).render(
-    <WagmiProvider config={wagmiConfig}>
-      <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-          <StrictMode>
-            <App />
-          </StrictMode>
-        </BrowserRouter>
-      </QueryClientProvider>
-    </WagmiProvider>,
-  );
+	createRoot(document.getElementById("root")!).render(
+		<WagmiProvider config={wagmiConfig}>
+			<QueryClientProvider client={queryClient}>
+				<BrowserRouter>
+					<StrictMode>
+						<App />
+					</StrictMode>
+				</BrowserRouter>
+			</QueryClientProvider>
+		</WagmiProvider>,
+	);
 }
 
 bootstrap();

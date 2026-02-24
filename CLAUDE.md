@@ -16,6 +16,7 @@ No test suite is configured. Linting is done via Biome (not ESLint).
 ## Environment Variables
 
 Copy `.env.example` to `.env.local`:
+
 - `VITE_REOWN_PROJECT_ID` — required for AppKit/wallet initialization
 - `VITE_API_BASE_URL` — optional, defaults to `/api`
 
@@ -26,12 +27,14 @@ Herald AI is a **Hedera-focused leveraged trading platform** — a dashboard whe
 ### Routing
 
 Two routes in [src/App.tsx](src/App.tsx) (React Router v7):
+
 - `/` → `HomePage` — main trading dashboard
 - `*` → `HeraldPage` — landing/fallback page
 
 ### State Management
 
 Three Zustand stores in [src/stores/](src/stores/):
+
 - `tradingStore` — selected pair, leverage direction, chart timeframe
 - `priceStore` — real-time prices and candles (populated by WebSocket)
 - `uiStore` — placeholder for future UI state
@@ -51,6 +54,7 @@ Server state (API data) is managed by **TanStack React Query** with 30s stale ti
 ### API Layer
 
 Centralized in [src/services/api/](src/services/api/):
+
 - `core/http-client.ts` — Axios instance (15s timeout, interceptors)
 - `core/request.ts` — typed `get`, `post`, `put`, `del` helpers
 - `endpoints/gecko-terminal.ts` — fetches OHLCV from GeckoTerminal
@@ -61,6 +65,7 @@ WebSocket client in [src/services/ws/WebSocketClient.ts](src/services/ws/WebSock
 ### Wallet Integration
 
 Configured in [src/lib/appkit.ts](src/lib/appkit.ts) via `@reown/appkit`:
+
 - EVM adapter: `@reown/appkit-adapter-wagmi`
 - Hedera native adapter: `@hashgraph/hedera-wallet-connect`
 - Networks: Hedera Mainnet (chain 295), Testnet (chain 296)
