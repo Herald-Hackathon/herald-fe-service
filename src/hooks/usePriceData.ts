@@ -1,20 +1,20 @@
 import { useQuery } from "@tanstack/react-query";
-import { POOL_ADDRESSES } from "@/constants/pools";
-import { fetchOhlcv } from "@/services/api/endpoints/gecko-terminal";
+import { POOL_IDS } from "@/constants/pools";
+import { fetchOhlcv } from "@/services/api/endpoints/saucerswap";
 import { useTradingStore } from "@/stores/tradingStore";
 import type { PriceData } from "@/types";
 
 export function usePriceData() {
 	const { selectedPair } = useTradingStore();
-	const poolAddress = POOL_ADDRESSES[selectedPair.id];
+	const poolId = POOL_IDS[selectedPair.id];
 
 	return useQuery<PriceData>({
 		queryKey: ["priceData", selectedPair.id],
 		queryFn: async () => {
-			if (!poolAddress)
-				throw new Error(`No pool address for ${selectedPair.id}`);
+			if (poolId == null)
+				throw new Error(`No pool ID for ${selectedPair.id}`);
 
-			const candles = await fetchOhlcv(poolAddress, "1h", 24);
+			const candles = await fetchOhlcv(poolId, "1h", 24);
 
 			if (candles.length === 0) {
 				throw new Error("No candle data available");
@@ -40,8 +40,8 @@ export function usePriceData() {
 				timestamp: Date.now(),
 			};
 		},
-		enabled: !!poolAddress,
-		staleTime: 15_000,
-		refetchInterval: 30_000,
+		enabled: poolId != null,
+		staleTime: 5 * 60_000,
+		refetchInterval: 10 * 60_000,
 	});
 }
