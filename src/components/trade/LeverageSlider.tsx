@@ -25,7 +25,7 @@ export default function LeverageSlider({
 	const { data } = useGetAllReserve();
 
 	const maxLeverage = useMemo<number>(() => {
-		if (data?.reserves.length === 0 || !data) {
+		if (!data || !data?.reserves || data.reserves.length === 0) {
 			return 1;
 		}
 

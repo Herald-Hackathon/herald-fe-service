@@ -47,9 +47,9 @@ export default function Slider({
 			{presets && (
 				<div className="px-2.5">
 					<div className="w-full relative">
-						{presets.map((preset) => (
+						{presets.map((preset, idx) => (
 							<button
-								key={preset}
+								key={idx}
 								type="button"
 								onClick={() => onChange(preset)}
 								className={cn(
