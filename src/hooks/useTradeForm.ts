@@ -16,7 +16,7 @@ export function useTradeForm() {
 
 	const [depositToken, setDepositToken] = useState<Token>(TOKENS.USDC);
 	const [depositAmount, setDepositAmount] = useState("");
-	const [leverage, setLeverage] = useState(5);
+	const [leverage, setLeverage] = useState(1);
 	const [direction, setDirection] = useState<TradeDirection>("long");
 
 	const entryPrice = priceData?.price ?? 0;

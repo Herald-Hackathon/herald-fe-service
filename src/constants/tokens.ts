@@ -17,4 +17,20 @@ export const TOKENS: Record<string, Token> = {
 	},
 };
 
-export const DEPOSIT_TOKENS = [TOKENS.USDC];
+export const DEPOSIT_TOKENS = [TOKENS.USDC, TOKENS.HBAR];
+
+export const SYMBOL_TOKENS_RESERVE = {
+	USDC: "USDC",
+	XSAUCE: "XSAUCE",
+	KARATE: "KARATE",
+	HBARX: "HBARX",
+	SAUCE: "SAUCE",
+	WHBAR: "WHBAR",
+};
+
+export const TOKEN_TO_TOKEN_RESERVE = {
+	[TOKENS.HBAR.symbol]: SYMBOL_TOKENS_RESERVE.WHBAR,
+	[TOKENS.USDC.symbol]: SYMBOL_TOKENS_RESERVE.USDC,
+};
+
+export type SymbolTokenType = keyof typeof SYMBOL_TOKENS_RESERVE;

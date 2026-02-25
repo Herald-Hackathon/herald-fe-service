@@ -43,6 +43,7 @@ export default function TradePanel() {
 
 				<LeverageSlider
 					value={leverage}
+					depositToken={depositToken}
 					onChange={setLeverage}
 					direction={direction}
 				/>

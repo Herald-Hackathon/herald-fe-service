@@ -1,7 +1,7 @@
 import type { ChartPeriod, ChartTimeframe, FeeConfig } from "@/types";
 
 export const LEVERAGE_PRESETS = [0, 2, 4, 6, 8, 10];
-export const LEVERAGE_MIN = 0;
+export const LEVERAGE_MIN = 1;
 export const LEVERAGE_MAX = 10;
 export const LEVERAGE_STEP = 0.1;
 

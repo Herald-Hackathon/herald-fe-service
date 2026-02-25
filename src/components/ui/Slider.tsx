@@ -25,7 +25,7 @@ export default function Slider({
 	const trackColor = color === "green" ? "var(--green)" : "var(--red)";
 
 	return (
-		<div className={cn("space-y-2", className)}>
+		<div className={cn("space-y-2 mb-11", className)}>
 			<div className="relative">
 				<input
 					type="range"
@@ -34,7 +34,10 @@ export default function Slider({
 					step={step}
 					value={value}
 					onChange={(e) => onChange(Number(e.target.value))}
-					className="w-full h-1.5 rounded-full appearance-none cursor-pointer outline-none"
+					className={cn(
+						"w-full h-2.5 rounded-full appearance-none cursor-pointer outline-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:bg-(--bg-tertiary) [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-(--green)",
+						color === "red" && "[&::-webkit-slider-thumb]:border-(--red)",
+					)}
 					style={{
 						background: `linear-gradient(to right, ${trackColor} 0%, ${trackColor} ${percent}%, var(--border) ${percent}%, var(--border) 100%)`,
 					}}
@@ -42,22 +45,27 @@ export default function Slider({
 			</div>
 
 			{presets && (
-				<div className="flex justify-between">
-					{presets.map((preset) => (
-						<button
-							key={preset}
-							type="button"
-							onClick={() => onChange(preset)}
-							className={cn(
-								"text-xs px-1 py-0.5 rounded transition-colors cursor-pointer",
-								value === preset
-									? "text-(--text-primary)"
-									: "text-(--text-secondary) hover:text-(--text-primary)",
-							)}
-						>
-							{preset === 0 ? "0" : `${preset}x`}
-						</button>
-					))}
+				<div className="px-2.5">
+					<div className="w-full relative">
+						{presets.map((preset) => (
+							<button
+								key={preset}
+								type="button"
+								onClick={() => onChange(preset)}
+								className={cn(
+									"text-xs px-1 py-0.5 rounded absolute -translate-x-1/2 transition-colors cursor-pointer ",
+									value === preset
+										? "text-(--text-primary)"
+										: "text-(--text-secondary) hover:text-(--text-primary)",
+								)}
+								style={{
+									left: `${((preset - min) / (max - min)) * 100}%`,
+								}}
+							>
+								{preset === 0 ? "0" : `${preset}x`}
+							</button>
+						))}
+					</div>
 				</div>
 			)}
 		</div>
