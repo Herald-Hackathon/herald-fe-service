@@ -12,7 +12,7 @@ export default function ChartContainer() {
 		isError,
 		error,
 	} = useOhlcv({
-		pollingInterval: 30_000,
+		pollingInterval: 10 * 60_000,
 	});
 
 	return (
