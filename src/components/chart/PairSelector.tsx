@@ -29,9 +29,18 @@ export default function PairSelector() {
 					"hover:bg-(--bg-primary) transition-colors",
 				)}
 			>
-				<span className="w-6 h-6 rounded-full bg-(--green) flex items-center justify-center text-white text-[10px] font-bold">
-					{selectedPair.baseToken.symbol[0]}
-				</span>
+				<div className="flex items-center -space-x-1">
+					<img
+						src={selectedPair.baseToken.logoUrl}
+						alt={selectedPair.baseToken.symbol}
+						className="w-6 h-6 rounded-full z-0"
+					/>
+					<img
+						src={selectedPair.quoteToken.logoUrl}
+						alt={selectedPair.quoteToken.symbol}
+						className="w-6 h-6 rounded-full"
+					/>
+				</div>
 				<span>{selectedPair.id}</span>
 				<ChevronDown
 					size={14}
@@ -40,29 +49,61 @@ export default function PairSelector() {
 			</button>
 
 			{isOpen && (
-				<div className="absolute z-50 mt-1 w-48 rounded-lg border border-(--border) bg-(--bg-secondary) py-1 shadow-lg">
-					{TRADING_PAIRS.map((pair) => (
-						<button
-							type="button"
-							key={pair.id}
-							onClick={() => {
-								setSelectedPair(pair);
-								setIsOpen(false);
-							}}
-							className={cn(
-								"w-full px-3 py-2 text-left text-sm transition-colors cursor-pointer flex items-center gap-2",
-								"hover:bg-(--bg-tertiary)",
-								pair.id === selectedPair.id
-									? "text-(--accent)"
-									: "text-(--text-primary)",
-							)}
-						>
-							<span className="w-5 h-5 rounded-full bg-(--green) flex items-center justify-center text-white text-[9px] font-bold">
-								{pair.baseToken.symbol[0]}
-							</span>
-							{pair.id}
-						</button>
-					))}
+				<div className="absolute z-50 mt-1 w-full rounded-lg border border-(--border) bg-(--bg-secondary) py-1 shadow-lg">
+					{TRADING_PAIRS.map((pair) => {
+						const isDisabled = pair.isComingSoon;
+						const isActive = pair.id === selectedPair.id && !isDisabled;
+
+						return (
+							<button
+								type="button"
+								key={pair.id}
+								onClick={() => {
+									if (!isDisabled) {
+										setSelectedPair(pair);
+										setIsOpen(false);
+									}
+								}}
+								disabled={isDisabled}
+								className={cn(
+									"w-full px-2 py-3 text-left text-sm transition-colors flex items-center gap-3",
+									!isDisabled && "cursor-pointer hover:bg-(--bg-tertiary)",
+									isActive && "bg-(--bg-tertiary)",
+									isDisabled && "opacity-70 cursor-not-allowed",
+								)}
+							>
+								<div className="flex items-center -space-x-1 shrink-0">
+									<img
+										src={pair.baseToken.logoUrl}
+										alt={pair.baseToken.symbol}
+										className="size-6 rounded-full z-0"
+									/>
+									<img
+										src={pair.quoteToken.logoUrl}
+										alt={pair.quoteToken.symbol}
+										className="size-6 rounded-full"
+									/>
+								</div>
+								<div className="flex-1 min-w-0">
+									<div
+										className={cn(
+											"font-medium",
+											isDisabled
+												? "text-(--text-secondary)"
+												: "text-(--text-primary)",
+										)}
+									>
+										{pair.id}
+									</div>
+									{isDisabled && (
+										<div className="text-xs text-(--text-secondary)">
+											Coming Soon
+										</div>
+									)}
+								</div>
+							</button>
+						);
+					})}
 				</div>
 			)}
 		</div>

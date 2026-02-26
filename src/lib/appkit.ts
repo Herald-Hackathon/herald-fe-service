@@ -1,9 +1,12 @@
 import { createAppKit } from "@reown/appkit/react";
 import { WagmiAdapter } from "@reown/appkit-adapter-wagmi";
-import { hederaTestnet, type AppKitNetwork } from "@reown/appkit/networks";
-import { ALL_HEDERA_NETWORKS } from "@/constants/hedera";
+import { hederaTestnet, hedera } from "@reown/appkit/networks";
 
 const projectId = import.meta.env.VITE_REOWN_PROJECT_ID;
+
+const isMainnet = import.meta.env.VITE_HEDERA_NETWORK === "mainnet";
+
+const network = isMainnet ? hedera : hederaTestnet;
 
 if (!projectId) {
 	throw new Error(
@@ -19,7 +22,7 @@ const metadata = {
 };
 
 const wagmiAdapter = new WagmiAdapter({
-	networks: [hederaTestnet],
+	networks: [network],
 	projectId,
 });
 
@@ -30,7 +33,7 @@ export function initAppKit() {
 		adapters: [wagmiAdapter],
 		projectId,
 		metadata,
-		networks: [hederaTestnet],
+		networks: [network],
 		themeMode: "dark",
 		features: {
 			analytics: false,

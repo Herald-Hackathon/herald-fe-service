@@ -29,6 +29,7 @@ export interface TradePair {
 	quoteToken: Token;
 	maxLeverage: number;
 	minDeposit: number;
+	isComingSoon?: boolean;
 }
 
 export interface PriceData {
