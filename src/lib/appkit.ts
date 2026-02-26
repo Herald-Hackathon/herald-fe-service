@@ -1,13 +1,7 @@
 import { createAppKit } from "@reown/appkit/react";
 import { WagmiAdapter } from "@reown/appkit-adapter-wagmi";
-import type { AppKitNetwork } from "@reown/appkit/networks";
+import { hederaTestnet, type AppKitNetwork } from "@reown/appkit/networks";
 import { ALL_HEDERA_NETWORKS } from "@/constants/hedera";
-import { EthersAdapter } from "@reown/appkit-adapter-ethers";
-import {
-	HederaAdapter,
-	HederaProvider,
-} from "@hashgraph/hedera-wallet-connect";
-import type UniversalProvider from "@walletconnect/universal-provider";
 
 const projectId = import.meta.env.VITE_REOWN_PROJECT_ID;
 
@@ -24,22 +18,8 @@ const metadata = {
 	icons: [`${window.location.origin}/favicon.png`],
 };
 
-const hederaAdapter = new HederaAdapter({
-	networks: ALL_HEDERA_NETWORKS,
-	projectId,
-	namespace: "eip155",
-});
-
-const etherAdapter = new EthersAdapter();
-
-const universalProvider = (await HederaProvider.init({
-	projectId,
-	metadata,
-})) as unknown as UniversalProvider;
-
-// WagmiAdapter: handles MetaMask browser extension (injected/EIP-6963) + WalletConnect for EVM
 const wagmiAdapter = new WagmiAdapter({
-	networks: ALL_HEDERA_NETWORKS as [AppKitNetwork, ...AppKitNetwork[]],
+	networks: [hederaTestnet],
 	projectId,
 });
 
@@ -47,12 +27,10 @@ export const wagmiConfig = wagmiAdapter.wagmiConfig;
 
 export function initAppKit() {
 	createAppKit({
-		adapters: [etherAdapter, hederaAdapter, wagmiAdapter],
-		//@ts-expect-error expected type error
-		universalProvider,
+		adapters: [wagmiAdapter],
 		projectId,
 		metadata,
-		networks: ALL_HEDERA_NETWORKS as [AppKitNetwork, ...AppKitNetwork[]],
+		networks: [hederaTestnet],
 		themeMode: "dark",
 		features: {
 			analytics: false,
