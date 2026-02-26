@@ -9,6 +9,22 @@ export const TRADING_PAIRS: TradePair[] = [
 		maxLeverage: 10,
 		minDeposit: 10,
 	},
+	{
+		id: "HBARX-HBAR",
+		baseToken: TOKENS.HBARX,
+		quoteToken: TOKENS.HBAR,
+		maxLeverage: 10,
+		minDeposit: 10,
+		isComingSoon: true,
+	},
+	{
+		id: "HBARX-WETH",
+		baseToken: TOKENS.HBARX,
+		quoteToken: TOKENS.WETH,
+		maxLeverage: 10,
+		minDeposit: 10,
+		isComingSoon: true,
+	},
 ];
 
 export const DEFAULT_PAIR = TRADING_PAIRS[0];
