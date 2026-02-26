@@ -66,9 +66,8 @@ export default function PairSelector() {
 								}}
 								disabled={isDisabled}
 								className={cn(
-									"w-full px-2 py-3 text-left text-sm transition-colors flex items-center gap-3",
+									"w-full px-2 py-3 text-left text-sm transition-colors text-(--text-primary) flex items-center gap-3",
 									!isDisabled && "cursor-pointer hover:bg-(--bg-tertiary)",
-									isActive && "bg-(--bg-tertiary)",
 									isDisabled && "opacity-70 cursor-not-allowed",
 								)}
 							>
@@ -91,12 +90,13 @@ export default function PairSelector() {
 											isDisabled
 												? "text-(--text-secondary)"
 												: "text-(--text-primary)",
+											isActive && "text-(--accent)",
 										)}
 									>
 										{pair.id}
 									</div>
 									{isDisabled && (
-										<div className="text-xs text-(--text-secondary)">
+										<div className="text-xs italic text-(--text-secondary)">
 											Coming Soon
 										</div>
 									)}
