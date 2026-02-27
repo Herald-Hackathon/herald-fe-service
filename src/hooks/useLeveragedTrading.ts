@@ -58,7 +58,7 @@ export function useLeveragedTrading() {
 
 		const marginAmountParsed = parseUnits(
 			marginAmount.toString(),
-			8, // USDC decimals
+			6, // USDC decimals
 		);
 
 		const leverageMultiplierParsed = BigInt(leverageMultiplier);
