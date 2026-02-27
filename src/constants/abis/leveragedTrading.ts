@@ -108,6 +108,11 @@ export const LEVERAGED_TRADING_ABI = [
 		"type": "error"
 	},
 	{
+		"inputs": [],
+		"name": "InvalidPositionType",
+		"type": "error"
+	},
+	{
 		"inputs": [
 			{
 				"internalType": "string",
@@ -159,11 +164,6 @@ export const LEVERAGED_TRADING_ABI = [
 			}
 		],
 		"name": "OwnableUnauthorizedAccount",
-		"type": "error"
-	},
-	{
-		"inputs": [],
-		"name": "PositionAlreadyExists",
 		"type": "error"
 	},
 	{
@@ -388,6 +388,12 @@ export const LEVERAGED_TRADING_ABI = [
 				"type": "address"
 			},
 			{
+				"indexed": true,
+				"internalType": "uint256",
+				"name": "positionId",
+				"type": "uint256"
+			},
+			{
 				"indexed": false,
 				"internalType": "bool",
 				"name": "isLong",
@@ -417,6 +423,12 @@ export const LEVERAGED_TRADING_ABI = [
 				"internalType": "address",
 				"name": "user",
 				"type": "address"
+			},
+			{
+				"indexed": true,
+				"internalType": "uint256",
+				"name": "positionId",
+				"type": "uint256"
 			},
 			{
 				"indexed": false,
@@ -487,6 +499,19 @@ export const LEVERAGED_TRADING_ABI = [
 	{
 		"inputs": [],
 		"name": "BASIS_POINTS",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "FLASH_LOAN_PREMIUM",
 		"outputs": [
 			{
 				"internalType": "uint256",
@@ -585,14 +610,26 @@ export const LEVERAGED_TRADING_ABI = [
 		"type": "function"
 	},
 	{
-		"inputs": [],
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "positionId",
+				"type": "uint256"
+			}
+		],
 		"name": "closeLong",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
 	},
 	{
-		"inputs": [],
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "positionId",
+				"type": "uint256"
+			}
+		],
 		"name": "closeShort",
 		"outputs": [],
 		"stateMutability": "nonpayable",
@@ -746,9 +783,43 @@ export const LEVERAGED_TRADING_ABI = [
 	{
 		"inputs": [
 			{
+				"internalType": "bool",
+				"name": "isLong",
+				"type": "bool"
+			}
+		],
+		"name": "getMaxLeverage",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "maxLeverageBps",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "maxBorrowPerUnit",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "swapCostPerUnit",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
 				"internalType": "address",
 				"name": "user",
 				"type": "address"
+			},
+			{
+				"internalType": "uint256",
+				"name": "positionId",
+				"type": "uint256"
 			}
 		],
 		"name": "getPosition",
@@ -758,6 +829,11 @@ export const LEVERAGED_TRADING_ABI = [
 					{
 						"internalType": "bool",
 						"name": "isLong",
+						"type": "bool"
+					},
+					{
+						"internalType": "bool",
+						"name": "active",
 						"type": "bool"
 					},
 					{
@@ -789,6 +865,81 @@ export const LEVERAGED_TRADING_ABI = [
 				"internalType": "struct LeveragedTrading.Position",
 				"name": "",
 				"type": "tuple"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "user",
+				"type": "address"
+			}
+		],
+		"name": "getPositionCount",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "user",
+				"type": "address"
+			}
+		],
+		"name": "getPositions",
+		"outputs": [
+			{
+				"components": [
+					{
+						"internalType": "bool",
+						"name": "isLong",
+						"type": "bool"
+					},
+					{
+						"internalType": "bool",
+						"name": "active",
+						"type": "bool"
+					},
+					{
+						"internalType": "uint256",
+						"name": "collateralAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "debtAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "collateralAsset",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "debtAsset",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "openTimestamp",
+						"type": "uint256"
+					}
+				],
+				"internalType": "struct LeveragedTrading.Position[]",
+				"name": "",
+				"type": "tuple[]"
 			}
 		],
 		"stateMutability": "view",
@@ -847,7 +998,13 @@ export const LEVERAGED_TRADING_ABI = [
 			}
 		],
 		"name": "openLong",
-		"outputs": [],
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "positionId",
+				"type": "uint256"
+			}
+		],
 		"stateMutability": "payable",
 		"type": "function"
 	},
@@ -865,7 +1022,13 @@ export const LEVERAGED_TRADING_ABI = [
 			}
 		],
 		"name": "openShort",
-		"outputs": [],
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "positionId",
+				"type": "uint256"
+			}
+		],
 		"stateMutability": "nonpayable",
 		"type": "function"
 	},
@@ -888,6 +1051,11 @@ export const LEVERAGED_TRADING_ABI = [
 				"internalType": "address",
 				"name": "",
 				"type": "address"
+			},
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
 			}
 		],
 		"name": "positions",
@@ -895,6 +1063,11 @@ export const LEVERAGED_TRADING_ABI = [
 			{
 				"internalType": "bool",
 				"name": "isLong",
+				"type": "bool"
+			},
+			{
+				"internalType": "bool",
+				"name": "active",
 				"type": "bool"
 			},
 			{
