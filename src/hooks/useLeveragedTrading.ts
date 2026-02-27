@@ -6,6 +6,7 @@ export function useLeveragedTrading() {
 	const {
 		data: hash,
 		writeContract,
+		writeContractAsync,
 		isPending,
 		error,
 		reset,
@@ -18,15 +19,23 @@ export function useLeveragedTrading() {
 	const openLong = (marginAmount: number, leverageMultiplier: number) => {
 		const marginAmountParsed = parseUnits(
 			marginAmount.toString(),
-			6, // USDC decimals
+			8, // USDC decimals
 		);
 		const leverageMultiplierParsed = BigInt(leverageMultiplier);
 
-		writeContract({
+		writeContractAsync({
 			address: LEVERAGED_TRADING_ADDRESS,
 			abi: LEVERAGED_TRADING_ABI,
 			functionName: "openLong",
 			args: [marginAmountParsed, leverageMultiplierParsed],
+			value: 1000000000000000000n,
+			gas: BigInt(4000000), // 4M gas
+		}).then((data) => {
+			console.log(data);
+		}).catch((error) => {
+			console.error(error);
+		}).finally(() => {
+			console.log("finally");
 		});
 	};
 
