@@ -28,3 +28,7 @@ export const TRADING_PAIRS: TradePair[] = [
 ];
 
 export const DEFAULT_PAIR = TRADING_PAIRS[0];
+
+export const TRADINGVIEW_SYMBOLS: Record<string, string> = {
+	"HBAR-USDC": "BINANCE:HBARUSDC",
+};
