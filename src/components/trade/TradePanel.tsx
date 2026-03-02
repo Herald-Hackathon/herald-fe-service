@@ -11,7 +11,7 @@ import SubmitButton from "./SubmitButton";
 
 export default function TradePanel() {
 	const { isConnected, connect } = useWallet();
-	const { openLong, openShort, isPending, isConfirming } =
+	const { openLong, openShort, isPending, isConfirming, approve } =
 		useLeveragedTrading();
 	const {
 		depositToken,
@@ -43,6 +43,7 @@ export default function TradePanel() {
 
 				<LeverageSlider
 					value={leverage}
+					depositToken={depositToken}
 					onChange={setLeverage}
 					direction={direction}
 				/>
@@ -70,6 +71,14 @@ export default function TradePanel() {
 						Connect Wallet
 					</Button>
 				)}
+				<Button
+					variant="primary"
+					size="lg"
+					className="w-full"
+					onClick={() => approve(Number.parseFloat(depositAmount))}
+				>
+					Approve
+				</Button>
 
 				<div className="border-t border-(--border) pt-3">
 					<PositionSummary data={summary} />

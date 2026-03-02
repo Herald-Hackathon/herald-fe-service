@@ -1,6 +1,6 @@
 export type TradeDirection = "long" | "short";
 
-export type ChartTimeframe = "5m" | "15m" | "1h" | "4h" | "1D";
+export type ChartTimeframe = "5m" | "1h" | "1D" | "1W";
 
 export type ChartPeriod =
 	| "1D"
@@ -29,6 +29,7 @@ export interface TradePair {
 	quoteToken: Token;
 	maxLeverage: number;
 	minDeposit: number;
+	isComingSoon?: boolean;
 }
 
 export interface PriceData {

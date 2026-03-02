@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { OHLCV_LIMITS, POOL_ADDRESSES } from "@/constants/pools";
-import { fetchOhlcv } from "@/services/api/endpoints/gecko-terminal";
+import { OHLCV_LIMITS, POOL_IDS } from "@/constants/pools";
+import { fetchOhlcv } from "@/services/api/endpoints/saucerswap";
 import { useTradingStore } from "@/stores/tradingStore";
 import type { Candle } from "@/types";
 
@@ -10,18 +10,18 @@ interface UseOhlcvOptions {
 
 export function useOhlcv(options: UseOhlcvOptions = {}) {
 	const { selectedPair, chartTimeframe } = useTradingStore();
-	const poolAddress = POOL_ADDRESSES[selectedPair.id];
+	const poolId = POOL_IDS[selectedPair.id];
 	const limit = OHLCV_LIMITS[chartTimeframe];
 
 	return useQuery<Candle[]>({
 		queryKey: ["ohlcv", selectedPair.id, chartTimeframe],
 		queryFn: () => {
-			if (!poolAddress) {
-				throw new Error(`No pool address for pair ${selectedPair.id}`);
+			if (poolId == null) {
+				throw new Error(`No pool ID for pair ${selectedPair.id}`);
 			}
-			return fetchOhlcv(poolAddress, chartTimeframe, limit);
+			return fetchOhlcv(poolId, chartTimeframe, limit);
 		},
-		enabled: !!poolAddress,
+		enabled: poolId != null,
 		staleTime: 20_000,
 		refetchInterval: options.pollingInterval || false,
 	});
