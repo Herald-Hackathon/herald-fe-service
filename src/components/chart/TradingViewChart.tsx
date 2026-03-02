@@ -26,7 +26,7 @@ export default function TradingViewChart({ symbol }: TradingViewChartProps) {
 		script.innerHTML = JSON.stringify({
 			symbol,
 			interval: "5",
-			timezone: "Asia/Bangkok",
+			timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
 			theme: "dark",
 			style: "1",
 			locale: "en",
