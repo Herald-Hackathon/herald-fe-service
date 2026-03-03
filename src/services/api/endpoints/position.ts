@@ -1,0 +1,40 @@
+import { useQuery } from "@tanstack/react-query";
+import { get } from "../core/request";
+
+export interface Position {
+	borrowed_amount: number;
+	closed_at: string | null;
+	created_at: string;
+	entry_price: number;
+	is_long: boolean;
+	leverage_amount: number;
+	margin_amount: number;
+	open_tx_hash: string;
+	position_id: number;
+	status: string;
+	total_collateral: number;
+	updated_at: string;
+	user: string;
+}
+
+export interface GetPositionsResponse {
+	data: {
+		items: Position[];
+		pagination: {
+			limit: number;
+			page: number;
+			total: number;
+		};
+	};
+}
+
+export function useGetPositions(user: string) {
+	return useQuery({
+		queryKey: ["getPositions", user],
+		queryFn: () =>
+			get<GetPositionsResponse>("/public/positions", {
+				params: { user: user.toLowerCase() },
+			}),
+		enabled: !!user,
+	});
+}

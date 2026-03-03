@@ -1,7 +1,7 @@
+import Button from "@/components/ui/Button";
 import { useLeveragedTrading } from "@/hooks/useLeveragedTrading";
 import { useTradeForm } from "@/hooks/useTradeForm";
 import { useWallet } from "@/hooks/useWallet";
-import Button from "@/components/ui/Button";
 import DepositAmountInput from "./DepositAmountInput";
 import DepositTokenSelect from "./DepositTokenSelect";
 import DirectionTabs from "./DirectionTabs";
@@ -11,7 +11,7 @@ import SubmitButton from "./SubmitButton";
 
 export default function TradePanel() {
 	const { isConnected, connect } = useWallet();
-	const { openLong, openShort, isPending, isConfirming, approve } =
+	const { openLong, openShort, isPending, isConfirming } =
 		useLeveragedTrading();
 	const {
 		depositToken,
@@ -43,7 +43,6 @@ export default function TradePanel() {
 
 				<LeverageSlider
 					value={leverage}
-					depositToken={depositToken}
 					onChange={setLeverage}
 					direction={direction}
 				/>
@@ -71,14 +70,14 @@ export default function TradePanel() {
 						Connect Wallet
 					</Button>
 				)}
-				<Button
+				{/* <Button
 					variant="primary"
 					size="lg"
 					className="w-full"
 					onClick={() => approve(Number.parseFloat(depositAmount))}
 				>
 					Approve
-				</Button>
+				</Button> */}
 
 				<div className="border-t border-(--border) pt-3">
 					<PositionSummary data={summary} />

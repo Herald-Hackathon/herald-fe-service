@@ -1,59 +1,141 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Tabs from "@/components/ui/Tabs";
-import type { Position } from "@/types";
+import {
+	useGetPositions,
+	type Position as ApiPosition,
+} from "@/services/api/endpoints/position";
+import { useWallet } from "@/hooks/useWallet";
+import { usePriceStore } from "@/stores/priceStore";
+import type { Position, PositionStatus } from "@/types";
 import PositionsTable from "./PositionsTable";
+import { formatUnits } from "viem";
 
-// Sample positions for initial rendering
-const SAMPLE_POSITIONS: Position[] = [
-	{
-		id: "1",
-		pair: "HBAR-USDC",
-		direction: "long",
-		depositToken: "USDC",
-		depositAmount: 10.23,
-		leverage: 10,
-		positionSize: 100,
-		positionValue: 1023,
-		entryPrice: 0.1023,
-		currentPrice: 0.1033,
-		estLiquidationPrice: 0.1019,
-		pnlNet: -0.98,
-		pnlGross: 1.18,
-		pnlPercent: 0.98,
-		status: "open",
-		openedAt: Date.now() - 3600000,
-	},
-	{
-		id: "2",
-		pair: "HBAR-USDC",
-		direction: "short",
-		depositToken: "USDC",
-		depositAmount: 102.3,
-		leverage: 10,
-		positionSize: 100,
-		positionValue: 1023,
-		entryPrice: 0.1023,
-		currentPrice: 0.1033,
-		estLiquidationPrice: 0.1019,
-		pnlNet: -0.98,
-		pnlGross: -1.18,
-		pnlPercent: -0.98,
-		status: "open",
-		openedAt: Date.now() - 7200000,
-	},
-];
+// --- SMC (on-chain) approach — kept for reference ---
+// import { useAccount, useReadContracts } from "wagmi";
+// import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS } from "@/constants";
+//
+// interface PositionInfo {
+// 	active: boolean;
+// 	collateralAmount: bigint;
+// 	collateralAsset: string;
+// 	debtAmount: bigint;
+// 	debtAsset: string;
+// 	entryPrice: bigint;
+// 	isLong: boolean;
+// 	marginAmount: bigint;
+// 	openTimestamp: bigint;
+// }
+//
+// interface PositionsDataFromContract {
+// 	[positionId: number]: PositionInfo;
+// }
+//
+// function mapContractPositions(
+// 	contractPositions: PositionInfo[],
+// 	currentPrice: number,
+// ): Position[] {
+// 	return contractPositions.map((pos, index) => {
+// 		const entryPrice = Number(pos.entryPrice) / 1e18;
+// 		const collateralAmount = Number(pos.collateralAmount) / 1e8;
+// 		const marginAmount = Number(pos.marginAmount) / 1e8;
+// 		const debtAmount = Number(pos.debtAmount) / 1e8;
+// 		const leverage = marginAmount > 0 ? collateralAmount / marginAmount : 1;
+// 		const positionSize = debtAmount;
+// 		const positionValue = positionSize * entryPrice;
+// 		const pnlGross = pos.isLong
+// 			? (currentPrice - entryPrice) * positionSize
+// 			: (entryPrice - currentPrice) * positionSize;
+// 		return {
+// 			id: index.toString(),
+// 			pair: "HBAR-USDC",
+// 			direction: pos.isLong ? "long" : "short",
+// 			depositToken: "USDC",
+// 			depositAmount: marginAmount,
+// 			leverage,
+// 			positionSize,
+// 			positionValue,
+// 			entryPrice,
+// 			currentPrice,
+// 			estLiquidationPrice: 0,
+// 			pnlNet: pnlGross,
+// 			pnlGross,
+// 			pnlPercent: marginAmount > 0 ? (pnlGross / marginAmount) * 100 : 0,
+// 			status: pos.active ? "open" : "closed",
+// 			openedAt: Number(pos.openTimestamp) * 1000,
+// 		} satisfies Position;
+// 	});
+// }
+//
+// const { address } = useAccount();
+// const { data: contractResults } = useReadContracts({
+// 	contracts: [
+// 		{
+// 			address: LEVERAGED_TRADING_ADDRESS,
+// 			abi: LEVERAGED_TRADING_ABI,
+// 			functionName: "getPositions",
+// 			args: address ? [address] : undefined,
+// 		},
+// 	],
+// 	query: { enabled: !!address },
+// });
+// const raw = contractResults?.[0]?.result as PositionsDataFromContract | undefined;
+// const positionArray = Object.values(raw ?? {}) as PositionInfo[];
+// const positions = mapContractPositions(positionArray, currentPrice);
+// --- end SMC approach ---
 
 const TABS = [
 	{ label: "Position", value: "position" },
 	{ label: "History", value: "history" },
 ];
 
+function mapApiPositions(apiPositions: ApiPosition[], currentPrice: number): Position[] {
+	const price = Number(currentPrice) || 0;
+	return apiPositions.map((pos) => {
+		const entryPrice = Number(formatUnits(BigInt(pos.entry_price), 18)) || 0;
+		const marginAmount = formatUnits(BigInt(pos.margin_amount), 8) || 0;
+		const positionSize = Number(formatUnits(BigInt(pos.borrowed_amount), 8)) || 0;
+		const positionValue = positionSize * price;
+		const pnlGross = pos.is_long
+			? (price - entryPrice) * positionSize
+			: (entryPrice - price) * positionSize;
+
+		return {
+			id: pos.position_id.toString(),
+			pair: "HBAR-USDC",
+			direction: pos.is_long ? "long" : "short",
+			depositToken: "USDC",
+			depositAmount: Number(marginAmount),
+			leverage: Number(pos.leverage_amount) || 1,
+			positionSize,
+			positionValue,
+			entryPrice,
+			currentPrice: price,
+			estLiquidationPrice: 0,
+			pnlNet: pnlGross,
+			pnlGross,
+			pnlPercent: Number(marginAmount) > 0 ? (pnlGross / Number(marginAmount)) * 100 : 0,
+			status: pos.status as PositionStatus,
+			openedAt: new Date(pos.created_at).getTime(),
+			closedAt: pos.closed_at ? new Date(pos.closed_at).getTime() : undefined,
+		} satisfies Position;
+	});
+}
+
 export default function PositionsContainer() {
 	const [activeTab, setActiveTab] = useState("position");
+	const { address } = useWallet();
+	const currentPrice = usePriceStore((s) => s.prices["HBAR-USDC"]?.price ?? 0);
 
-	// TODO: Replace with real data from usePositions / useTradeHistory hooks
-	const openPositions = SAMPLE_POSITIONS.filter((p) => p.status === "open");
-	const closedPositions = SAMPLE_POSITIONS.filter((p) => p.status !== "open");
+	const { data: positionsData } = useGetPositions(address ?? "");
+
+	const positions = useMemo<Position[]>(() => {
+		const items = positionsData?.data?.items;
+		if (!items) return [];
+		return mapApiPositions(items, currentPrice);
+	}, [positionsData, currentPrice]);
+
+	const openPositions = positions.filter((p) => p.status === "open");
+	const closedPositions = positions.filter((p) => p.status !== "open");
 
 	return (
 		<div className="flex flex-col h-full bg-(--bg-secondary) rounded-lg overflow-hidden">

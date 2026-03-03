@@ -1,48 +1,44 @@
 export const LEVERAGED_TRADING_ABI = [
 	{
-		"inputs": [
-			{
-				"internalType": "address",
-				"name": "_addressesProvider",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_lendingPool",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_saucerSwapRouter",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_whbar",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_whbarDepositor",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_usdc",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_protocolDataProvider",
-				"type": "address"
-			}
-		],
+		"inputs": [],
 		"stateMutability": "nonpayable",
 		"type": "constructor"
 	},
 	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "target",
+				"type": "address"
+			}
+		],
+		"name": "AddressEmptyCode",
+		"type": "error"
+	},
+	{
 		"inputs": [],
 		"name": "AlreadyInitialized",
+		"type": "error"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "implementation",
+				"type": "address"
+			}
+		],
+		"name": "ERC1967InvalidImplementation",
+		"type": "error"
+	},
+	{
+		"inputs": [],
+		"name": "ERC1967NonPayable",
+		"type": "error"
+	},
+	{
+		"inputs": [],
+		"name": "FailedCall",
 		"type": "error"
 	},
 	{
@@ -104,23 +100,17 @@ export const LEVERAGED_TRADING_ABI = [
 	},
 	{
 		"inputs": [],
+		"name": "InvalidInitialization",
+		"type": "error"
+	},
+	{
+		"inputs": [],
 		"name": "InvalidLeverage",
 		"type": "error"
 	},
 	{
 		"inputs": [],
 		"name": "InvalidPositionType",
-		"type": "error"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "string",
-				"name": "reason",
-				"type": "string"
-			}
-		],
-		"name": "LendingPoolNotReachable",
 		"type": "error"
 	},
 	{
@@ -131,6 +121,11 @@ export const LEVERAGED_TRADING_ABI = [
 	{
 		"inputs": [],
 		"name": "NotInitialized",
+		"type": "error"
+	},
+	{
+		"inputs": [],
+		"name": "NotInitializing",
 		"type": "error"
 	},
 	{
@@ -183,35 +178,24 @@ export const LEVERAGED_TRADING_ABI = [
 		"type": "error"
 	},
 	{
-		"inputs": [
-			{
-				"internalType": "string",
-				"name": "reason",
-				"type": "string"
-			}
-		],
-		"name": "SaucerSwapNotReachable",
-		"type": "error"
-	},
-	{
 		"inputs": [],
 		"name": "SwapFailed",
 		"type": "error"
 	},
 	{
+		"inputs": [],
+		"name": "UUPSUnauthorizedCallContext",
+		"type": "error"
+	},
+	{
 		"inputs": [
 			{
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
-			},
-			{
-				"internalType": "string",
-				"name": "reason",
-				"type": "string"
+				"internalType": "bytes32",
+				"name": "slot",
+				"type": "bytes32"
 			}
 		],
-		"name": "TokenNotReachable",
+		"name": "UUPSUnsupportedProxiableUUID",
 		"type": "error"
 	},
 	{
@@ -219,144 +203,12 @@ export const LEVERAGED_TRADING_ABI = [
 		"inputs": [
 			{
 				"indexed": false,
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "totalCollateralUSD",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "availableBorrows",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "healthFactor",
-				"type": "uint256"
+				"internalType": "uint64",
+				"name": "version",
+				"type": "uint64"
 			}
 		],
-		"name": "DebugDeposit",
-		"type": "event"
-	},
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
-		],
-		"name": "DebugFlashLoanEnd",
-		"type": "event"
-	},
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
-		],
-		"name": "DebugFlashLoanStart",
-		"type": "event"
-	},
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "hbarIn",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "whbarOut",
-				"type": "uint256"
-			}
-		],
-		"name": "DebugWrapHBAR",
-		"type": "event"
-	},
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "success",
-				"type": "bool"
-			},
-			{
-				"indexed": false,
-				"internalType": "address",
-				"name": "addressesProvider",
-				"type": "address"
-			}
-		],
-		"name": "DiagnosticLendingPool",
-		"type": "event"
-	},
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "success",
-				"type": "bool"
-			},
-			{
-				"indexed": false,
-				"internalType": "address",
-				"name": "factory",
-				"type": "address"
-			}
-		],
-		"name": "DiagnosticSaucerSwap",
-		"type": "event"
-	},
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "whbarSuccess",
-				"type": "bool"
-			},
-			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "usdcSuccess",
-				"type": "bool"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "whbarBalance",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "usdcBalance",
-				"type": "uint256"
-			}
-		],
-		"name": "DiagnosticTokens",
+		"name": "Initialized",
 		"type": "event"
 	},
 	{
@@ -410,6 +262,12 @@ export const LEVERAGED_TRADING_ABI = [
 				"internalType": "uint256",
 				"name": "debtRepaid",
 				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "int256",
+				"name": "realizedProfitUsdc",
+				"type": "int256"
 			}
 		],
 		"name": "PositionClosed",
@@ -459,6 +317,12 @@ export const LEVERAGED_TRADING_ABI = [
 				"internalType": "uint256",
 				"name": "borrowedAmount",
 				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "entryPrice",
+				"type": "uint256"
 			}
 		],
 		"name": "PositionOpened",
@@ -481,6 +345,19 @@ export const LEVERAGED_TRADING_ABI = [
 			}
 		],
 		"name": "TokenAssociated",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"internalType": "address",
+				"name": "implementation",
+				"type": "address"
+			}
+		],
+		"name": "Upgraded",
 		"type": "event"
 	},
 	{
@@ -537,6 +414,19 @@ export const LEVERAGED_TRADING_ABI = [
 	},
 	{
 		"inputs": [],
+		"name": "PRICE_PRECISION",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
 		"name": "REFERRAL_CODE",
 		"outputs": [
 			{
@@ -563,6 +453,19 @@ export const LEVERAGED_TRADING_ABI = [
 	},
 	{
 		"inputs": [],
+		"name": "UPGRADE_INTERFACE_VERSION",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
 		"name": "VARIABLE_RATE",
 		"outputs": [
 			{
@@ -579,34 +482,6 @@ export const LEVERAGED_TRADING_ABI = [
 		"name": "associateTokens",
 		"outputs": [],
 		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "checkConnections",
-		"outputs": [
-			{
-				"internalType": "bool",
-				"name": "lendingPoolOk",
-				"type": "bool"
-			},
-			{
-				"internalType": "bool",
-				"name": "saucerSwapOk",
-				"type": "bool"
-			},
-			{
-				"internalType": "bool",
-				"name": "whbarOk",
-				"type": "bool"
-			},
-			{
-				"internalType": "bool",
-				"name": "usdcOk",
-				"type": "bool"
-			}
-		],
-		"stateMutability": "view",
 		"type": "function"
 	},
 	{
@@ -636,13 +511,6 @@ export const LEVERAGED_TRADING_ABI = [
 		"type": "function"
 	},
 	{
-		"inputs": [],
-		"name": "diagnoseConnections",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
 		"inputs": [
 			{
 				"internalType": "address",
@@ -659,7 +527,7 @@ export const LEVERAGED_TRADING_ABI = [
 		"inputs": [
 			{
 				"internalType": "address[]",
-				"name": "assets",
+				"name": "",
 				"type": "address[]"
 			},
 			{
@@ -733,47 +601,33 @@ export const LEVERAGED_TRADING_ABI = [
 		"type": "function"
 	},
 	{
-		"inputs": [],
-		"name": "getConnectionInfo",
-		"outputs": [
+		"inputs": [
 			{
 				"internalType": "address",
-				"name": "lendingPoolAddr",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "addressesProviderAddr",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "routerAddr",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "routerFactory",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "whbarAddr",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "usdcAddr",
+				"name": "user",
 				"type": "address"
 			},
 			{
 				"internalType": "uint256",
-				"name": "contractWhbarBalance",
+				"name": "positionId",
+				"type": "uint256"
+			}
+		],
+		"name": "getEstimatedProfit",
+		"outputs": [
+			{
+				"internalType": "int256",
+				"name": "profitUsdc",
+				"type": "int256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "currentPrice",
 				"type": "uint256"
 			},
 			{
 				"internalType": "uint256",
-				"name": "contractUsdcBalance",
+				"name": "entryPrice",
 				"type": "uint256"
 			}
 		],
@@ -860,9 +714,19 @@ export const LEVERAGED_TRADING_ABI = [
 						"internalType": "uint256",
 						"name": "openTimestamp",
 						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "entryPrice",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "marginAmount",
+						"type": "uint256"
 					}
 				],
-				"internalType": "struct LeveragedTrading.Position",
+				"internalType": "struct LeveragedTradingUpgradeable.Position",
 				"name": "",
 				"type": "tuple"
 			}
@@ -935,9 +799,19 @@ export const LEVERAGED_TRADING_ABI = [
 						"internalType": "uint256",
 						"name": "openTimestamp",
 						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "entryPrice",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "marginAmount",
+						"type": "uint256"
 					}
 				],
-				"internalType": "struct LeveragedTrading.Position[]",
+				"internalType": "struct LeveragedTradingUpgradeable.Position[]",
 				"name": "",
 				"type": "tuple[]"
 			}
@@ -965,7 +839,38 @@ export const LEVERAGED_TRADING_ABI = [
 		"type": "function"
 	},
 	{
-		"inputs": [],
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "_addressesProvider",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "_lendingPool",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "_saucerSwapRouter",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "_whbar",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "_whbarDepositor",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "_usdc",
+				"type": "address"
+			}
+		],
 		"name": "initialize",
 		"outputs": [],
 		"stateMutability": "nonpayable",
@@ -993,11 +898,59 @@ export const LEVERAGED_TRADING_ABI = [
 			},
 			{
 				"internalType": "uint256",
-				"name": "leverageMultiplier",
+				"name": "leverageBps",
 				"type": "uint256"
 			}
 		],
-		"name": "openLong",
+		"name": "openLongWithHbar",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "positionId",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "payable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "usdcAmount",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "leverageBps",
+				"type": "uint256"
+			}
+		],
+		"name": "openLongWithUsdc",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "positionId",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "marginAmount",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "leverageBps",
+				"type": "uint256"
+			}
+		],
+		"name": "openShortWithHbar",
 		"outputs": [
 			{
 				"internalType": "uint256",
@@ -1017,11 +970,11 @@ export const LEVERAGED_TRADING_ABI = [
 			},
 			{
 				"internalType": "uint256",
-				"name": "leverageMultiplier",
+				"name": "leverageBps",
 				"type": "uint256"
 			}
 		],
-		"name": "openShort",
+		"name": "openShortWithUsdc",
 		"outputs": [
 			{
 				"internalType": "uint256",
@@ -1094,6 +1047,16 @@ export const LEVERAGED_TRADING_ABI = [
 				"internalType": "uint256",
 				"name": "openTimestamp",
 				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "entryPrice",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "marginAmount",
+				"type": "uint256"
 			}
 		],
 		"stateMutability": "view",
@@ -1101,12 +1064,12 @@ export const LEVERAGED_TRADING_ABI = [
 	},
 	{
 		"inputs": [],
-		"name": "protocolDataProvider",
+		"name": "proxiableUUID",
 		"outputs": [
 			{
-				"internalType": "contract IProtocolDataProvider",
+				"internalType": "bytes32",
 				"name": "",
-				"type": "address"
+				"type": "bytes32"
 			}
 		],
 		"stateMutability": "view",
@@ -1130,50 +1093,6 @@ export const LEVERAGED_TRADING_ABI = [
 			}
 		],
 		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
-		],
-		"name": "testDeposit",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
-			},
-			{
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
-		],
-		"name": "testFlashLoan",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "testWrapHBAR",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "whbarMinted",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "nonpayable",
 		"type": "function"
 	},
 	{
@@ -1203,6 +1122,24 @@ export const LEVERAGED_TRADING_ABI = [
 		"type": "function"
 	},
 	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "newImplementation",
+				"type": "address"
+			},
+			{
+				"internalType": "bytes",
+				"name": "data",
+				"type": "bytes"
+			}
+		],
+		"name": "upgradeToAndCall",
+		"outputs": [],
+		"stateMutability": "payable",
+		"type": "function"
+	},
+	{
 		"inputs": [],
 		"name": "usdc",
 		"outputs": [
@@ -1213,6 +1150,19 @@ export const LEVERAGED_TRADING_ABI = [
 			}
 		],
 		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "version",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			}
+		],
+		"stateMutability": "pure",
 		"type": "function"
 	},
 	{
@@ -1245,4 +1195,4 @@ export const LEVERAGED_TRADING_ABI = [
 		"stateMutability": "payable",
 		"type": "receive"
 	}
-] as const;
+]

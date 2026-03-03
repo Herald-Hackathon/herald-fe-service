@@ -1,47 +1,27 @@
 import Slider from "@/components/ui/Slider";
-import {
-	LEVERAGE_MIN,
-	LEVERAGE_STEP,
-	TOKEN_TO_TOKEN_RESERVE,
-} from "@/constants";
-import { useGetAllReserve } from "@/services/api/endpoints/reserve";
-import type { Token, TradeDirection } from "@/types";
+import { LEVERAGE_MIN, LEVERAGE_STEP } from "@/constants";
+import { useGetMaxLeverage } from "@/hooks/useGetMaxLeverage";
+import type { TradeDirection } from "@/types";
 import { generateSliderMarks } from "@/utils/common";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 
 interface LeverageSliderProps {
 	value: number;
-	depositToken: Token;
 	onChange: (value: number) => void;
 	direction: TradeDirection;
 }
 
 export default function LeverageSlider({
 	value,
-	depositToken,
 	onChange,
 	direction,
 }: LeverageSliderProps) {
-	const { data } = useGetAllReserve();
+	const { maxLeverage } = useGetMaxLeverage(direction);
 
-	const maxLeverage = useMemo<number>(() => {
-		if (!data || !data?.reserves || data.reserves.length === 0) {
-			return 1;
-		}
-
-		let maxLeverage = 1;
-
-		const reserve = data.reserves.find(
-			(reserve) =>
-				reserve.symbol === TOKEN_TO_TOKEN_RESERVE[depositToken.symbol],
-		);
-
-		if (reserve) {
-			maxLeverage = reserve.max_leverage;
-		}
-
-		return Math.floor(maxLeverage * 10) / 10;
-	}, [depositToken, data]);
+	useEffect(() => {
+		if (value > maxLeverage) onChange(maxLeverage);
+		else if (value < LEVERAGE_MIN) onChange(LEVERAGE_MIN);
+	}, [maxLeverage, value, onChange]);
 
 	const presets = useMemo<number[]>(() => {
 		return generateSliderMarks(LEVERAGE_MIN, maxLeverage, LEVERAGE_STEP);
