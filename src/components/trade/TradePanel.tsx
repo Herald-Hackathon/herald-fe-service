@@ -2,6 +2,9 @@ import Button from "@/components/ui/Button";
 import { useLeveragedTrading } from "@/hooks/useLeveragedTrading";
 import { useTradeForm } from "@/hooks/useTradeForm";
 import { useWallet } from "@/hooks/useWallet";
+import { useBalance } from "wagmi";
+import { formatUnits } from "viem";
+import { useEffect } from "react";
 import DepositAmountInput from "./DepositAmountInput";
 import DepositTokenSelect from "./DepositTokenSelect";
 import DirectionTabs from "./DirectionTabs";
@@ -10,7 +13,7 @@ import PositionSummary from "./PositionSummary";
 import SubmitButton from "./SubmitButton";
 
 export default function TradePanel() {
-	const { isConnected, connect } = useWallet();
+	const { isConnected, address, connect } = useWallet();
 	const { openLong, openShort, isPending, isConfirming } =
 		useLeveragedTrading();
 	const {
@@ -26,6 +29,25 @@ export default function TradePanel() {
 		isValid,
 	} = useTradeForm();
 
+	const { data: balance } = useBalance({
+		address: address as `0x${string}`,
+		token:
+			depositToken.symbol === "HBAR"
+				? undefined
+				: (depositToken.address as `0x${string}`),
+	});
+
+	const handleMax = () => {
+		if (balance) {
+			const maxAmount = formatUnits(balance.value, balance.decimals);
+			setDepositAmount(maxAmount);
+		}
+	};
+
+	useEffect(() => {
+		setDepositAmount("");
+	}, [depositToken.symbol, setDepositAmount]);
+
 	return (
 		<div className="flex flex-col h-full bg-(--bg-secondary) rounded-lg overflow-hidden">
 			<div className="px-4 py-3 border-b border-(--border)">
@@ -39,7 +61,11 @@ export default function TradePanel() {
 
 				<DepositTokenSelect value={depositToken} onChange={setDepositToken} />
 
-				<DepositAmountInput value={depositAmount} onChange={setDepositAmount} />
+				<DepositAmountInput
+					value={depositAmount}
+					onChange={setDepositAmount}
+					onMax={handleMax}
+				/>
 
 				<LeverageSlider
 					value={leverage}

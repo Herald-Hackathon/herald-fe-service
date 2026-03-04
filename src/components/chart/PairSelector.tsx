@@ -25,23 +25,25 @@ export default function PairSelector() {
 				type="button"
 				onClick={() => setIsOpen(!isOpen)}
 				className={cn(
-					"flex items-center gap-2 px-3 py-2 rounded-lg bg-(--bg-tertiary) text-(--text-primary) text-sm font-medium cursor-pointer",
+					"flex items-center gap-2 sm:w-auto w-full justify-between px-3 py-2 rounded-lg bg-(--bg-tertiary) text-(--text-primary) text-sm font-medium cursor-pointer",
 					"hover:bg-(--bg-primary) transition-colors",
 				)}
 			>
-				<div className="flex items-center -space-x-1">
-					<img
-						src={selectedPair.baseToken.logoUrl}
-						alt={selectedPair.baseToken.symbol}
-						className="w-6 h-6 rounded-full z-0"
-					/>
-					<img
-						src={selectedPair.quoteToken.logoUrl}
-						alt={selectedPair.quoteToken.symbol}
-						className="w-6 h-6 rounded-full"
-					/>
+				<div className="flex items-center gap-2">
+					<div className="flex items-center -space-x-1">
+						<img
+							src={selectedPair.baseToken.logoUrl}
+							alt={selectedPair.baseToken.symbol}
+							className="w-6 h-6 rounded-full z-0"
+						/>
+						<img
+							src={selectedPair.quoteToken.logoUrl}
+							alt={selectedPair.quoteToken.symbol}
+							className="w-6 h-6 rounded-full"
+						/>
+					</div>
+					<span>{selectedPair.id}</span>
 				</div>
-				<span>{selectedPair.id}</span>
 				<ChevronDown
 					size={14}
 					className={cn("transition-transform", isOpen && "rotate-180")}
