@@ -34,3 +34,14 @@ export function formatTokenAmount(
 		maximumFractionDigits: decimals,
 	})} ${symbol}`;
 }
+
+export function prettyNumber(
+	num: number | string | bigint,
+	minimumFractionDigits = 0,
+	maximumFractionDigits = 3,
+): string {
+	return Number(num || 0).toLocaleString("en-US", {
+		minimumFractionDigits,
+		maximumFractionDigits,
+	});
+}

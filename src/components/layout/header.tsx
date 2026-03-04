@@ -2,13 +2,14 @@ import { RotateCcw, Wallet } from "lucide-react";
 import { useWallet } from "@/hooks/useWallet";
 import { Link } from "react-router";
 import { RESET_LAYOUT_EVENT } from "@/pages/home";
+import WalletDropdown from "./WalletDropdown";
 
 function resetDashboardLayout() {
 	window.dispatchEvent(new CustomEvent(RESET_LAYOUT_EVENT));
 }
 
 export default function Header() {
-	const { isConnected, displayAddress, connect, openAccount } = useWallet();
+	const { isConnected, connect } = useWallet();
 
 	return (
 		<header className="flex items-center justify-between gap-4 px-4 py-2 border-b border-(--border) bg-(--bg-secondary)">
@@ -29,14 +30,18 @@ export default function Header() {
 				>
 					<RotateCcw size={16} />
 				</button>
-				<button
-					type="button"
-					onClick={isConnected ? openAccount : connect}
-					className="flex items-center gap-2 px-4 py-2 rounded-lg bg-(--bg-tertiary) border border-(--border) text-sm text-(--text-primary) hover:border-(--accent) transition-colors cursor-pointer"
-				>
-					<Wallet size={16} />
-					{isConnected ? displayAddress : "Connect Wallet"}
-				</button>
+				{isConnected ? (
+					<WalletDropdown />
+				) : (
+					<button
+						type="button"
+						onClick={connect}
+						className="flex items-center gap-2 px-4 py-2 rounded-lg bg-(--bg-tertiary) border border-(--border) text-sm text-(--text-primary) hover:border-(--accent) transition-colors cursor-pointer"
+					>
+						<Wallet size={16} />
+						Connect Wallet
+					</button>
+				)}
 			</div>
 		</header>
 	);
