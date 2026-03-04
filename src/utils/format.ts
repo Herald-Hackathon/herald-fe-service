@@ -4,16 +4,21 @@ export function formatAddress(address: string): string {
 }
 
 export function formatPrice(price: number, decimals = 4): string {
-	return price.toFixed(decimals);
+	const num = Number(price);
+	return (Number.isNaN(num) ? 0 : num).toFixed(decimals);
 }
 
 export function formatPercent(pct: number): string {
-	const sign = pct >= 0 ? "+" : "";
-	return `${sign}${pct.toFixed(2)}%`;
+	const num = Number(pct);
+	const value = Number.isNaN(num) ? 0 : num;
+	const sign = value >= 0 ? "+" : "";
+	return `${sign}${value.toFixed(2)}%`;
 }
 
 export function formatUsd(amount: number, decimals = 2): string {
-	return `${amount.toLocaleString("en-US", {
+	const num = Number(amount);
+	const value = Number.isNaN(num) ? 0 : num;
+	return `${value.toLocaleString("en-US", {
 		minimumFractionDigits: decimals,
 		maximumFractionDigits: decimals,
 	})} USDC`;
@@ -28,4 +33,15 @@ export function formatTokenAmount(
 		minimumFractionDigits: decimals,
 		maximumFractionDigits: decimals,
 	})} ${symbol}`;
+}
+
+export function prettyNumber(
+	num: number | string | bigint,
+	minimumFractionDigits = 0,
+	maximumFractionDigits = 3,
+): string {
+	return Number(num || 0).toLocaleString("en-US", {
+		minimumFractionDigits,
+		maximumFractionDigits,
+	});
 }

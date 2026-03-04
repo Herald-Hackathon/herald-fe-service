@@ -18,7 +18,7 @@ export default function PriceInfoBar() {
 	const isNegative = priceData.change24h < 0;
 
 	return (
-		<div className="flex items-center gap-6 text-sm">
+		<div className="flex items-center flex-wrap gap-6 text-sm">
 			<div>
 				<span
 					className={cn(

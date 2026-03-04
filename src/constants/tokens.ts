@@ -1,5 +1,7 @@
 import type { Token } from "@/types";
 
+const isMainnet = import.meta.env.VITE_HEDERA_NETWORK === "mainnet";
+
 export const TOKENS: Record<string, Token> = {
 	HBAR: {
 		symbol: "HBAR",
@@ -11,21 +13,25 @@ export const TOKENS: Record<string, Token> = {
 	USDC: {
 		symbol: "USDC",
 		name: "USD Coin",
-		address: "0x000000000000000000000000000000000006f89a",
+		address: isMainnet
+			? "0x000000000000000000000000000000000006f89a"
+			: "0x0000000000000000000000000000000000001549",
 		decimals: 6,
 		logoUrl: "/images/usdc.png",
 	},
 	HBARX: {
 		symbol: "HBARX",
 		name: "HBARX",
-		address: "0x00000000000000000000000000000000000cba44",
+		address: isMainnet
+			? "0x00000000000000000000000000000000000cba44"
+			: "0x0000000000000000000000000000000000220ced",
 		decimals: 8,
 		logoUrl: "/images/hbarx.png",
 	},
 	WETH: {
 		symbol: "WETH",
 		name: "Wrapped Ether",
-		address: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+		address: "0xca367694cdac8f152e33683bb36cc9d6a73f1ef2",
 		decimals: 18,
 		logoUrl: "/images/weth.png",
 	},

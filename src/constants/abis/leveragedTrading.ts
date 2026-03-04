@@ -1,1248 +1,1112 @@
 export const LEVERAGED_TRADING_ABI = [
 	{
-		"inputs": [
+		inputs: [],
+		stateMutability: "nonpayable",
+		type: "constructor",
+	},
+	{
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "_addressesProvider",
-				"type": "address"
+				internalType: "address",
+				name: "target",
+				type: "address",
 			},
-			{
-				"internalType": "address",
-				"name": "_lendingPool",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_saucerSwapRouter",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_whbar",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_whbarDepositor",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_usdc",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_protocolDataProvider",
-				"type": "address"
-			}
 		],
-		"stateMutability": "nonpayable",
-		"type": "constructor"
+		name: "AddressEmptyCode",
+		type: "error",
 	},
 	{
-		"inputs": [],
-		"name": "AlreadyInitialized",
-		"type": "error"
+		inputs: [],
+		name: "AlreadyInitialized",
+		type: "error",
 	},
 	{
-		"inputs": [
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
+				internalType: "address",
+				name: "implementation",
+				type: "address",
 			},
-			{
-				"internalType": "address",
-				"name": "spender",
-				"type": "address"
-			},
-			{
-				"internalType": "int32",
-				"name": "responseCode",
-				"type": "int32"
-			}
 		],
-		"name": "HTSApproveFailed",
-		"type": "error"
+		name: "ERC1967InvalidImplementation",
+		type: "error",
 	},
 	{
-		"inputs": [
+		inputs: [],
+		name: "ERC1967NonPayable",
+		type: "error",
+	},
+	{
+		inputs: [],
+		name: "FailedCall",
+		type: "error",
+	},
+	{
+		inputs: [],
+		name: "FailedDeployment",
+		type: "error",
+	},
+	{
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
+				internalType: "address",
+				name: "token",
+				type: "address",
 			},
 			{
-				"internalType": "int32",
-				"name": "responseCode",
-				"type": "int32"
-			}
+				internalType: "int32",
+				name: "responseCode",
+				type: "int32",
+			},
 		],
-		"name": "HTSAssociationFailed",
-		"type": "error"
+		name: "HTSAssociationFailed",
+		type: "error",
 	},
 	{
-		"inputs": [],
-		"name": "InsufficientBorrowCapacity",
-		"type": "error"
-	},
-	{
-		"inputs": [],
-		"name": "InsufficientMargin",
-		"type": "error"
-	},
-	{
-		"inputs": [],
-		"name": "InvalidFlashLoanCaller",
-		"type": "error"
-	},
-	{
-		"inputs": [],
-		"name": "InvalidFlashLoanInitiator",
-		"type": "error"
-	},
-	{
-		"inputs": [],
-		"name": "InvalidLeverage",
-		"type": "error"
-	},
-	{
-		"inputs": [],
-		"name": "InvalidPositionType",
-		"type": "error"
-	},
-	{
-		"inputs": [
+		inputs: [
 			{
-				"internalType": "string",
-				"name": "reason",
-				"type": "string"
-			}
+				internalType: "uint256",
+				name: "balance",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "needed",
+				type: "uint256",
+			},
 		],
-		"name": "LendingPoolNotReachable",
-		"type": "error"
+		name: "InsufficientBalance",
+		type: "error",
 	},
 	{
-		"inputs": [],
-		"name": "NoPositionExists",
-		"type": "error"
+		inputs: [],
+		name: "InvalidInitialization",
+		type: "error",
 	},
 	{
-		"inputs": [],
-		"name": "NotInitialized",
-		"type": "error"
+		inputs: [],
+		name: "NoProxyExists",
+		type: "error",
 	},
 	{
-		"inputs": [
+		inputs: [],
+		name: "NotInitializing",
+		type: "error",
+	},
+	{
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "asset",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "owner",
+				type: "address",
+			},
 		],
-		"name": "OraclePriceZero",
-		"type": "error"
+		name: "OwnableInvalidOwner",
+		type: "error",
 	},
 	{
-		"inputs": [
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "owner",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "account",
+				type: "address",
+			},
 		],
-		"name": "OwnableInvalidOwner",
-		"type": "error"
+		name: "OwnableUnauthorizedAccount",
+		type: "error",
 	},
 	{
-		"inputs": [
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "account",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "token",
+				type: "address",
+			},
 		],
-		"name": "OwnableUnauthorizedAccount",
-		"type": "error"
+		name: "SafeERC20FailedOperation",
+		type: "error",
 	},
 	{
-		"inputs": [],
-		"name": "ReentrancyGuardReentrantCall",
-		"type": "error"
+		inputs: [],
+		name: "UUPSUnauthorizedCallContext",
+		type: "error",
 	},
 	{
-		"inputs": [
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
-			}
+				internalType: "bytes32",
+				name: "slot",
+				type: "bytes32",
+			},
 		],
-		"name": "SafeERC20FailedOperation",
-		"type": "error"
+		name: "UUPSUnsupportedProxiableUUID",
+		type: "error",
 	},
 	{
-		"inputs": [
+		anonymous: false,
+		inputs: [
 			{
-				"internalType": "string",
-				"name": "reason",
-				"type": "string"
-			}
+				indexed: false,
+				internalType: "uint64",
+				name: "version",
+				type: "uint64",
+			},
 		],
-		"name": "SaucerSwapNotReachable",
-		"type": "error"
+		name: "Initialized",
+		type: "event",
 	},
 	{
-		"inputs": [],
-		"name": "SwapFailed",
-		"type": "error"
-	},
-	{
-		"inputs": [
+		anonymous: false,
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
+				indexed: true,
+				internalType: "address",
+				name: "previousOwner",
+				type: "address",
 			},
 			{
-				"internalType": "string",
-				"name": "reason",
-				"type": "string"
-			}
+				indexed: true,
+				internalType: "address",
+				name: "newOwner",
+				type: "address",
+			},
 		],
-		"name": "TokenNotReachable",
-		"type": "error"
+		name: "OwnershipTransferred",
+		type: "event",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		anonymous: false,
+		inputs: [
 			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
+				indexed: true,
+				internalType: "address",
+				name: "user",
+				type: "address",
 			},
 			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "totalCollateralUSD",
-				"type": "uint256"
+				indexed: true,
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
 			},
 			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "availableBorrows",
-				"type": "uint256"
+				indexed: false,
+				internalType: "bool",
+				name: "isLong",
+				type: "bool",
 			},
 			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "healthFactor",
-				"type": "uint256"
-			}
+				indexed: false,
+				internalType: "uint256",
+				name: "collateralReturned",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "debtRepaid",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "int256",
+				name: "realizedProfitUsdc",
+				type: "int256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "entryPrice",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "exitPrice",
+				type: "uint256",
+			},
 		],
-		"name": "DebugDeposit",
-		"type": "event"
+		name: "PositionClosed",
+		type: "event",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		anonymous: false,
+		inputs: [
 			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
+				indexed: true,
+				internalType: "address",
+				name: "user",
+				type: "address",
+			},
+			{
+				indexed: true,
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "bool",
+				name: "isLong",
+				type: "bool",
+			},
+			{
+				indexed: false,
+				internalType: "address",
+				name: "collateralAsset",
+				type: "address",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "marginAmount",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "totalCollateral",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "borrowedAmount",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "entryPrice",
+				type: "uint256",
+			},
 		],
-		"name": "DebugFlashLoanEnd",
-		"type": "event"
+		name: "PositionOpened",
+		type: "event",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		anonymous: false,
+		inputs: [
 			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
+				indexed: true,
+				internalType: "address",
+				name: "user",
+				type: "address",
+			},
+			{
+				indexed: true,
+				internalType: "address",
+				name: "proxy",
+				type: "address",
+			},
 		],
-		"name": "DebugFlashLoanStart",
-		"type": "event"
+		name: "ProxyCreated",
+		type: "event",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		anonymous: false,
+		inputs: [
 			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "hbarIn",
-				"type": "uint256"
+				indexed: true,
+				internalType: "address",
+				name: "token",
+				type: "address",
 			},
 			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "whbarOut",
-				"type": "uint256"
-			}
+				indexed: false,
+				internalType: "int32",
+				name: "responseCode",
+				type: "int32",
+			},
 		],
-		"name": "DebugWrapHBAR",
-		"type": "event"
+		name: "TokenAssociated",
+		type: "event",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		anonymous: false,
+		inputs: [
 			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "success",
-				"type": "bool"
+				indexed: true,
+				internalType: "address",
+				name: "implementation",
+				type: "address",
 			},
-			{
-				"indexed": false,
-				"internalType": "address",
-				"name": "addressesProvider",
-				"type": "address"
-			}
 		],
-		"name": "DiagnosticLendingPool",
-		"type": "event"
+		name: "Upgraded",
+		type: "event",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		inputs: [],
+		name: "UPGRADE_INTERFACE_VERSION",
+		outputs: [
 			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "success",
-				"type": "bool"
+				internalType: "string",
+				name: "",
+				type: "string",
 			},
-			{
-				"indexed": false,
-				"internalType": "address",
-				"name": "factory",
-				"type": "address"
-			}
 		],
-		"name": "DiagnosticSaucerSwap",
-		"type": "event"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		inputs: [],
+		name: "addressesProvider",
+		outputs: [
 			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "whbarSuccess",
-				"type": "bool"
+				internalType: "address",
+				name: "",
+				type: "address",
 			},
-			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "usdcSuccess",
-				"type": "bool"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "whbarBalance",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "usdcBalance",
-				"type": "uint256"
-			}
 		],
-		"name": "DiagnosticTokens",
-		"type": "event"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		inputs: [
 			{
-				"indexed": true,
-				"internalType": "address",
-				"name": "previousOwner",
-				"type": "address"
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
 			},
-			{
-				"indexed": true,
-				"internalType": "address",
-				"name": "newOwner",
-				"type": "address"
-			}
 		],
-		"name": "OwnershipTransferred",
-		"type": "event"
+		name: "closeLong",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		inputs: [
 			{
-				"indexed": true,
-				"internalType": "address",
-				"name": "user",
-				"type": "address"
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
 			},
-			{
-				"indexed": true,
-				"internalType": "uint256",
-				"name": "positionId",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "isLong",
-				"type": "bool"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "collateralReturned",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "debtRepaid",
-				"type": "uint256"
-			}
 		],
-		"name": "PositionClosed",
-		"type": "event"
+		name: "closeShort",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		inputs: [],
+		name: "createProxy",
+		outputs: [
 			{
-				"indexed": true,
-				"internalType": "address",
-				"name": "user",
-				"type": "address"
+				internalType: "address",
+				name: "proxy",
+				type: "address",
 			},
-			{
-				"indexed": true,
-				"internalType": "uint256",
-				"name": "positionId",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "bool",
-				"name": "isLong",
-				"type": "bool"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "marginAmount",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "leverageAmount",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "totalCollateral",
-				"type": "uint256"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "borrowedAmount",
-				"type": "uint256"
-			}
 		],
-		"name": "PositionOpened",
-		"type": "event"
+		stateMutability: "nonpayable",
+		type: "function",
 	},
 	{
-		"anonymous": false,
-		"inputs": [
+		inputs: [
 			{
-				"indexed": true,
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
+				internalType: "address",
+				name: "token",
+				type: "address",
 			},
-			{
-				"indexed": false,
-				"internalType": "int32",
-				"name": "responseCode",
-				"type": "int32"
-			}
 		],
-		"name": "TokenAssociated",
-		"type": "event"
+		name: "emergencyWithdrawRouter",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "ADDRESSES_PROVIDER",
-		"outputs": [
+		inputs: [
 			{
-				"internalType": "contract ILendingPoolAddressesProvider",
-				"name": "",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
+			{
+				internalType: "address",
+				name: "token",
+				type: "address",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		name: "emergencyWithdrawUser",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "BASIS_POINTS",
-		"outputs": [
+		inputs: [
 			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		name: "getAccountHealth",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "totalCollateralETH",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "totalDebtETH",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "availableBorrowsETH",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "currentLiquidationThreshold",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "ltv",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "healthFactor",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "FLASH_LOAN_PREMIUM",
-		"outputs": [
+		inputs: [
 			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
+			{
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		name: "getEstimatedProfit",
+		outputs: [
+			{
+				internalType: "int256",
+				name: "profitUsdc",
+				type: "int256",
+			},
+			{
+				internalType: "uint256",
+				name: "currentPrice",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "entryPrice",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "LENDING_POOL",
-		"outputs": [
+		inputs: [
 			{
-				"internalType": "contract ILendingPool",
-				"name": "",
-				"type": "address"
-			}
+				internalType: "bool",
+				name: "isLong",
+				type: "bool",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		name: "getMaxLeverage",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "maxLeverageBps",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "maxBorrowPerUnit",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "swapCostPerUnit",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "REFERRAL_CODE",
-		"outputs": [
+		inputs: [
 			{
-				"internalType": "uint16",
-				"name": "",
-				"type": "uint16"
-			}
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
+			{
+				internalType: "bool",
+				name: "isLong",
+				type: "bool",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		name: "getMaxLeverageForUser",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "maxLeverageBps",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "maxBorrowPerUnit",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "swapCostPerUnit",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "SLIPPAGE_TOLERANCE",
-		"outputs": [
+		inputs: [
 			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
+			{
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "VARIABLE_RATE",
-		"outputs": [
+		name: "getPosition",
+		outputs: [
 			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "associateTokens",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "checkConnections",
-		"outputs": [
-			{
-				"internalType": "bool",
-				"name": "lendingPoolOk",
-				"type": "bool"
-			},
-			{
-				"internalType": "bool",
-				"name": "saucerSwapOk",
-				"type": "bool"
-			},
-			{
-				"internalType": "bool",
-				"name": "whbarOk",
-				"type": "bool"
-			},
-			{
-				"internalType": "bool",
-				"name": "usdcOk",
-				"type": "bool"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "uint256",
-				"name": "positionId",
-				"type": "uint256"
-			}
-		],
-		"name": "closeLong",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "uint256",
-				"name": "positionId",
-				"type": "uint256"
-			}
-		],
-		"name": "closeShort",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "diagnoseConnections",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
-			}
-		],
-		"name": "emergencyWithdraw",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "address[]",
-				"name": "assets",
-				"type": "address[]"
-			},
-			{
-				"internalType": "uint256[]",
-				"name": "amounts",
-				"type": "uint256[]"
-			},
-			{
-				"internalType": "uint256[]",
-				"name": "premiums",
-				"type": "uint256[]"
-			},
-			{
-				"internalType": "address",
-				"name": "initiator",
-				"type": "address"
-			},
-			{
-				"internalType": "bytes",
-				"name": "params",
-				"type": "bytes"
-			}
-		],
-		"name": "executeOperation",
-		"outputs": [
-			{
-				"internalType": "bool",
-				"name": "",
-				"type": "bool"
-			}
-		],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "getAccountHealth",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "totalCollateralETH",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "totalDebtETH",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "availableBorrowsETH",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "currentLiquidationThreshold",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "ltv",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "healthFactor",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "getConnectionInfo",
-		"outputs": [
-			{
-				"internalType": "address",
-				"name": "lendingPoolAddr",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "addressesProviderAddr",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "routerAddr",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "routerFactory",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "whbarAddr",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "usdcAddr",
-				"type": "address"
-			},
-			{
-				"internalType": "uint256",
-				"name": "contractWhbarBalance",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "contractUsdcBalance",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "bool",
-				"name": "isLong",
-				"type": "bool"
-			}
-		],
-		"name": "getMaxLeverage",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "maxLeverageBps",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "maxBorrowPerUnit",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "swapCostPerUnit",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "address",
-				"name": "user",
-				"type": "address"
-			},
-			{
-				"internalType": "uint256",
-				"name": "positionId",
-				"type": "uint256"
-			}
-		],
-		"name": "getPosition",
-		"outputs": [
-			{
-				"components": [
+				components: [
 					{
-						"internalType": "bool",
-						"name": "isLong",
-						"type": "bool"
+						internalType: "bool",
+						name: "isLong",
+						type: "bool",
 					},
 					{
-						"internalType": "bool",
-						"name": "active",
-						"type": "bool"
+						internalType: "bool",
+						name: "active",
+						type: "bool",
 					},
 					{
-						"internalType": "uint256",
-						"name": "collateralAmount",
-						"type": "uint256"
+						internalType: "uint256",
+						name: "collateralAmount",
+						type: "uint256",
 					},
 					{
-						"internalType": "uint256",
-						"name": "debtAmount",
-						"type": "uint256"
+						internalType: "uint256",
+						name: "debtAmount",
+						type: "uint256",
 					},
 					{
-						"internalType": "address",
-						"name": "collateralAsset",
-						"type": "address"
+						internalType: "address",
+						name: "collateralAsset",
+						type: "address",
 					},
 					{
-						"internalType": "address",
-						"name": "debtAsset",
-						"type": "address"
+						internalType: "address",
+						name: "debtAsset",
+						type: "address",
 					},
 					{
-						"internalType": "uint256",
-						"name": "openTimestamp",
-						"type": "uint256"
-					}
+						internalType: "uint256",
+						name: "openTimestamp",
+						type: "uint256",
+					},
+					{
+						internalType: "uint256",
+						name: "entryPrice",
+						type: "uint256",
+					},
+					{
+						internalType: "uint256",
+						name: "marginAmount",
+						type: "uint256",
+					},
 				],
-				"internalType": "struct LeveragedTrading.Position",
-				"name": "",
-				"type": "tuple"
-			}
+				internalType: "struct IUserPositionProxy.Position",
+				name: "",
+				type: "tuple",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "user",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
 		],
-		"name": "getPositionCount",
-		"outputs": [
+		name: "getPositionCount",
+		outputs: [
 			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
+				internalType: "uint256",
+				name: "",
+				type: "uint256",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "user",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
 		],
-		"name": "getPositions",
-		"outputs": [
+		name: "getPositions",
+		outputs: [
 			{
-				"components": [
+				components: [
 					{
-						"internalType": "bool",
-						"name": "isLong",
-						"type": "bool"
+						internalType: "bool",
+						name: "isLong",
+						type: "bool",
 					},
 					{
-						"internalType": "bool",
-						"name": "active",
-						"type": "bool"
+						internalType: "bool",
+						name: "active",
+						type: "bool",
 					},
 					{
-						"internalType": "uint256",
-						"name": "collateralAmount",
-						"type": "uint256"
+						internalType: "uint256",
+						name: "collateralAmount",
+						type: "uint256",
 					},
 					{
-						"internalType": "uint256",
-						"name": "debtAmount",
-						"type": "uint256"
+						internalType: "uint256",
+						name: "debtAmount",
+						type: "uint256",
 					},
 					{
-						"internalType": "address",
-						"name": "collateralAsset",
-						"type": "address"
+						internalType: "address",
+						name: "collateralAsset",
+						type: "address",
 					},
 					{
-						"internalType": "address",
-						"name": "debtAsset",
-						"type": "address"
+						internalType: "address",
+						name: "debtAsset",
+						type: "address",
 					},
 					{
-						"internalType": "uint256",
-						"name": "openTimestamp",
-						"type": "uint256"
-					}
+						internalType: "uint256",
+						name: "openTimestamp",
+						type: "uint256",
+					},
+					{
+						internalType: "uint256",
+						name: "entryPrice",
+						type: "uint256",
+					},
+					{
+						internalType: "uint256",
+						name: "marginAmount",
+						type: "uint256",
+					},
 				],
-				"internalType": "struct LeveragedTrading.Position[]",
-				"name": "",
-				"type": "tuple[]"
-			}
+				internalType: "struct IUserPositionProxy.Position[]",
+				name: "",
+				type: "tuple[]",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "user",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
 		],
-		"name": "hasPosition",
-		"outputs": [
+		name: "getUserProxy",
+		outputs: [
 			{
-				"internalType": "bool",
-				"name": "",
-				"type": "bool"
-			}
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "initialize",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "initialized",
-		"outputs": [
+		inputs: [
 			{
-				"internalType": "bool",
-				"name": "",
-				"type": "bool"
-			}
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		name: "hasPosition",
+		outputs: [
+			{
+				internalType: "bool",
+				name: "",
+				type: "bool",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [
+		inputs: [
 			{
-				"internalType": "uint256",
-				"name": "marginAmount",
-				"type": "uint256"
+				internalType: "address",
+				name: "_positionImpl",
+				type: "address",
 			},
 			{
-				"internalType": "uint256",
-				"name": "leverageMultiplier",
-				"type": "uint256"
-			}
-		],
-		"name": "openLong",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "positionId",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "payable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "uint256",
-				"name": "marginAmount",
-				"type": "uint256"
+				internalType: "address",
+				name: "_addressesProvider",
+				type: "address",
 			},
 			{
-				"internalType": "uint256",
-				"name": "leverageMultiplier",
-				"type": "uint256"
-			}
-		],
-		"name": "openShort",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "positionId",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "owner",
-		"outputs": [
-			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
+				internalType: "address",
+				name: "_lendingPool",
+				type: "address",
 			},
 			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"name": "positions",
-		"outputs": [
-			{
-				"internalType": "bool",
-				"name": "isLong",
-				"type": "bool"
+				internalType: "address",
+				name: "_saucerSwapRouter",
+				type: "address",
 			},
 			{
-				"internalType": "bool",
-				"name": "active",
-				"type": "bool"
+				internalType: "address",
+				name: "_whbar",
+				type: "address",
 			},
 			{
-				"internalType": "uint256",
-				"name": "collateralAmount",
-				"type": "uint256"
+				internalType: "address",
+				name: "_whbarDepositor",
+				type: "address",
 			},
 			{
-				"internalType": "uint256",
-				"name": "debtAmount",
-				"type": "uint256"
+				internalType: "address",
+				name: "_usdc",
+				type: "address",
+			},
+		],
+		name: "initialize",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "initialized",
+		outputs: [
+			{
+				internalType: "bool",
+				name: "",
+				type: "bool",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "lendingPool",
+		outputs: [
+			{
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "uint256",
+				name: "marginAmount",
+				type: "uint256",
 			},
 			{
-				"internalType": "address",
-				"name": "collateralAsset",
-				"type": "address"
+				internalType: "uint256",
+				name: "leverageBps",
+				type: "uint256",
+			},
+		],
+		name: "openLongWithHbar",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
+		],
+		stateMutability: "payable",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "uint256",
+				name: "usdcAmount",
+				type: "uint256",
 			},
 			{
-				"internalType": "address",
-				"name": "debtAsset",
-				"type": "address"
+				internalType: "uint256",
+				name: "leverageBps",
+				type: "uint256",
+			},
+		],
+		name: "openLongWithUsdc",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
+		],
+		stateMutability: "nonpayable",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "uint256",
+				name: "marginAmount",
+				type: "uint256",
 			},
 			{
-				"internalType": "uint256",
-				"name": "openTimestamp",
-				"type": "uint256"
-			}
+				internalType: "uint256",
+				name: "leverageBps",
+				type: "uint256",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "protocolDataProvider",
-		"outputs": [
+		name: "openShortWithHbar",
+		outputs: [
 			{
-				"internalType": "contract IProtocolDataProvider",
-				"name": "",
-				"type": "address"
-			}
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		stateMutability: "payable",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "renounceOwnership",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "saucerSwapRouter",
-		"outputs": [
+		inputs: [
 			{
-				"internalType": "contract IUniswapV2Router",
-				"name": "",
-				"type": "address"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
-		],
-		"name": "testDeposit",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
+				internalType: "uint256",
+				name: "marginAmount",
+				type: "uint256",
 			},
 			{
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
+				internalType: "uint256",
+				name: "leverageBps",
+				type: "uint256",
+			},
 		],
-		"name": "testFlashLoan",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "testWrapHBAR",
-		"outputs": [
+		name: "openShortWithUsdc",
+		outputs: [
 			{
-				"internalType": "uint256",
-				"name": "whbarMinted",
-				"type": "uint256"
-			}
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
 		],
-		"stateMutability": "nonpayable",
-		"type": "function"
+		stateMutability: "nonpayable",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "tokensAssociated",
-		"outputs": [
+		inputs: [],
+		name: "owner",
+		outputs: [
 			{
-				"internalType": "bool",
-				"name": "",
-				"type": "bool"
-			}
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [
+		inputs: [],
+		name: "positionImpl",
+		outputs: [
 			{
-				"internalType": "address",
-				"name": "newOwner",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
 		],
-		"name": "transferOwnership",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "usdc",
-		"outputs": [
+		inputs: [],
+		name: "proxiableUUID",
+		outputs: [
 			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			}
+				internalType: "bytes32",
+				name: "",
+				type: "bytes32",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "whbar",
-		"outputs": [
+		inputs: [],
+		name: "renounceOwnership",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "saucerSwapRouter",
+		outputs: [
 			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		stateMutability: "view",
+		type: "function",
 	},
 	{
-		"inputs": [],
-		"name": "whbarDepositor",
-		"outputs": [
+		inputs: [
 			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			}
+				internalType: "address",
+				name: "_newImpl",
+				type: "address",
+			},
 		],
-		"stateMutability": "view",
-		"type": "function"
+		name: "setPositionImpl",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
 	},
 	{
-		"stateMutability": "payable",
-		"type": "receive"
-	}
-] as const;
+		inputs: [
+			{
+				internalType: "address",
+				name: "newOwner",
+				type: "address",
+			},
+		],
+		name: "transferOwnership",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "newImplementation",
+				type: "address",
+			},
+			{
+				internalType: "bytes",
+				name: "data",
+				type: "bytes",
+			},
+		],
+		name: "upgradeToAndCall",
+		outputs: [],
+		stateMutability: "payable",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "usdc",
+		outputs: [
+			{
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
+		],
+		name: "userProxies",
+		outputs: [
+			{
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "version",
+		outputs: [
+			{
+				internalType: "string",
+				name: "",
+				type: "string",
+			},
+		],
+		stateMutability: "pure",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "whbar",
+		outputs: [
+			{
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "whbarDepositor",
+		outputs: [
+			{
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		stateMutability: "payable",
+		type: "receive",
+	},
+];

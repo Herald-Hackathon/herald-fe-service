@@ -46,11 +46,11 @@ export default function PositionsTable({
 				</thead>
 				<tbody>
 					{positions.map((position) => (
-						<PositionRow
-							key={position.id}
-							position={position}
-							showClose={showClose}
-						/>
+					<PositionRow
+						key={position.id}
+						position={position}
+						showClose={showClose}
+					/>
 					))}
 				</tbody>
 			</table>

@@ -1,11 +1,95 @@
 import ChartContainer from "@/components/chart/ChartContainer";
 import PositionsContainer from "@/components/positions/PositionsContainer";
 import TradePanel from "@/components/trade/TradePanel";
+import { useCallback, useEffect, useState } from "react";
+import {
+	Responsive,
+	useContainerWidth,
+	type ResponsiveLayouts,
+} from "react-grid-layout";
+
+const LAYOUT_STORAGE_KEY = "herald-dashboard-layout";
+export const RESET_LAYOUT_EVENT = "herald-reset-dashboard-layout";
+
+const defaultLayouts: ResponsiveLayouts = {
+	xl: [
+		{ i: "chart", x: 0, y: 0, w: 10, h: 6, minW: 5, minH: 5 },
+		{ i: "positions", x: 0, y: 6, w: 10, h: 4, minW: 5, minH: 3 },
+		{ i: "trade", x: 10, y: 0, w: 4, h: 10, minW: 3, minH: 8 },
+	],
+	lg: [
+		{
+			i: "chart",
+			x: 0,
+			y: 0,
+			w: 8,
+			h: 6,
+			minW: 4,
+			minH: 4,
+		},
+		{ i: "positions", x: 0, y: 6, w: 8, h: 4, minW: 4, minH: 3 },
+		{ i: "trade", x: 8, y: 0, w: 4, h: 10, minW: 3, minH: 8 },
+	],
+	md: [
+		{ i: "chart", x: 0, y: 0, w: 10, h: 6 },
+		{ i: "positions", x: 0, y: 14, w: 10, h: 4 },
+		{ i: "trade", x: 0, y: 6, w: 10, h: 8 },
+	],
+	sm: [
+		{ i: "chart", x: 0, y: 0, w: 6, h: 6 },
+		{ i: "positions", x: 0, y: 14, w: 6, h: 4 },
+		{ i: "trade", x: 0, y: 6, w: 6, h: 8 },
+	],
+};
+
+function loadLayoutsFromStorage(): ResponsiveLayouts {
+	try {
+		const stored = localStorage.getItem(LAYOUT_STORAGE_KEY);
+		if (stored) {
+			const parsed = JSON.parse(stored) as ResponsiveLayouts;
+			if (parsed && typeof parsed === "object") return parsed;
+		}
+	} catch {
+		// ignore invalid or missing data
+	}
+	return defaultLayouts;
+}
+
+function saveLayoutsToStorage(layouts: ResponsiveLayouts) {
+	try {
+		localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(layouts));
+	} catch {
+		// ignore quota or other storage errors
+	}
+}
 
 export default function HomePage() {
+	const { width, containerRef, mounted } = useContainerWidth();
+	const [layouts, setLayouts] = useState<ResponsiveLayouts>(() =>
+		loadLayoutsFromStorage(),
+	);
+
+	useEffect(() => {
+		const handleResetLayout = () => {
+			setLayouts(defaultLayouts);
+			saveLayoutsToStorage(defaultLayouts);
+		};
+		window.addEventListener(RESET_LAYOUT_EVENT, handleResetLayout);
+		return () =>
+			window.removeEventListener(RESET_LAYOUT_EVENT, handleResetLayout);
+	}, []);
+
+	const handleLayoutChange = useCallback(
+		(_currentLayout: unknown, allLayouts: ResponsiveLayouts) => {
+			setLayouts(allLayouts);
+			saveLayoutsToStorage(allLayouts);
+		},
+		[],
+	);
+
 	return (
-		<div className="flex h-[calc(100vh-48px)] p-1 gap-1">
-			<div className="flex flex-col flex-1 gap-1 min-w-0">
+		<div ref={containerRef} className="flex   gap-1">
+			{/* <div className="flex flex-col flex-1 gap-1 min-w-0">
 				<div className="flex-2 min-h-0">
 					<ChartContainer />
 				</div>
@@ -15,7 +99,46 @@ export default function HomePage() {
 			</div>
 			<div className="w-90 shrink-0">
 				<TradePanel />
-			</div>
+			</div> */}
+
+			{mounted && (
+				<Responsive
+					layouts={layouts}
+					onLayoutChange={handleLayoutChange}
+					breakpoints={{
+						xl: 1280,
+						lg: 1024,
+						md: 768,
+						sm: 640,
+						xs: 480,
+						xxs: 0,
+					}}
+					cols={{ xl: 14, lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 }}
+					width={width}
+					rowHeight={80}
+					dragConfig={{
+						enabled: true,
+						cancel: "input[type=range], button, input, .close-position-modal",
+					}}
+					resizeConfig={{
+						enabled: true,
+						handles: ["se", "ne", "nw", "sw"],
+						// handleComponent: (
+						// 	<div className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize opacity-0 hover:opacity-50 bg-(--text-secondary) rounded-tl" />
+						// ),
+					}}
+				>
+					<div key="chart" className="overflow-hidden">
+						<ChartContainer />
+					</div>
+					<div key="positions" className="overflow-hidden">
+						<PositionsContainer />
+					</div>
+					<div key="trade" className="overflow-hidden">
+						<TradePanel />
+					</div>
+				</Responsive>
+			)}
 		</div>
 	);
 }

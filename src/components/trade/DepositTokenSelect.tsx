@@ -6,6 +6,7 @@ import { DEPOSIT_TOKENS } from "@/constants";
 import { useWallet } from "@/hooks/useWallet";
 import type { Token } from "@/types";
 import { cn } from "@/utils/cn";
+import { prettyNumber } from "@/utils/format";
 
 interface DepositTokenSelectProps {
 	value: Token;
@@ -94,8 +95,8 @@ function TokenOption({
 	});
 
 	const displayBalance = balance
-		? `${Number(formatUnits(balance.value, balance.decimals)).toFixed(2)}`
-		: "0.00";
+		? `${prettyNumber(Number(formatUnits(balance.value, balance.decimals)))}`
+		: "0.000";
 
 	return (
 		<button
