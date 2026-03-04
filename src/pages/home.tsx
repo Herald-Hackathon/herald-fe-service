@@ -118,7 +118,7 @@ export default function HomePage() {
 					rowHeight={80}
 					dragConfig={{
 						enabled: true,
-						cancel: "input[type=range], button, input",
+						cancel: "input[type=range], button, input, .close-position-modal",
 					}}
 					resizeConfig={{
 						enabled: true,

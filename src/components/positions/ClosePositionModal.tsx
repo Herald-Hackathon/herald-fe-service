@@ -7,6 +7,7 @@ import { useLeveragedTrading } from "@/hooks/useLeveragedTrading";
 import type { Position } from "@/types";
 import { cn } from "@/utils/cn";
 import { formatPrice } from "@/utils/format";
+import { formatUnits } from "viem";
 
 interface ClosePositionModalProps {
 	position: Position | null;
@@ -43,12 +44,14 @@ export default function ClosePositionModal({
 	const { closeLong, closeShort, isPending, isConfirming, isSuccess, error, reset } =
 		useLeveragedTrading();
 
+	console.log("profit", profit);
+
 	const isLong = position?.direction === "long";
 	const isBusy = isPending || isConfirming;
 
-	const profitUsdc = profit ? Number(profit.profitUsdc) / 1e8 : null;
-	const currentPrice = profit ? Number(profit.currentPrice) / 1e18 : null;
-	const entryPrice = profit ? Number(profit.entryPrice) / 1e18 : null;
+	const profitUsdc = profit ? Number(formatUnits(profit.profitUsdc, 6)) : null;
+	const currentPrice = profit ? Number(formatUnits(profit.currentPrice, 18)) : null;
+	const entryPrice = profit ? Number(formatUnits(profit.entryPrice, 18)) : null;
 
 	const isProfitable = profitUsdc !== null && profitUsdc >= 0;
 
@@ -82,6 +85,7 @@ export default function ClosePositionModal({
 	return (
 		<Dialog open={open} onOpenChange={(next) => { if (!isBusy) onOpenChange(next); }}>
 		<DialogContent
+			className="close-position-modal"
 			title="Close Position"
 			disableClose={isBusy}
 			description={
