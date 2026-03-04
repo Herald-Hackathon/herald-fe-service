@@ -4,6 +4,8 @@ import "./App.css";
 import Layout from "@/components/layout";
 import HeraldPage from "@/pages/herald";
 import HomePage from "./pages/home";
+import TermsOfUsePage from "@/pages/terms";
+import PrivacyPolicyPage from "@/pages/privacy";
 
 function App() {
 	return (
@@ -17,13 +19,25 @@ function App() {
 						</Layout>
 					}
 				/>
+				<Route
+					path="/terms"
+					element={
+						<Layout>
+							<TermsOfUsePage />
+						</Layout>
+					}
+				/>
+				<Route
+					path="/privacy"
+					element={
+						<Layout>
+							<PrivacyPolicyPage />
+						</Layout>
+					}
+				/>
 				<Route path="*" element={<HeraldPage />} />
 			</Routes>
-			<Toaster
-				position="top-right"
-				theme="dark"
-				richColors
-			/>
+			<Toaster position="top-right" theme="dark" richColors />
 		</>
 	);
 }
