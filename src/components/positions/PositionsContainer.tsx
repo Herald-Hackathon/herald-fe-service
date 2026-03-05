@@ -1,7 +1,5 @@
 import Tabs from "@/components/ui/Tabs";
-import {
-	TOKENS
-} from "@/constants";
+import { TOKENS } from "@/constants";
 import { useWallet } from "@/hooks/useWallet";
 import {
 	useGetPositions,
@@ -107,16 +105,20 @@ function mapApiPositions(
 				isUsdcPosition ? TOKENS.USDC.decimals : TOKENS.HBAR.decimals,
 			) || 0;
 		// Long: total_collateral in HBAR; short: total_collateral in USDC
-		const positionSizeHbar =
-			pos.is_long
-				? Number(formatUnits(BigInt(pos.total_collateral), TOKENS.HBAR.decimals)) || 0
-				: entryPrice > 0
-					? Number(formatUnits(BigInt(pos.total_collateral), TOKENS.USDC.decimals)) / entryPrice || 0
-					: 0;
-		const positionSizeUsdc =
-			pos.is_long
-				? positionSizeHbar * entryPrice
-				: Number(formatUnits(BigInt(pos.total_collateral), TOKENS.USDC.decimals)) || 0;
+		const positionSizeHbar = pos.is_long
+			? Number(
+					formatUnits(BigInt(pos.total_collateral), TOKENS.HBAR.decimals),
+				) || 0
+			: entryPrice > 0
+				? Number(
+						formatUnits(BigInt(pos.total_collateral), TOKENS.USDC.decimals),
+					) / entryPrice || 0
+				: 0;
+		const positionSizeUsdc = pos.is_long
+			? positionSizeHbar * entryPrice
+			: Number(
+					formatUnits(BigInt(pos.total_collateral), TOKENS.USDC.decimals),
+				) || 0;
 		const pnlGross = pos.is_long
 			? (price - entryPrice) * positionSizeHbar
 			: (entryPrice - price) * positionSizeHbar;
@@ -149,11 +151,11 @@ export default function PositionsContainer() {
 	const { address } = useWallet();
 	const currentPrice = usePriceStore((s) => s.prices["HBAR-USDC"]?.price ?? 0);
 
-	const {
-		data: positionsData,
-		refetch: refetchPositions,
-		isFetching: isLoadingPositions,
-	} = useGetPositions(address ?? "");
+	const status = activeTab === "position" ? "open" : "closed";
+	const { data: positionsData, refetch: refetchPositions } = useGetPositions(
+		address ?? "",
+		status,
+	);
 
 	const positions = useMemo<Position[]>(() => {
 		const items = positionsData?.data?.items;
@@ -161,34 +163,27 @@ export default function PositionsContainer() {
 		return mapApiPositions(items, currentPrice);
 	}, [positionsData, currentPrice]);
 
-	const openPositions = positions.filter((p) => p.status === "open");
-	const closedPositions = positions.filter((p) => p.status !== "open");
-	
 	return (
 		<div className="flex flex-col h-full bg-(--bg-secondary) rounded-lg overflow-hidden">
-			<div className="px-3 py-2 border-b border-(--border) flex justify-between items-center gap-3">
+			<div className="py-2 flex justify-between items-center">
 				<Tabs
 					tabs={TABS}
 					value={activeTab}
 					onChange={setActiveTab}
-					className="w-full "
+					className="w-full pl-3"
 				/>
-				<Button
-					size="sm"
-					onClick={() => refetchPositions()}
-					// disabled={isLoadingPositions}
-					loading={isLoadingPositions}
-				>
-					Refetch
-				</Button>
+				<div className="border-b border-(--border) pb-1 pr-3">
+					<Button size="sm" onClick={() => refetchPositions()}>
+						Refetch
+					</Button>
+				</div>
 			</div>
 
 			<div className="flex-1 overflow-auto">
-				{activeTab === "position" ? (
-					<PositionsTable positions={openPositions} showClose />
-				) : (
-					<PositionsTable positions={closedPositions} showClose={false} />
-				)}
+				<PositionsTable
+					positions={positions}
+					showClose={activeTab === "position"}
+				/>
 			</div>
 		</div>
 	);
