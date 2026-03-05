@@ -6,7 +6,7 @@ interface PnlDisplayProps {
 }
 
 function formatPnl(value: number): string {
-	const sign = value >= 0 ? "+" : "";
+	const sign = value >= 0 ? "+" : "-";
 	return `${sign}$${Math.abs(value).toFixed(2)}`;
 }
 
@@ -14,7 +14,7 @@ export default function PnlDisplay({ net, gross }: PnlDisplayProps) {
 	const isPositive = net >= 0;
 
 	return (
-		<div className="text-right">
+		<div className="text-left">
 			<div
 				className={cn(
 					"text-sm font-medium",

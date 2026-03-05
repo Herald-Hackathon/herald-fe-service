@@ -3,9 +3,13 @@ export function formatAddress(address: string): string {
 	return `${address.slice(0, 6)}...${address.slice(-4)}`;
 }
 
-export function formatPrice(price: number, decimals = 4): string {
+export function formatPrice(price: number, decimals = 6): string {
 	const num = Number(price);
-	return (Number.isNaN(num) ? 0 : num).toFixed(decimals);
+	const value = Number.isNaN(num) ? 0 : num;
+	return `${value.toLocaleString("en-US", {
+		minimumFractionDigits: 2,
+		maximumFractionDigits: decimals,
+	})}`;
 }
 
 export function formatPercent(pct: number): string {

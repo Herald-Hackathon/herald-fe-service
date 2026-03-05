@@ -42,11 +42,6 @@ export const LEVERAGED_TRADING_ABI = [
 		type: "error",
 	},
 	{
-		inputs: [],
-		name: "FailedDeployment",
-		type: "error",
-	},
-	{
 		inputs: [
 			{
 				internalType: "address",
@@ -63,24 +58,18 @@ export const LEVERAGED_TRADING_ABI = [
 		type: "error",
 	},
 	{
-		inputs: [
-			{
-				internalType: "uint256",
-				name: "balance",
-				type: "uint256",
-			},
-			{
-				internalType: "uint256",
-				name: "needed",
-				type: "uint256",
-			},
-		],
-		name: "InsufficientBalance",
+		inputs: [],
+		name: "InvalidFeeBps",
 		type: "error",
 	},
 	{
 		inputs: [],
 		name: "InvalidInitialization",
+		type: "error",
+	},
+	{
+		inputs: [],
+		name: "NoFeesToWithdraw",
 		type: "error",
 	},
 	{
@@ -91,6 +80,11 @@ export const LEVERAGED_TRADING_ABI = [
 	{
 		inputs: [],
 		name: "NotInitializing",
+		type: "error",
+	},
+	{
+		inputs: [],
+		name: "NotLiquidator",
 		type: "error",
 	},
 	{
@@ -146,6 +140,56 @@ export const LEVERAGED_TRADING_ABI = [
 		anonymous: false,
 		inputs: [
 			{
+				indexed: true,
+				internalType: "address",
+				name: "user",
+				type: "address",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "whbarAmount",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "usdcAmount",
+				type: "uint256",
+			},
+		],
+		name: "Claimed",
+		type: "event",
+	},
+	{
+		anonymous: false,
+		inputs: [
+			{
+				indexed: true,
+				internalType: "address",
+				name: "to",
+				type: "address",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "whbarAmount",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "usdcAmount",
+				type: "uint256",
+			},
+		],
+		name: "FeesWithdrawn",
+		type: "event",
+	},
+	{
+		anonymous: false,
+		inputs: [
+			{
 				indexed: false,
 				internalType: "uint64",
 				name: "version",
@@ -153,6 +197,74 @@ export const LEVERAGED_TRADING_ABI = [
 			},
 		],
 		name: "Initialized",
+		type: "event",
+	},
+	{
+		anonymous: false,
+		inputs: [
+			{
+				indexed: true,
+				internalType: "address",
+				name: "user",
+				type: "address",
+			},
+			{
+				indexed: true,
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "bool",
+				name: "isLong",
+				type: "bool",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "claimableAmount",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "feeAmount",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "address",
+				name: "claimableToken",
+				type: "address",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "exitPrice",
+				type: "uint256",
+			},
+		],
+		name: "LiquidationPositionClosed",
+		type: "event",
+	},
+	{
+		anonymous: false,
+		inputs: [
+			{
+				indexed: true,
+				internalType: "address",
+				name: "oldLiquidator",
+				type: "address",
+			},
+			{
+				indexed: true,
+				internalType: "address",
+				name: "newLiquidator",
+				type: "address",
+			},
+		],
+		name: "LiquidatorUpdated",
 		type: "event",
 	},
 	{
@@ -172,6 +284,25 @@ export const LEVERAGED_TRADING_ABI = [
 			},
 		],
 		name: "OwnershipTransferred",
+		type: "event",
+	},
+	{
+		anonymous: false,
+		inputs: [
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "oldFeeBps",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "newFeeBps",
+				type: "uint256",
+			},
+		],
+		name: "PlatformFeeUpdated",
 		type: "event",
 	},
 	{
@@ -258,6 +389,12 @@ export const LEVERAGED_TRADING_ABI = [
 			},
 			{
 				indexed: false,
+				internalType: "address",
+				name: "depositToken",
+				type: "address",
+			},
+			{
+				indexed: false,
 				internalType: "uint256",
 				name: "marginAmount",
 				type: "uint256",
@@ -278,6 +415,12 @@ export const LEVERAGED_TRADING_ABI = [
 				indexed: false,
 				internalType: "uint256",
 				name: "entryPrice",
+				type: "uint256",
+			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "leverageBps",
 				type: "uint256",
 			},
 		],
@@ -350,6 +493,32 @@ export const LEVERAGED_TRADING_ABI = [
 	},
 	{
 		inputs: [],
+		name: "accumulatedFeeUsdc",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "accumulatedFeeWhbar",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [],
 		name: "addressesProvider",
 		outputs: [
 			{
@@ -362,6 +531,26 @@ export const LEVERAGED_TRADING_ABI = [
 		type: "function",
 	},
 	{
+		inputs: [],
+		name: "beacon",
+		outputs: [
+			{
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "claim",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
+	},
+	{
 		inputs: [
 			{
 				internalType: "uint256",
@@ -370,6 +559,24 @@ export const LEVERAGED_TRADING_ABI = [
 			},
 		],
 		name: "closeLong",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
+			{
+				internalType: "uint256[]",
+				name: "positionIds",
+				type: "uint256[]",
+			},
+		],
+		name: "closePositionDueToLiquidation",
 		outputs: [],
 		stateMutability: "nonpayable",
 		type: "function",
@@ -482,6 +689,49 @@ export const LEVERAGED_TRADING_ABI = [
 				name: "_user",
 				type: "address",
 			},
+		],
+		name: "getClaimableAmount",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "whbarAmount",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "usdcAmount",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
+		],
+		name: "getEstimatedLiquidationPrice",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
 			{
 				internalType: "uint256",
 				name: "positionId",
@@ -518,6 +768,79 @@ export const LEVERAGED_TRADING_ABI = [
 			},
 		],
 		name: "getMaxLeverage",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "maxLeverageBps",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "maxBorrowPerUnit",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "swapCostPerUnit",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "bool",
+				name: "isLong",
+				type: "bool",
+			},
+			{
+				internalType: "bool",
+				name: "isUsdcMargin",
+				type: "bool",
+			},
+		],
+		name: "getMaxLeverage",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "maxLeverageBps",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "maxBorrowPerUnit",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "swapCostPerUnit",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
+			{
+				internalType: "bool",
+				name: "isLong",
+				type: "bool",
+			},
+			{
+				internalType: "bool",
+				name: "isUsdcMargin",
+				type: "bool",
+			},
+		],
+		name: "getMaxLeverageForUser",
 		outputs: [
 			{
 				internalType: "uint256",
@@ -665,6 +988,77 @@ export const LEVERAGED_TRADING_ABI = [
 	{
 		inputs: [
 			{
+				internalType: "uint256",
+				name: "depositAmount",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "leverageBps",
+				type: "uint256",
+			},
+			{
+				internalType: "bool",
+				name: "isLong",
+				type: "bool",
+			},
+			{
+				internalType: "bool",
+				name: "isUsdcMargin",
+				type: "bool",
+			},
+		],
+		name: "getPositionPreview",
+		outputs: [
+			{
+				components: [
+					{
+						internalType: "uint256",
+						name: "collateralAmount",
+						type: "uint256",
+					},
+					{
+						internalType: "uint256",
+						name: "debtAmount",
+						type: "uint256",
+					},
+					{
+						internalType: "uint256",
+						name: "entryPrice",
+						type: "uint256",
+					},
+					{
+						internalType: "uint256",
+						name: "liquidationPrice",
+						type: "uint256",
+					},
+					{
+						internalType: "uint256",
+						name: "positionSizeUsd",
+						type: "uint256",
+					},
+					{
+						internalType: "address",
+						name: "collateralAsset",
+						type: "address",
+					},
+					{
+						internalType: "address",
+						name: "debtAsset",
+						type: "address",
+					},
+				],
+				internalType: "struct LeveragedTradingRouter.PositionPreview",
+				name: "preview",
+				type: "tuple",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
 				internalType: "address",
 				name: "_user",
 				type: "address",
@@ -770,7 +1164,7 @@ export const LEVERAGED_TRADING_ABI = [
 		inputs: [
 			{
 				internalType: "address",
-				name: "_positionImpl",
+				name: "_beacon",
 				type: "address",
 			},
 			{
@@ -823,8 +1217,65 @@ export const LEVERAGED_TRADING_ABI = [
 		type: "function",
 	},
 	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
+			{
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
+		],
+		name: "isPositionLiquidated",
+		outputs: [
+			{
+				internalType: "bool",
+				name: "isLiquidated",
+				type: "bool",
+			},
+			{
+				internalType: "uint256",
+				name: "actualCollateral",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "storedCollateral",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "actualDebt",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "storedDebt",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
 		inputs: [],
 		name: "lendingPool",
+		outputs: [
+			{
+				internalType: "address",
+				name: "",
+				type: "address",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [],
+		name: "liquidator",
 		outputs: [
 			{
 				internalType: "address",
@@ -946,12 +1397,12 @@ export const LEVERAGED_TRADING_ABI = [
 	},
 	{
 		inputs: [],
-		name: "positionImpl",
+		name: "platformFeeBps",
 		outputs: [
 			{
-				internalType: "address",
+				internalType: "uint256",
 				name: "",
-				type: "address",
+				type: "uint256",
 			},
 		],
 		stateMutability: "view",
@@ -994,11 +1445,37 @@ export const LEVERAGED_TRADING_ABI = [
 		inputs: [
 			{
 				internalType: "address",
-				name: "_newImpl",
+				name: "_beacon",
 				type: "address",
 			},
 		],
-		name: "setPositionImpl",
+		name: "setBeacon",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "_liquidator",
+				type: "address",
+			},
+		],
+		name: "setLiquidator",
+		outputs: [],
+		stateMutability: "nonpayable",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "uint256",
+				name: "_feeBps",
+				type: "uint256",
+			},
+		],
+		name: "setPlatformFee",
 		outputs: [],
 		stateMutability: "nonpayable",
 		type: "function",
@@ -1103,6 +1580,19 @@ export const LEVERAGED_TRADING_ABI = [
 			},
 		],
 		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "to",
+				type: "address",
+			},
+		],
+		name: "withdrawFees",
+		outputs: [],
+		stateMutability: "nonpayable",
 		type: "function",
 	},
 	{

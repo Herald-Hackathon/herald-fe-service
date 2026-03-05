@@ -8,11 +8,14 @@ export interface Position {
 	entry_price: number;
 	is_long: boolean;
 	leverage_amount: number;
+	leverage_level: number;
 	margin_amount: number;
 	open_tx_hash: string;
 	position_id: number;
 	status: string;
 	total_collateral: number;
+	deposit_token: string;
+	collateral_asset: string;
 	updated_at: string;
 	user: string;
 }
@@ -28,13 +31,14 @@ export interface GetPositionsResponse {
 	};
 }
 
-export function useGetPositions(user: string) {
+export function useGetPositions(user: string, status?: string) {
 	return useQuery({
-		queryKey: ["getPositions", user],
+		queryKey: ["getPositions", user, status],
 		queryFn: () =>
 			get<GetPositionsResponse>("/public/positions", {
-				params: { user: user.toLowerCase() },
+				params: { user: user.toLowerCase(), ...(status && { status }) },
 			}),
 		enabled: !!user,
+		staleTime: 0,
 	});
 }

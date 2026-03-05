@@ -105,20 +105,20 @@ export default function ClosePositionModal({
 							{entryPrice !== null && (
 								<ProfitRow
 									label="Entry Price"
-									value={`$${formatPrice(entryPrice, 4)}`}
+									value={`$${formatPrice(entryPrice)}`}
 								/>
 							)}
 							{currentPrice !== null && (
 								<ProfitRow
 									label="Current Price"
-									value={`$${formatPrice(currentPrice, 4)}`}
+									value={`$${formatPrice(currentPrice)}`}
 								/>
 							)}
 							<ProfitRow
 								label="Deposit"
 								value={
 									position
-										? `${position.depositAmount.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} USDC`
+										? `${position.depositAmount} ${position.depositToken}`
 										: "—"
 								}
 							/>

@@ -9,14 +9,16 @@ interface LeverageSliderProps {
 	value: number;
 	onChange: (value: number) => void;
 	direction: TradeDirection;
+	isUSDCMargin: boolean;
 }
 
 export default function LeverageSlider({
 	value,
 	onChange,
 	direction,
+	isUSDCMargin,
 }: LeverageSliderProps) {
-	const { maxLeverage } = useGetMaxLeverage(direction);
+	const { maxLeverage } = useGetMaxLeverage(direction, isUSDCMargin);
 
 	useEffect(() => {
 		if (value > maxLeverage) onChange(maxLeverage);

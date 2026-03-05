@@ -14,14 +14,14 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 		{ label: "Position Value", value: formatUsd(data.positionValue, 2) },
 		{
 			label: "Entry Price",
-			value: `${formatPrice(data.entryPrice, 4)} USDC`,
+			value: `${formatPrice(data.entryPrice)} USDC`,
 		},
 		{
 			label: "Estimated Liquidation Price",
-			value: `${formatPrice(data.estLiquidationPrice, 4)} USDC`,
+			value: `${formatPrice(data.estLiquidationPrice)} USDC`,
 		},
-		{ label: "Platform Fee", value: formatUsd(data.platformFee, 4) },
-		{ label: "Trading Fee", value: formatUsd(data.tradingFee, 4) },
+		{ label: "Platform Fee", value: formatUsd(data.platformFee) },
+		{ label: "Trading Fee", value: formatUsd(data.tradingFee) },
 		{
 			label: "Hourly Borrow Fee",
 			value: formatTokenAmount(data.hourlyBorrowFee, data.positionSizeUnit),

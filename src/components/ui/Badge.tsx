@@ -9,8 +9,8 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-	green: "bg-(--green)/20 text-(--green)",
-	red: "bg-(--red)/20 text-(--red)",
+	green: "bg-(--green) text-white",
+	red: "bg-(--red) text-white",
 	neutral: "bg-(--bg-tertiary) text-(--text-secondary)",
 };
 

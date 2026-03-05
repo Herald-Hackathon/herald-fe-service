@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from "react";
+import { Loader2 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
 type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
@@ -7,6 +8,7 @@ type ButtonSize = "sm" | "md" | "lg";
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	variant?: ButtonVariant;
 	size?: ButtonSize;
+	loading?: boolean;
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
@@ -24,26 +26,36 @@ const sizeStyles: Record<ButtonSize, string> = {
 	lg: "px-6 py-3 text-base",
 };
 
+const loaderSizes: Record<ButtonSize, number> = {
+	sm: 12,
+	md: 14,
+	lg: 16,
+};
+
 export default function Button({
 	variant = "primary",
 	size = "md",
 	className,
 	disabled,
+	loading = false,
 	children,
 	...props
 }: ButtonProps) {
+	const isDisabled = disabled || loading;
+
 	return (
 		<button
 			className={cn(
-				"rounded-lg font-medium transition-all cursor-pointer",
+				"rounded-lg font-medium transition-all cursor-pointer inline-flex items-center justify-center gap-2",
 				"disabled:opacity-50 disabled:cursor-not-allowed",
 				variantStyles[variant],
 				sizeStyles[size],
 				className,
 			)}
-			disabled={disabled}
+			disabled={isDisabled}
 			{...props}
 		>
+			{loading && <Loader2 size={loaderSizes[size]} className="animate-spin shrink-0" />}
 			{children}
 		</button>
 	);
