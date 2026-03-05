@@ -68,8 +68,6 @@ export default function WalletDropdown() {
 
 	if (!isConnected) return null;
 
-	console.log("connector: ", connector);
-
 	return (
 		<div className="relative" ref={dropdownRef}>
 			<button

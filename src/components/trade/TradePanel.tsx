@@ -14,8 +14,14 @@ import SubmitButton from "./SubmitButton";
 
 export default function TradePanel() {
 	const { isConnected, address, connect } = useWallet();
-	const { openLong, openShort, isPending, isConfirming } =
-		useLeveragedTrading();
+	const {
+		openLongWithUsdc,
+		openLongWithHbar,
+		openShortWithUsdc,
+		openShortWithHbar,
+		isPending,
+		isConfirming,
+	} = useLeveragedTrading();
 	const {
 		depositToken,
 		setDepositToken,
@@ -71,6 +77,7 @@ export default function TradePanel() {
 					value={leverage}
 					onChange={setLeverage}
 					direction={direction}
+					isUSDCMargin={depositToken.symbol === "USDC"}
 				/>
 
 				{isConnected ? (
@@ -79,10 +86,13 @@ export default function TradePanel() {
 						disabled={!isValid || isPending || isConfirming}
 						onClick={() => {
 							const amount = Number.parseFloat(depositAmount);
+							const isUsdc = depositToken.symbol === "USDC";
 							if (direction === "long") {
-								openLong(amount, leverage);
+								if (isUsdc) openLongWithUsdc(amount, leverage);
+								else openLongWithHbar(amount, leverage);
 							} else {
-								openShort(amount, leverage);
+								if (isUsdc) openShortWithUsdc(amount, leverage);
+								else openShortWithHbar(amount, leverage);
 							}
 						}}
 					/>

@@ -18,7 +18,7 @@ function getResult<T>(item: { result?: T; status: string } | undefined): T | und
 	return item?.status === "success" ? item.result : undefined;
 }
 
-export function useGetMaxLeverage(direction: TradeDirection) {
+export function useGetMaxLeverage(direction: TradeDirection, isUSDCMargin: boolean) {
 	const { address } = useWallet();
 	const isLong = direction === "long";
 
@@ -35,16 +35,16 @@ export function useGetMaxLeverage(direction: TradeDirection) {
 				address: LEVERAGED_TRADING_ADDRESS,
 				abi: LEVERAGED_TRADING_ABI,
 				functionName: "getMaxLeverage",
-				args: [isLong],
+				args: [isLong, isUSDCMargin],
 			},
 			{
 				address: LEVERAGED_TRADING_ADDRESS,
 				abi: LEVERAGED_TRADING_ABI,
 				functionName: "getMaxLeverageForUser",
-				args: [address, isLong],
+				args: [address, isLong, isUSDCMargin],
 			},
 		];
-	}, [address, isLong]);
+	}, [address, isLong, isUSDCMargin]);
 
 	// ABI type is loose; useReadContracts expects stricter Abi types
 	const { data, ...rest } = useReadContracts({

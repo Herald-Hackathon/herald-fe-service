@@ -1,26 +1,32 @@
-import { useState } from "react";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import type { Position } from "@/types";
-import { formatPrice, formatUsd } from "@/utils/format";
-import ClosePositionModal from "./ClosePositionModal";
+import { formatPrice } from "@/utils/format";
 import PnlDisplay from "./PnlDisplay";
 
 interface PositionRowProps {
 	position: Position;
 	showClose?: boolean;
+	positionSizeDisplayToken: "HBAR" | "USDC";
+	liquidationPrice: number;
+	onCloseClick?: (position: Position) => void;
 }
 
 export default function PositionRow({
 	position,
 	showClose = true,
+	positionSizeDisplayToken,
+	liquidationPrice,
+	onCloseClick,
 }: PositionRowProps) {
+	const displayAmount =
+		positionSizeDisplayToken === "HBAR"
+			? position.positionSizeHbar
+			: position.positionSizeUsdc;
 	const isLong = position.direction === "long";
-	const [modalOpen, setModalOpen] = useState(false);
 
 	return (
-		<>
-			<tr className="border-b border-(--border) hover:bg-(--bg-tertiary)/50 transition-colors">
+		<tr className="border-b border-(--border) hover:bg-(--bg-tertiary)/50 transition-colors">
 				<td className="px-3 py-3 text-sm">
 					<div className="font-medium text-(--text-primary)">{position.pair}</div>
 					<Badge variant={isLong ? "green" : "red"}>
@@ -28,19 +34,18 @@ export default function PositionRow({
 					</Badge>
 				</td>
 				<td className="px-3 py-3 text-sm text-(--text-primary)">
-					{formatUsd(position.positionValue, 2)}
 					<div className="text-xs text-(--text-secondary)">
-						{position.positionSize} {position.pair.split("-")[0]}
+						{formatPrice(displayAmount)} {positionSizeDisplayToken}
 					</div>
 				</td>
 				<td className="px-3 py-3 text-sm text-(--text-primary)">
-					{formatUsd(position.depositAmount, 3)}
+					{position.depositAmount} {position.depositToken}
 				</td>
 				<td className="px-3 py-3 text-sm text-(--text-primary)">
-					{formatPrice(position.entryPrice, 4)}
+					{formatPrice(position.entryPrice)}
 				</td>
 				<td className="px-3 py-3 text-sm text-(--text-primary)">
-					{formatPrice(position.estLiquidationPrice, 4)}
+					{formatPrice(liquidationPrice)}
 				</td>
 				<td className="px-3 py-3">
 					<PnlDisplay net={position.pnlNet} gross={position.pnlGross} />
@@ -63,19 +68,12 @@ export default function PositionRow({
 						<Button
 							variant="danger"
 							size="sm"
-							onClick={() => setModalOpen(true)}
+							onClick={() => onCloseClick?.(position)}
 						>
 							Close
 						</Button>
 					)}
 				</td>
 			</tr>
-
-		<ClosePositionModal
-			position={position}
-			open={modalOpen}
-			onOpenChange={setModalOpen}
-		/>
-		</>
 	);
 }

@@ -8,11 +8,14 @@ export interface Position {
 	entry_price: number;
 	is_long: boolean;
 	leverage_amount: number;
+	leverage_level: number;
 	margin_amount: number;
 	open_tx_hash: string;
 	position_id: number;
 	status: string;
 	total_collateral: number;
+	deposit_token: string;
+	collateral_asset: string;
 	updated_at: string;
 	user: string;
 }

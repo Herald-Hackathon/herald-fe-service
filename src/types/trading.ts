@@ -58,8 +58,8 @@ export interface Position {
 	depositToken: string;
 	depositAmount: number;
 	leverage: number;
-	positionSize: number;
-	positionValue: number;
+	positionSizeHbar: number;
+	positionSizeUsdc: number;
 	entryPrice: number;
 	currentPrice: number;
 	estLiquidationPrice: number;
