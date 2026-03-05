@@ -8,6 +8,7 @@ import PnlDisplay from "./PnlDisplay";
 interface PositionRowProps {
 	position: Position;
 	showClose?: boolean;
+	showLiquidationPrice?: boolean;
 	positionSizeDisplayToken: "HBAR" | "USDC";
 	liquidationPrice: number;
 	onCloseClick?: (position: Position) => void;
@@ -16,6 +17,7 @@ interface PositionRowProps {
 export default function PositionRow({
 	position,
 	showClose = true,
+	showLiquidationPrice = true,
 	positionSizeDisplayToken,
 	liquidationPrice,
 	onCloseClick,
@@ -50,9 +52,11 @@ export default function PositionRow({
 				<td className="px-3 py-3 text-sm text-(--text-primary)">
 					{formatPrice(position.entryPrice)}
 				</td>
-				<td className="px-3 py-3 text-sm text-(--text-primary)">
-					{formatPrice(liquidationPrice)}
-				</td>
+				{showLiquidationPrice && (
+					<td className="px-3 py-3 text-sm text-(--text-primary)">
+						{formatPrice(liquidationPrice)}
+					</td>
+				)}
 				<td className="px-3 py-3">
 					<PnlDisplay net={position.pnlNet} gross={position.pnlGross} />
 				</td>

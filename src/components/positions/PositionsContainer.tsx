@@ -183,6 +183,7 @@ export default function PositionsContainer() {
 				<PositionsTable
 					positions={positions}
 					showClose={activeTab === "position"}
+					showLiquidationPrice={activeTab === "position"}
 				/>
 			</div>
 		</div>

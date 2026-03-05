@@ -10,6 +10,7 @@ import PositionRow from "./PositionRow";
 interface PositionsTableProps {
 	positions: Position[];
 	showClose?: boolean;
+	showLiquidationPrice?: boolean;
 }
 
 const COLUMN_HEADERS = [
@@ -24,6 +25,7 @@ const COLUMN_HEADERS = [
 export default function PositionsTable({
 	positions,
 	showClose = true,
+	showLiquidationPrice = true,
 }: PositionsTableProps) {
 	const { address: userAddress } = useAccount();
 	const [modalOpen, setModalOpen] = useState(false);
@@ -79,14 +81,16 @@ export default function PositionsTable({
 								</button>
 							</div>
 						</th>
-						{COLUMN_HEADERS.slice(1).map((header) => (
-							<th
-								key={header}
-								className="px-3 py-2 text-left text-xs font-medium text-(--text-secondary)"
-							>
-								{header}
-							</th>
-						))}
+						{COLUMN_HEADERS.slice(1)
+							.filter((h) => h !== "Est Liq. Price" || showLiquidationPrice)
+							.map((header) => (
+								<th
+									key={header}
+									className="px-3 py-2 text-left text-xs font-medium text-(--text-secondary)"
+								>
+									{header}
+								</th>
+							))}
 					</tr>
 				</thead>
 				<tbody>
@@ -95,6 +99,7 @@ export default function PositionsTable({
 							key={position.id}
 							position={position}
 							showClose={showClose}
+							showLiquidationPrice={showLiquidationPrice}
 							positionSizeDisplayToken={positionSizeDisplayToken}
 							liquidationPrice={
 								liquidationPrice
