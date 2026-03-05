@@ -18,7 +18,6 @@ const COLUMN_HEADERS = [
 	"Entry Price",
 	"Est Liq. Price",
 	"PnL (Net/Gross)",
-	"Status",
 	"Action",
 ];
 
@@ -41,6 +40,7 @@ export default function PositionsTable({
 		setModalOpen(open);
 		if (!open) setSelectedPosition(null);
 	};
+	
 	const { data: liquidationPrice } = useReadContract({
 		address: LEVERAGED_TRADING_ADDRESS,
 		abi: LEVERAGED_TRADING_ABI,

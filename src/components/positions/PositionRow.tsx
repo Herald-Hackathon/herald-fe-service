@@ -1,6 +1,7 @@
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import type { Position } from "@/types";
+import { cn } from "@/utils/cn";
 import { formatPrice } from "@/utils/format";
 import PnlDisplay from "./PnlDisplay";
 
@@ -33,8 +34,13 @@ export default function PositionRow({
 						{isLong ? "Long" : "Short"} {position.leverage}x
 					</Badge>
 				</td>
-				<td className="px-3 py-3 text-sm text-(--text-primary)">
-					<div className="text-xs text-(--text-secondary)">
+				<td className="px-3 py-3 text-sm">
+					<div
+						className={cn(
+							"text-xs font-medium",
+							isLong ? "text-(--green)" : "text-(--red)",
+						)}
+					>
 						{formatPrice(displayAmount)} {positionSizeDisplayToken}
 					</div>
 				</td>
@@ -49,19 +55,6 @@ export default function PositionRow({
 				</td>
 				<td className="px-3 py-3">
 					<PnlDisplay net={position.pnlNet} gross={position.pnlGross} />
-				</td>
-				<td className="px-3 py-3 text-sm">
-					<Badge
-						variant={
-							position.status === "open"
-								? "green"
-								: position.status === "liquidated"
-									? "red"
-									: "neutral"
-						}
-					>
-						{position.status.charAt(0).toUpperCase() + position.status.slice(1)}
-					</Badge>
 				</td>
 				<td className="px-3 py-3">
 					{showClose && position.status === "open" && (

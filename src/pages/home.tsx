@@ -88,7 +88,7 @@ export default function HomePage() {
 	);
 
 	return (
-		<div ref={containerRef} className="flex   gap-1">
+		<div ref={containerRef}>
 			{/* <div className="flex flex-col flex-1 gap-1 min-w-0">
 				<div className="flex-2 min-h-0">
 					<ChartContainer />
@@ -115,7 +115,7 @@ export default function HomePage() {
 					}}
 					cols={{ xl: 14, lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 }}
 					width={width}
-					rowHeight={80}
+					rowHeight={100}
 					dragConfig={{
 						enabled: true,
 						cancel: "input[type=range], button, input, .close-position-modal",
@@ -123,9 +123,6 @@ export default function HomePage() {
 					resizeConfig={{
 						enabled: true,
 						handles: ["se", "ne", "nw", "sw"],
-						// handleComponent: (
-						// 	<div className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize opacity-0 hover:opacity-50 bg-(--text-secondary) rounded-tl" />
-						// ),
 					}}
 				>
 					<div key="chart" className="overflow-hidden">
