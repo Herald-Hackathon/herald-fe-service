@@ -5,9 +5,5 @@ interface SkeletonProps {
 }
 
 export default function Skeleton({ className }: SkeletonProps) {
-	return (
-		<div
-			className={cn("animate-pulse rounded bg-(--bg-tertiary)", className)}
-		/>
-	);
+	return <div className={cn("rounded-lg shimmer", className)} />;
 }

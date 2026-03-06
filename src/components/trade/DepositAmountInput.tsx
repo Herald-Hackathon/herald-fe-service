@@ -12,11 +12,13 @@ export default function DepositAmountInput({
 	onMax,
 }: DepositAmountInputProps) {
 	return (
-		<div className="space-y-1">
-			<span className="text-xs text-(--text-secondary)">Deposit Amount</span>
+		<div className="space-y-1.5">
+			<span className="text-xs text-(--text-secondary) uppercase tracking-wider">
+				Deposit Amount
+			</span>
 			<Input
 				type="number"
-				placeholder="0"
+				placeholder="0.00"
 				value={value}
 				onChange={(e) => onChange(e.target.value)}
 				min="0"
@@ -25,7 +27,7 @@ export default function DepositAmountInput({
 					<button
 						type="button"
 						onClick={onMax}
-						className="text-xs font-semibold text-(--green) hover:brightness-110 cursor-pointer"
+						className="text-xs font-bold text-(--green) hover:text-[#00d490] text-glow-green transition-colors cursor-pointer"
 					>
 						MAX
 					</button>

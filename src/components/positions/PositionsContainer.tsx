@@ -11,79 +11,6 @@ import { useMemo, useState } from "react";
 import { formatUnits } from "viem";
 import PositionsTable from "./PositionsTable";
 
-// --- SMC (on-chain) approach — kept for reference ---
-// import { useAccount, useReadContracts } from "wagmi";
-// import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS } from "@/constants";
-//
-// interface PositionInfo {
-// 	active: boolean;
-// 	collateralAmount: bigint;
-// 	collateralAsset: string;
-// 	debtAmount: bigint;
-// 	debtAsset: string;
-// 	entryPrice: bigint;
-// 	isLong: boolean;
-// 	marginAmount: bigint;
-// 	openTimestamp: bigint;
-// }
-//
-// interface PositionsDataFromContract {
-// 	[positionId: number]: PositionInfo;
-// }
-//
-// function mapContractPositions(
-// 	contractPositions: PositionInfo[],
-// 	currentPrice: number,
-// ): Position[] {
-// 	return contractPositions.map((pos, index) => {
-// 		const entryPrice = Number(pos.entryPrice) / 1e18;
-// 		const collateralAmount = Number(pos.collateralAmount) / 1e8;
-// 		const marginAmount = Number(pos.marginAmount) / 1e8;
-// 		const debtAmount = Number(pos.debtAmount) / 1e8;
-// 		const leverage = marginAmount > 0 ? collateralAmount / marginAmount : 1;
-// 		const positionSize = debtAmount;
-// 		const positionValue = positionSize * entryPrice;
-// 		const pnlGross = pos.isLong
-// 			? (currentPrice - entryPrice) * positionSize
-// 			: (entryPrice - currentPrice) * positionSize;
-// 		return {
-// 			id: index.toString(),
-// 			pair: "HBAR-USDC",
-// 			direction: pos.isLong ? "long" : "short",
-// 			depositToken: "USDC",
-// 			depositAmount: marginAmount,
-// 			leverage,
-// 			positionSize,
-// 			positionValue,
-// 			entryPrice,
-// 			currentPrice,
-// 			estLiquidationPrice: 0,
-// 			pnlNet: pnlGross,
-// 			pnlGross,
-// 			pnlPercent: marginAmount > 0 ? (pnlGross / marginAmount) * 100 : 0,
-// 			status: pos.active ? "open" : "closed",
-// 			openedAt: Number(pos.openTimestamp) * 1000,
-// 		} satisfies Position;
-// 	});
-// }
-//
-// const { address } = useAccount();
-// const { data: contractResults } = useReadContracts({
-// 	contracts: [
-// 		{
-// 			address: LEVERAGED_TRADING_ADDRESS,
-// 			abi: LEVERAGED_TRADING_ABI,
-// 			functionName: "getPositions",
-// 			args: address ? [address] : undefined,
-// 		},
-// 	],
-// 	query: { enabled: !!address },
-// });
-// const raw = contractResults?.[0]?.result as PositionsDataFromContract | undefined;
-// const positionArray = Object.values(raw ?? {}) as PositionInfo[];
-// const positions = mapContractPositions(positionArray, currentPrice);
-// --- end SMC approach ---
-
 const TABS = [
 	{ label: "Position", value: "position" },
 	{ label: "History", value: "history" },
@@ -103,7 +30,6 @@ function mapApiPositions(
 				BigInt(pos.margin_amount),
 				isUsdcPosition ? TOKENS.USDC.decimals : TOKENS.HBAR.decimals,
 			) || 0;
-		// Long: total_collateral in HBAR; short: total_collateral in USDC
 		const positionSizeHbar = pos.is_long
 			? Number(
 					formatUnits(BigInt(pos.total_collateral), TOKENS.HBAR.decimals),
@@ -163,7 +89,7 @@ export default function PositionsContainer() {
 	}, [positionsData, currentPrice]);
 
 	return (
-		<div className="flex flex-col h-full bg-(--bg-secondary) rounded-lg overflow-hidden">
+		<div className="flex flex-col h-full bg-(--bg-secondary) rounded-lg overflow-hidden border border-[rgba(0,176,124,0.1)] shadow-[0_0_15px_rgba(0,176,124,0.04)]">
 			<div className="py-2 flex justify-between items-center">
 				<Tabs
 					tabs={TABS}

@@ -4,6 +4,7 @@ import { formatUnits } from "viem";
 import { useState } from "react";
 import { useAccount, useReadContract } from "wagmi";
 import { ArrowLeftRight } from "lucide-react";
+import { motion } from "framer-motion";
 import ClosePositionModal from "./ClosePositionModal";
 import PositionRow from "./PositionRow";
 
@@ -42,7 +43,7 @@ export default function PositionsTable({
 		setModalOpen(open);
 		if (!open) setSelectedPosition(null);
 	};
-	
+
 	const { data: liquidationPrice } = useReadContract({
 		address: LEVERAGED_TRADING_ADDRESS,
 		abi: LEVERAGED_TRADING_ABI,
@@ -52,7 +53,7 @@ export default function PositionsTable({
 
 	if (positions.length === 0) {
 		return (
-			<div className="flex items-center justify-center py-8 text-sm text-(--text-secondary)">
+			<div className="flex items-center justify-center py-12 text-sm text-(--text-secondary)">
 				No positions found
 			</div>
 		);
@@ -63,22 +64,24 @@ export default function PositionsTable({
 			<table className="w-full">
 				<thead>
 					<tr className="border-b border-(--border)">
-						<th className="px-3 py-2 text-left text-xs font-medium text-(--text-secondary)">
+						<th className="px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider">
 							{COLUMN_HEADERS[0]}
 						</th>
-						<th className="px-3 py-2 text-left text-xs font-medium text-(--text-secondary)">
+						<th className="px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider">
 							<div className="flex items-center gap-1.5">
-								<span>Position Size ({positionSizeDisplayToken})</span>
-								<button
+								<span>Size ({positionSizeDisplayToken})</span>
+								<motion.button
 									type="button"
 									onClick={() =>
 										setPositionSizeDisplayToken((t) => (t === "HBAR" ? "USDC" : "HBAR"))
 									}
-									className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--text-primary) transition-colors"
+									whileHover={{ scale: 1.2 }}
+									whileTap={{ scale: 0.9, rotate: 180 }}
+									className="p-0.5 rounded-md hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--text-primary) transition-colors"
 									title={`Show in ${positionSizeDisplayToken === "HBAR" ? "USDC" : "HBAR"}`}
 								>
 									<ArrowLeftRight size={14} />
-								</button>
+								</motion.button>
 							</div>
 						</th>
 						{COLUMN_HEADERS.slice(1)
@@ -86,7 +89,7 @@ export default function PositionsTable({
 							.map((header) => (
 								<th
 									key={header}
-									className="px-3 py-2 text-left text-xs font-medium text-(--text-secondary)"
+									className="px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider"
 								>
 									{header}
 								</th>
@@ -94,10 +97,11 @@ export default function PositionsTable({
 					</tr>
 				</thead>
 				<tbody>
-					{positions.map((position) => (
+					{positions.map((position, i) => (
 						<PositionRow
 							key={position.id}
 							position={position}
+							index={i}
 							showClose={showClose}
 							showLiquidationPrice={showLiquidationPrice}
 							positionSizeDisplayToken={positionSizeDisplayToken}

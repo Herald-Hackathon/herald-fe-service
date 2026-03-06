@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import type { Position } from "@/types";
@@ -7,6 +8,7 @@ import PnlDisplay from "./PnlDisplay";
 
 interface PositionRowProps {
 	position: Position;
+	index: number;
 	showClose?: boolean;
 	showLiquidationPrice?: boolean;
 	positionSizeDisplayToken: "HBAR" | "USDC";
@@ -16,6 +18,7 @@ interface PositionRowProps {
 
 export default function PositionRow({
 	position,
+	index,
 	showClose = true,
 	showLiquidationPrice = true,
 	positionSizeDisplayToken,
@@ -29,7 +32,12 @@ export default function PositionRow({
 	const isLong = position.direction === "long";
 
 	return (
-		<tr className="border-b border-(--border) hover:bg-(--bg-tertiary)/50 transition-colors">
+		<motion.tr
+			initial={{ opacity: 0, y: 10 }}
+			animate={{ opacity: 1, y: 0 }}
+			transition={{ delay: index * 0.05, duration: 0.2 }}
+			className="border-b border-(--border) hover:bg-(--bg-tertiary) transition-colors"
+		>
 				<td className="px-3 py-3 text-sm">
 					<div className="font-medium text-(--text-primary)">{position.pair}</div>
 					<Badge variant={isLong ? "green" : "red"}>
@@ -39,7 +47,7 @@ export default function PositionRow({
 				<td className="px-3 py-3 text-sm">
 					<div
 						className={cn(
-							"text-xs font-medium",
+							"text-xs font-semibold",
 							isLong ? "text-(--green)" : "text-(--red)",
 						)}
 					>
@@ -53,7 +61,7 @@ export default function PositionRow({
 					{formatPrice(position.entryPrice)}
 				</td>
 				{showLiquidationPrice && (
-					<td className="px-3 py-3 text-sm text-(--text-primary)">
+					<td className="px-3 py-3 text-sm text-(--red)">
 						{formatPrice(liquidationPrice)}
 					</td>
 				)}
@@ -71,6 +79,6 @@ export default function PositionRow({
 						</Button>
 					)}
 				</td>
-			</tr>
+			</motion.tr>
 	);
 }

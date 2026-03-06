@@ -22,7 +22,11 @@ export default function Slider({
 	className,
 }: SliderProps) {
 	const percent = ((value - min) / (max - min)) * 100;
-	const trackColor = color === "green" ? "var(--green)" : "var(--red)";
+	const trackColor = color === "green" ? "#00b07c" : "#f6465d";
+	const glowColor =
+		color === "green"
+			? "rgba(0, 176, 124, 0.4)"
+			: "rgba(246, 70, 93, 0.4)";
 
 	return (
 		<div className={cn("space-y-2 mb-11", className)}>
@@ -35,11 +39,19 @@ export default function Slider({
 					value={value}
 					onChange={(e) => onChange(Number(e.target.value))}
 					className={cn(
-						"w-full h-2.5 rounded-full appearance-none cursor-pointer outline-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:bg-(--bg-tertiary) [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-(--green)",
-						color === "red" && "[&::-webkit-slider-thumb]:border-(--red)",
+						"w-full h-1.5 rounded-full appearance-none cursor-pointer outline-none",
+						"[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#242424] [&::-webkit-slider-thumb]:cursor-pointer",
+						color === "green" &&
+							"[&::-webkit-slider-thumb]:bg-[#00b07c]",
+						color === "red" &&
+							"[&::-webkit-slider-thumb]:bg-[#f6465d]",
 					)}
 					style={{
-						background: `linear-gradient(to right, ${trackColor} 0%, ${trackColor} ${percent}%, var(--border) ${percent}%, var(--border) 100%)`,
+						background: `linear-gradient(to right, ${trackColor} 0%, ${trackColor} ${percent}%, #2a2a2a ${percent}%, #2a2a2a 100%)`,
+						boxShadow:
+							percent > 0
+								? `0 0 8px ${glowColor}`
+								: "none",
 					}}
 				/>
 			</div>
@@ -53,9 +65,14 @@ export default function Slider({
 								type="button"
 								onClick={() => onChange(preset)}
 								className={cn(
-									"text-xs px-1 py-0.5 rounded absolute -translate-x-1/2 transition-colors cursor-pointer ",
+									"text-xs px-1.5 py-0.5 rounded-md absolute -translate-x-1/2 transition-all duration-200 cursor-pointer",
 									value === preset
-										? "text-(--text-primary)"
+										? cn(
+												"font-semibold",
+												color === "green"
+													? "text-[#00b07c] text-glow-green"
+													: "text-[#f6465d] text-glow-red",
+											)
 										: "text-(--text-secondary) hover:text-(--text-primary)",
 								)}
 								style={{
