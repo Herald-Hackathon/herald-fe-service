@@ -1,4 +1,8 @@
-export { API_BASE_URL, API_TIMEOUT_MS } from "@/services/api/config";
+export {
+	API_BASE_URL,
+	API_TIMEOUT_MS,
+	getHeraldWebSocketUrl,
+} from "@/services/api/config";
 export { httpClient } from "@/services/api/core/http-client";
 // Backward-friendly aliases on the new single entrypoint.
 export {

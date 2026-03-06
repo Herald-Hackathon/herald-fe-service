@@ -9,7 +9,6 @@ import { usePriceStore } from "@/stores/priceStore";
 import type { Position, PositionStatus } from "@/types";
 import { useMemo, useState } from "react";
 import { formatUnits } from "viem";
-import Button from "../ui/Button";
 import PositionsTable from "./PositionsTable";
 
 // --- SMC (on-chain) approach — kept for reference ---
@@ -152,7 +151,7 @@ export default function PositionsContainer() {
 	const currentPrice = usePriceStore((s) => s.prices["HBAR-USDC"]?.price ?? 0);
 
 	const status = activeTab === "position" ? "open" : "closed";
-	const { data: positionsData, refetch: refetchPositions } = useGetPositions(
+	const { data: positionsData } = useGetPositions(
 		address ?? "",
 		status,
 	);
@@ -172,11 +171,6 @@ export default function PositionsContainer() {
 					onChange={setActiveTab}
 					className="w-full pl-3"
 				/>
-				<div className="border-b border-(--border) pb-1 pr-3">
-					<Button size="sm" onClick={() => refetchPositions()}>
-						Refetch
-					</Button>
-				</div>
 			</div>
 
 			<div className="flex-1 overflow-auto">

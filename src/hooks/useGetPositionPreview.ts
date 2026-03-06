@@ -30,7 +30,7 @@ function transformPreviewToSummary(
 		formatUnits(preview.liquidationPrice, PRICE_DECIMALS),
 	);
 	const positionSizeUsdNum = Number(
-		formatUnits(preview.positionSizeUsd, 18),
+		formatUnits(preview.positionSizeUsd, 8),
 	);
 
 	const isUsdcCollateral =
@@ -78,6 +78,8 @@ export function useGetPositionPreview(
 				]
 			: undefined,
 	});
+
+	console.log('positionPreview', positionPreview);
 
 	const positionSummaryData = useMemo((): PositionSummaryData | undefined => {
 		if (!positionPreview) return undefined;
