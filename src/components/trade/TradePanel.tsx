@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button";
+import { useGetPositionPreview } from "@/hooks/useGetPositionPreview";
 import { useLeveragedTrading } from "@/hooks/useLeveragedTrading";
 import { useTradeForm } from "@/hooks/useTradeForm";
 import { useWallet } from "@/hooks/useWallet";
@@ -31,7 +32,6 @@ export default function TradePanel() {
 		setLeverage,
 		direction,
 		setDirection,
-		summary,
 		isValid,
 	} = useTradeForm();
 
@@ -42,6 +42,24 @@ export default function TradePanel() {
 				? undefined
 				: (depositToken.address as `0x${string}`),
 	});
+
+	const { positionSummaryData } = useGetPositionPreview(
+		depositAmount,
+		depositToken,
+		leverage,
+		direction,
+	);
+
+	const displaySummary = positionSummaryData ?? {
+		positionSize: 0,
+		positionSizeUnit: "HBAR",
+		positionValue: 0,
+		entryPrice: 0,
+		estLiquidationPrice: 0,
+		platformFee: 0,
+		tradingFee: 0,
+		hourlyBorrowFee: 0,
+	};
 
 	const handleMax = () => {
 		if (balance) {
@@ -106,17 +124,9 @@ export default function TradePanel() {
 						Connect Wallet
 					</Button>
 				)}
-				{/* <Button
-					variant="primary"
-					size="lg"
-					className="w-full"
-					onClick={() => approve(Number.parseFloat(depositAmount))}
-				>
-					Approve
-				</Button> */}
 
 				<div className="border-t border-(--border) pt-3">
-					<PositionSummary data={summary} />
+					<PositionSummary data={displaySummary} />
 				</div>
 			</div>
 		</div>
