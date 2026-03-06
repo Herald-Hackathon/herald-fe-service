@@ -13,8 +13,8 @@ export const RESET_LAYOUT_EVENT = "herald-reset-dashboard-layout";
 
 const defaultLayouts: ResponsiveLayouts = {
 	xl: [
-		{ i: "chart", x: 0, y: 0, w: 10, h: 8.75, minW: 5, minH: 6 },
-		{ i: "positions", x: 0, y: 8.75, w: 10, h: 3.25, minW: 5, minH: 2 },
+		{ i: "chart", x: 0, y: 0, w: 10, h: 8.75, minW: 5, minH: 8 },
+		{ i: "positions", x: 0, y: 8.75, w: 10, h: 3.25, minW: 5, minH: 3 },
 		{ i: "trade", x: 10, y: 0, w: 4, h: 12, minW: 3, minH: 8 },
 	],
 	lg: [
@@ -23,11 +23,11 @@ const defaultLayouts: ResponsiveLayouts = {
 			x: 0,
 			y: 0,
 			w: 8,
-			h: 9,
+			h: 8.75,
 			minW: 4,
-			minH: 4,
+			minH: 8,
 		},
-		{ i: "positions", x: 0, y: 9, w: 8, h: 3, minW: 4, minH: 3 },
+		{ i: "positions", x: 0, y: 8.75, w: 8, h: 3.25, minW: 4, minH: 3 },
 		{ i: "trade", x: 8, y: 0, w: 4, h: 12, minW: 3, minH: 8 },
 	],
 	md: [
