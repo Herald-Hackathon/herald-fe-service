@@ -13,9 +13,9 @@ export const RESET_LAYOUT_EVENT = "herald-reset-dashboard-layout";
 
 const defaultLayouts: ResponsiveLayouts = {
 	xl: [
-		{ i: "chart", x: 0, y: 0, w: 10, h: 6, minW: 5, minH: 5 },
-		{ i: "positions", x: 0, y: 6, w: 10, h: 4, minW: 5, minH: 3 },
-		{ i: "trade", x: 10, y: 0, w: 4, h: 10, minW: 3, minH: 8 },
+		{ i: "chart", x: 0, y: 0, w: 10, h: 8.75, minW: 5, minH: 8 },
+		{ i: "positions", x: 0, y: 8.75, w: 10, h: 3.25, minW: 5, minH: 3 },
+		{ i: "trade", x: 10, y: 0, w: 4, h: 12, minW: 3, minH: 8 },
 	],
 	lg: [
 		{
@@ -23,12 +23,12 @@ const defaultLayouts: ResponsiveLayouts = {
 			x: 0,
 			y: 0,
 			w: 8,
-			h: 6,
+			h: 8.75,
 			minW: 4,
-			minH: 4,
+			minH: 8,
 		},
-		{ i: "positions", x: 0, y: 6, w: 8, h: 4, minW: 4, minH: 3 },
-		{ i: "trade", x: 8, y: 0, w: 4, h: 10, minW: 3, minH: 8 },
+		{ i: "positions", x: 0, y: 8.75, w: 8, h: 3.25, minW: 4, minH: 3 },
+		{ i: "trade", x: 8, y: 0, w: 4, h: 12, minW: 3, minH: 8 },
 	],
 	md: [
 		{ i: "chart", x: 0, y: 0, w: 10, h: 6 },
@@ -87,6 +87,25 @@ export default function HomePage() {
 		[],
 	);
 
+	const calculateRowHeight = useCallback(() => {
+		if (width <= 768) return 80;
+
+		const headerHeight = 55;
+		const footerHeight = 56;
+		const containerPadding = 20;
+		const gridGap = 10;
+		const totalRows = 12;
+
+		const availableHeight =
+			window.innerHeight - headerHeight - footerHeight - containerPadding;
+		const totalGapHeight = gridGap * (totalRows - 1);
+		const calculatedHeight = (availableHeight - totalGapHeight) / totalRows;
+
+		return Math.max(50, calculatedHeight);
+	}, [width]);
+
+	const rowHeight = calculateRowHeight();
+
 	return (
 		<div ref={containerRef}>
 			{/* <div className="flex flex-col flex-1 gap-1 min-w-0">
@@ -115,7 +134,7 @@ export default function HomePage() {
 					}}
 					cols={{ xl: 14, lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 }}
 					width={width}
-					rowHeight={100}
+					rowHeight={rowHeight}
 					dragConfig={{
 						enabled: true,
 						cancel: "input[type=range], button, input, .close-position-modal",

@@ -12,7 +12,7 @@ export default function Header() {
 	const { isConnected, connect } = useWallet();
 
 	return (
-		<header className="flex items-center justify-between gap-4 px-4 py-2 border-b border-(--border) bg-(--bg-secondary)">
+		<header className="flex sticky top-0 z-50 items-center justify-between gap-4 px-4 py-2 border-b border-(--border) bg-(--bg-secondary)">
 			<div className="flex items-center gap-3">
 				<div className="flex items-center gap-2">
 					<Link to="/">
