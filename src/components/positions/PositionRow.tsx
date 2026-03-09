@@ -3,7 +3,7 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import type { Position } from "@/types";
 import { cn } from "@/utils/cn";
-import { formatPrice } from "@/utils/format";
+import { formatDate, formatPrice } from "@/utils/format";
 import PnlDisplay from "./PnlDisplay";
 
 interface PositionRowProps {
@@ -11,6 +11,7 @@ interface PositionRowProps {
 	index: number;
 	showClose?: boolean;
 	showLiquidationPrice?: boolean;
+	isHistoryTab?: boolean;
 	positionSizeDisplayToken: "HBAR" | "USDC";
 	liquidationPrice: number;
 	onCloseClick?: (position: Position) => void;
@@ -21,6 +22,7 @@ export default function PositionRow({
 	index,
 	showClose = true,
 	showLiquidationPrice = true,
+	isHistoryTab = false,
 	positionSizeDisplayToken,
 	liquidationPrice,
 	onCloseClick,
@@ -38,6 +40,27 @@ export default function PositionRow({
 			transition={{ delay: index * 0.05, duration: 0.2 }}
 			className="border-b border-(--border) hover:bg-(--bg-tertiary) transition-colors"
 		>
+				{isHistoryTab && (
+					<td className="px-3 py-3 text-sm">
+						<div className="flex flex-col gap-0.5">
+							<span
+								className={cn(
+									"font-semibold uppercase",
+									position.status === "liquidated"
+										? "text-(--red)"
+										: "text-(--text-primary)",
+								)}
+							>
+								{position.status === "liquidated" ? "Liquidated" : "Closed"}
+							</span>
+							{position.closedAt && (
+								<span className="text-xs text-(--text-secondary)">
+									{formatDate(position.closedAt)}
+								</span>
+							)}
+						</div>
+					</td>
+				)}
 				<td className="px-3 py-3 text-sm">
 					<div className="font-medium text-(--text-primary)">{position.pair}</div>
 					<Badge variant={isLong ? "green" : "red"}>
@@ -66,7 +89,7 @@ export default function PositionRow({
 					</td>
 				)}
 				<td className="px-3 py-3">
-					<PnlDisplay net={position.pnlNet} gross={position.pnlGross} />
+					<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
 				</td>
 				<td className="px-3 py-3">
 					{showClose && position.status === "open" && (

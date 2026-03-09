@@ -1,6 +1,6 @@
 import Slider from "@/components/ui/Slider";
 import { LEVERAGE_MIN, LEVERAGE_STEP } from "@/constants";
-import { useGetMaxLeverage } from "@/hooks/useGetMaxLeverage";
+import { useGetMaxLeverageForAmount } from "@/hooks/useGetMaxLeverage";
 import type { TradeDirection } from "@/types";
 import { generateSliderMarks } from "@/utils/common";
 import { cn } from "@/utils/cn";
@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 interface LeverageSliderProps {
 	value: number;
 	onChange: (value: number) => void;
+	depositAmount: string;
 	direction: TradeDirection;
 	isUSDCMargin: boolean;
 }
@@ -16,22 +17,29 @@ interface LeverageSliderProps {
 export default function LeverageSlider({
 	value,
 	onChange,
+	depositAmount,
 	direction,
 	isUSDCMargin,
 }: LeverageSliderProps) {
-	const { maxLeverage } = useGetMaxLeverage(direction, isUSDCMargin);
 	const [isEditing, setIsEditing] = useState(false);
 	const [inputValue, setInputValue] = useState("");
 	const inputRef = useRef<HTMLInputElement>(null);
+	const { maxLeverage, hasAmount } = useGetMaxLeverageForAmount(
+		depositAmount,
+		direction,
+		isUSDCMargin,
+	);
+
+	const effectiveMax = hasAmount ? maxLeverage : LEVERAGE_MIN;
 
 	useEffect(() => {
-		if (value > maxLeverage) onChange(maxLeverage);
+		if (value > effectiveMax) onChange(effectiveMax);
 		else if (value < LEVERAGE_MIN) onChange(LEVERAGE_MIN);
-	}, [maxLeverage, value, onChange]);
+	}, [effectiveMax, value, onChange]);
 
 	const presets = useMemo<number[]>(() => {
-		return generateSliderMarks(LEVERAGE_MIN, maxLeverage, LEVERAGE_STEP);
-	}, [maxLeverage]);
+		return generateSliderMarks(LEVERAGE_MIN, effectiveMax, LEVERAGE_STEP);
+	}, [effectiveMax]);
 
 	const startEditing = () => {
 		setInputValue(String(value));
@@ -42,10 +50,7 @@ export default function LeverageSlider({
 	const commitValue = () => {
 		const parsed = Number.parseFloat(inputValue);
 		if (!Number.isNaN(parsed)) {
-			const clamped = Math.max(
-				LEVERAGE_MIN,
-				Math.min(maxLeverage, parsed),
-			);
+			const clamped = Math.max(LEVERAGE_MIN, Math.min(maxLeverage, parsed));
 			const snapped = parseFloat(
 				(Math.round(clamped / LEVERAGE_STEP) * LEVERAGE_STEP).toFixed(2),
 			);
@@ -87,9 +92,7 @@ export default function LeverageSlider({
 						<span
 							className={cn(
 								"text-sm font-bold",
-								direction === "long"
-									? "text-(--green)"
-									: "text-(--red)",
+								direction === "long" ? "text-(--green)" : "text-(--red)",
 							)}
 						>
 							x
@@ -101,9 +104,7 @@ export default function LeverageSlider({
 						onClick={startEditing}
 						className={cn(
 							"text-sm font-bold cursor-pointer hover:opacity-80 transition-opacity",
-							direction === "long"
-								? "text-(--green)"
-								: "text-(--red)",
+							direction === "long" ? "text-(--green)" : "text-(--red)",
 						)}
 					>
 						{value}x
@@ -113,7 +114,7 @@ export default function LeverageSlider({
 			<Slider
 				value={value}
 				min={LEVERAGE_MIN}
-				max={maxLeverage}
+				max={effectiveMax}
 				step={LEVERAGE_STEP}
 				onChange={onChange}
 				presets={presets}

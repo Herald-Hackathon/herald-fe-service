@@ -1,8 +1,9 @@
 import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS } from "@/constants";
 import type { Position } from "@/types";
 import { formatUnits } from "viem";
-import { useState } from "react";
-import { useAccount, useReadContract } from "wagmi";
+import { useMemo, useState } from "react";
+import type { Abi } from "viem";
+import { useAccount, useReadContracts } from "wagmi";
 import { ArrowLeftRight } from "lucide-react";
 import { motion } from "framer-motion";
 import ClosePositionModal from "./ClosePositionModal";
@@ -12,6 +13,7 @@ interface PositionsTableProps {
 	positions: Position[];
 	showClose?: boolean;
 	showLiquidationPrice?: boolean;
+	isHistoryTab?: boolean;
 }
 
 const COLUMN_HEADERS = [
@@ -19,7 +21,7 @@ const COLUMN_HEADERS = [
 	"Deposit",
 	"Entry Price",
 	"Est Liq. Price",
-	"PnL (Net/Gross)",
+	"PnL(ROI %)",
 	"Action",
 ];
 
@@ -27,6 +29,7 @@ export default function PositionsTable({
 	positions,
 	showClose = true,
 	showLiquidationPrice = true,
+	isHistoryTab = false,
 }: PositionsTableProps) {
 	const { address: userAddress } = useAccount();
 	const [modalOpen, setModalOpen] = useState(false);
@@ -44,12 +47,47 @@ export default function PositionsTable({
 		if (!open) setSelectedPosition(null);
 	};
 
-	const { data: liquidationPrice } = useReadContract({
-		address: LEVERAGED_TRADING_ADDRESS,
-		abi: LEVERAGED_TRADING_ABI,
-		functionName: "getEstimatedLiquidationPrice",
-		args: [userAddress],
+	const contracts = useMemo(
+		() =>
+			userAddress && showLiquidationPrice
+				? positions.map((position) => ({
+						address: LEVERAGED_TRADING_ADDRESS,
+						abi: LEVERAGED_TRADING_ABI,
+						functionName: "getEstimatedLiquidationPrice" as const,
+						args: [userAddress, BigInt(position.id)] as const,
+					}))
+				: [],
+		[positions, userAddress, showLiquidationPrice],
+	);
+
+	const { data: liquidationResults } = useReadContracts({
+		contracts: contracts as readonly {
+			address: `0x${string}`;
+			abi: Abi;
+			functionName: string;
+			args: readonly unknown[];
+		}[],
+		query: {
+			enabled:
+				!!userAddress &&
+				positions.length > 0 &&
+				showLiquidationPrice,
+		},
 	});
+
+	const liquidationPriceByPositionId = useMemo(() => {
+		const map = new Map<string, number>();
+		liquidationResults?.forEach((item, i) => {
+			const position = positions[i];
+			if (position && item?.status === "success" && item.result != null) {
+				map.set(
+					position.id,
+					Number(formatUnits(item.result as bigint, 18)),
+				);
+			}
+		});
+		return map;
+	}, [liquidationResults, positions]);
 
 	if (positions.length === 0) {
 		return (
@@ -64,6 +102,11 @@ export default function PositionsTable({
 			<table className="w-full">
 				<thead>
 					<tr className="border-b border-(--border)">
+						{isHistoryTab && (
+							<th className="px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider">
+								Type
+							</th>
+						)}
 						<th className="px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider">
 							{COLUMN_HEADERS[0]}
 						</th>
@@ -104,11 +147,10 @@ export default function PositionsTable({
 							index={i}
 							showClose={showClose}
 							showLiquidationPrice={showLiquidationPrice}
+							isHistoryTab={isHistoryTab}
 							positionSizeDisplayToken={positionSizeDisplayToken}
 							liquidationPrice={
-								liquidationPrice
-									? Number(formatUnits(liquidationPrice as bigint, 18))
-									: 0
+								liquidationPriceByPositionId.get(position.id) ?? 0
 							}
 							onCloseClick={showClose ? handleCloseClick : undefined}
 						/>

@@ -79,8 +79,6 @@ export function useGetPositionPreview(
 			: undefined,
 	});
 
-	console.log('positionPreview', positionPreview);
-
 	const positionSummaryData = useMemo((): PositionSummaryData | undefined => {
 		if (!positionPreview) return undefined;
 		return transformPreviewToSummary(

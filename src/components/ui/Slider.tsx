@@ -131,8 +131,8 @@ export default function Slider({
 										? cn(
 												"font-semibold",
 												color === "green"
-													? "text-(--green)"
-													: "text-(--red)",
+													? "text-(--green) tx-glow-green"
+													: "text-(--red) tx-glow-red",
 											)
 										: "text-(--text-secondary) hover:text-(--text-primary)",
 								)}

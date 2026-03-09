@@ -228,31 +228,16 @@ export function useLeveragedTrading() {
 		});
 	};
 
-	const closeLong = (positionId: number) => {
-		toastIdRef.current = toast.loading("Closing long position…", {
+	const closePosition = (positionId: number) => {
+		toastIdRef.current = toast.loading("Closing position…", {
 			description: "Waiting for wallet approval.",
 		});
-		successLabelRef.current = "Long position closed";
+		successLabelRef.current = "Position closed";
 
 		return writeContractAsync({
 			address: LEVERAGED_TRADING_ADDRESS,
 			abi: LEVERAGED_TRADING_ABI,
-			functionName: "closeLong",
-			args: [BigInt(positionId)],
-			// gas: BigInt(4000000),
-		});
-	};
-
-	const closeShort = (positionId: number) => {
-		toastIdRef.current = toast.loading("Closing short position…", {
-			description: "Waiting for wallet approval.",
-		});
-		successLabelRef.current = "Short position closed";
-
-		return writeContractAsync({
-			address: LEVERAGED_TRADING_ADDRESS,
-			abi: LEVERAGED_TRADING_ABI,
-			functionName: "closeShort",
+			functionName: "closePosition",
 			args: [BigInt(positionId)],
 			// gas: BigInt(4000000),
 		});
@@ -263,8 +248,7 @@ export function useLeveragedTrading() {
 		openLongWithHbar,
 		openShortWithUsdc,
 		openShortWithHbar,
-		closeLong,
-		closeShort,
+		closePosition,
 		getUsdcAllowance,
 		hash,
 		isPending,

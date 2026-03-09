@@ -94,6 +94,7 @@ export default function TradePanel() {
 				<LeverageSlider
 					value={leverage}
 					onChange={setLeverage}
+					depositAmount={depositAmount}
 					direction={direction}
 					isUSDCMargin={depositToken.symbol === "USDC"}
 				/>

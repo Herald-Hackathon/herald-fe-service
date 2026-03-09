@@ -23,7 +23,7 @@ export default function PriceInfoBar() {
 				<span
 					className={cn(
 						"text-lg font-bold",
-						isNegative ? "text-(--red) text-glow-red" : "text-(--green) text-glow-green",
+						isNegative ? "text-(--red) tx-glow-red" : "text-(--green) tx-glow-green",
 					)}
 				>
 					{formatPrice(priceData.price, 5)}

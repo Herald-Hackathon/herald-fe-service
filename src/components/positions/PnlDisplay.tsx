@@ -1,35 +1,35 @@
 import { cn } from "@/utils/cn";
+import { formatPercent, formatPrice } from "@/utils/format";
 
 interface PnlDisplayProps {
-	net: number;
-	gross: number;
+	amount: number;
+	roiPercent: number;
 }
 
-function formatPnl(value: number): string {
-	const sign = value >= 0 ? "+" : "-";
-	return `${sign}$${Math.abs(value).toFixed(2)}`;
+function formatPnlAmount(value: number): string {
+	const sign = value >= 0 ? "+" : "";
+	return `${sign}${formatPrice(value)} USDC`;
 }
 
-export default function PnlDisplay({ net, gross }: PnlDisplayProps) {
-	const isPositive = net >= 0;
+const USDC_DECIMALS = 6;
+
+export default function PnlDisplay({ amount, roiPercent }: PnlDisplayProps) {
+	const amountUnits = BigInt(Math.round(amount * 10 ** USDC_DECIMALS));
+	const isPositive = amountUnits > 0n;
+	const isNegative = amountUnits < 0n;
+	const colorClass = isPositive
+? "text-(--green) tx-glow-green"
+			: isNegative
+				? "text-(--red) tx-glow-red"
+			: "text-(--text-secondary)";
 
 	return (
 		<div className="text-left">
-			<div
-				className={cn(
-					"text-sm font-semibold",
-					isPositive ? "text-(--green) text-glow-green" : "text-(--red) text-glow-red",
-				)}
-			>
-				{formatPnl(net)}
+			<div className={cn("text-sm font-semibold", colorClass)}>
+				{formatPnlAmount(amount)}
 			</div>
-			<div
-				className={cn(
-					"text-xs opacity-70",
-					gross >= 0 ? "text-(--green)" : "text-(--red)",
-				)}
-			>
-				{formatPnl(gross)}
+			<div className={cn("text-xs opacity-70", colorClass)}>
+				{formatPercent(roiPercent)}
 			</div>
 		</div>
 	);

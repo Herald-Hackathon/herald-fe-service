@@ -1,3 +1,16 @@
+export function formatDate(timestamp: number | Date): string {
+	const date = typeof timestamp === "number" ? new Date(timestamp) : timestamp;
+	return date.toLocaleString("en-US", {
+		month: "2-digit",
+		day: "2-digit",
+		year: "numeric",
+		hour: "2-digit",
+		minute: "2-digit",
+		second: "2-digit",
+		hour12: true,
+	});
+}
+
 export function formatAddress(address: string): string {
 	if (address.length < 10) return address;
 	return `${address.slice(0, 6)}...${address.slice(-4)}`;

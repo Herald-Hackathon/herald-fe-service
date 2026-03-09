@@ -41,7 +41,7 @@ export default function ClosePositionModal({
 }: ClosePositionModalProps) {
 	const positionId = position ? Number(position.id) : null;
 	const { profit, isLoading } = useGetEstimatedProfit(open ? positionId : null);
-	const { closeLong, closeShort, isPending, isConfirming, isSuccess, error, reset } =
+	const { closePosition, isPending, isConfirming, isSuccess, error, reset } =
 		useLeveragedTrading();
 
 	const isLong = position?.direction === "long";
@@ -70,11 +70,7 @@ export default function ClosePositionModal({
 		if (!position) return;
 		const id = Number(position.id);
 		try {
-			if (isLong) {
-				await closeLong(id);
-			} else {
-				await closeShort(id);
-			}
+			await closePosition(id);
 		} catch {
 			// error is handled via the useEffect above
 		}
@@ -137,10 +133,7 @@ export default function ClosePositionModal({
 											<TrendingDown size={14} />
 										)}
 										{isProfitable ? "+" : ""}
-										{profitUsdc.toLocaleString("en-US", {
-											minimumFractionDigits: 4,
-											maximumFractionDigits: 4,
-										})}{" "}
+										{formatPrice(profitUsdc)}{" "}
 										USDC
 									</div>
 								</div>

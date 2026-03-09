@@ -10,6 +10,7 @@ import type { Position, PositionStatus } from "@/types";
 import { useMemo, useState } from "react";
 import { formatUnits } from "viem";
 import PositionsTable from "./PositionsTable";
+import { useGetTokenPrice } from "@/services/api/endpoints";
 
 const TABS = [
 	{ label: "Position", value: "position" },
@@ -74,7 +75,11 @@ function mapApiPositions(
 export default function PositionsContainer() {
 	const [activeTab, setActiveTab] = useState("position");
 	const { address } = useWallet();
-	const currentPrice = usePriceStore((s) => s.prices["HBAR-USDC"]?.price ?? 0);
+	const priceStorePrice = usePriceStore((s) => s.prices["HBAR-USDC"]?.price ?? 0);
+	const { data: priceData } = useGetTokenPrice("hbar");
+
+	const currentPrice =
+		priceData?.price != null ? Number(priceData.price) : priceStorePrice;
 
 	const status = activeTab === "position" ? "open" : "closed";
 	const { data: positionsData } = useGetPositions(
@@ -104,6 +109,7 @@ export default function PositionsContainer() {
 					positions={positions}
 					showClose={activeTab === "position"}
 					showLiquidationPrice={activeTab === "position"}
+					isHistoryTab={activeTab === "history"}
 				/>
 			</div>
 		</div>

@@ -27,7 +27,7 @@ export default function DepositAmountInput({
 					<button
 						type="button"
 						onClick={onMax}
-						className="text-xs font-bold text-(--green) hover:text-(--green-bright) text-glow-green transition-colors cursor-pointer"
+						className="text-xs font-bold text-(--green) hover:text-(--green-bright) tx-glow-green transition-colors cursor-pointer"
 					>
 						MAX
 					</button>

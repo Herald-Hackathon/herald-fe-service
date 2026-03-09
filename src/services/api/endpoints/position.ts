@@ -18,6 +18,13 @@ export interface Position {
 	collateral_asset: string;
 	updated_at: string;
 	user: string;
+	id: number;
+	realized_profit_usdc: number;
+	collateral_returned: number;
+	debt_repaid: number;
+	proxy_address: string;
+	close_tx_hash: string;
+	exit_price: string;
 }
 
 export interface GetPositionsResponse {

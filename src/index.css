@@ -195,11 +195,11 @@ input[type="number"] {
 }
 
 /* Neon text glow */
-.text-glow-green {
-	text-shadow: 0 0 8px rgba(var(--green-rgb), 0.5), 0 0 20px rgba(var(--green-rgb), 0.2);
+.tx-glow-green {
+	text-shadow: 0 0 8px rgba(0, 176, 124, 0.5), 0 0 20px rgba(0, 176, 124, 0.2);
 }
-.text-glow-red {
-	text-shadow: 0 0 8px rgba(var(--red-rgb), 0.5), 0 0 20px rgba(var(--red-rgb), 0.2);
+.tx-glow-red {
+	text-shadow: 0 0 8px rgba(246, 70, 93, 0.5), 0 0 20px rgba(246, 70, 93, 0.2);
 }
 
 /* Animated background gradient */
@@ -305,8 +305,8 @@ input[type="number"] {
 }
 
 /* Remove text glow in light mode — solid color is enough */
-[data-theme="light"] .text-glow-green,
-[data-theme="light"] .text-glow-red {
+[data-theme="light"] .tx-glow-green,
+[data-theme="light"] .tx-glow-red {
 	text-shadow: none;
 }
 
