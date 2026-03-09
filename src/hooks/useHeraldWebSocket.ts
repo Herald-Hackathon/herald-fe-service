@@ -6,7 +6,11 @@ import { useCallback } from "react";
 import useWebSocket from "react-use-websocket";
 import { toast } from "sonner";
 
-function processMessage(data: string, invalidatePositions: () => void) {
+function processMessage(
+	data: string,
+	invalidatePositions: () => void,
+	invalidatePrice: () => void,
+) {
 	try {
 		const msg = JSON.parse(data) as HeraldWsMessage;
 		console.log("msg", msg);
@@ -20,6 +24,8 @@ function processMessage(data: string, invalidatePositions: () => void) {
 					});
 				}
 			}
+		} else if (msg.event === "price_update") {
+			invalidatePrice();
 		}
 	} catch {
 		// ignore parse errors
@@ -35,13 +41,17 @@ export function useHeraldWebSocket() {
 		void queryClient.invalidateQueries({ queryKey: ["getPositions"] });
 	}, [queryClient]);
 
+	const invalidatePrice = useCallback(() => {
+		void queryClient.invalidateQueries({ queryKey: ["getPrice"] });
+	}, [queryClient]);
+
 	const socketUrl = address ? getHeraldWebSocketUrl(address) : null;
 
 	const handleMessage = useCallback(
 		(event: MessageEvent) => {
-			processMessage(event.data, invalidatePositions);
+			processMessage(event.data, invalidatePositions, invalidatePrice);
 		},
-		[invalidatePositions],
+		[invalidatePositions, invalidatePrice],
 	);
 
 	useWebSocket(socketUrl, {
