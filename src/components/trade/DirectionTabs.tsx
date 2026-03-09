@@ -23,7 +23,7 @@ export default function DirectionTabs({ value, onChange }: DirectionTabsProps) {
 				{value === "long" && (
 					<motion.div
 						layoutId="direction-bg"
-						className="absolute inset-0 rounded-md bg-[#00b07c] shadow-[0_0_15px_rgba(0,176,124,0.35)]"
+						className="absolute inset-0 rounded-md bg-(--green) shadow-[0_0_15px_rgba(var(--green-rgb),0.25)]"
 						style={{ zIndex: -1 }}
 						transition={{ type: "spring", stiffness: 400, damping: 30 }}
 					/>
@@ -43,7 +43,7 @@ export default function DirectionTabs({ value, onChange }: DirectionTabsProps) {
 				{value === "short" && (
 					<motion.div
 						layoutId="direction-bg"
-						className="absolute inset-0 rounded-md bg-[#f6465d] shadow-[0_0_15px_rgba(246,70,93,0.35)]"
+						className="absolute inset-0 rounded-md bg-(--red) shadow-[0_0_15px_rgba(var(--red-rgb),0.25)]"
 						style={{ zIndex: -1 }}
 						transition={{ type: "spring", stiffness: 400, damping: 30 }}
 					/>

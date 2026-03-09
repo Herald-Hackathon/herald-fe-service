@@ -27,7 +27,7 @@ export default function PairSelector() {
 				onClick={() => setIsOpen(!isOpen)}
 				className={cn(
 					"flex items-center gap-2 sm:w-auto w-full justify-between px-3 py-2 rounded-lg bg-(--bg-tertiary) text-(--text-primary) text-sm font-medium cursor-pointer",
-					"hover:bg-[#2a2a2a] hover:shadow-[0_0_12px_rgba(0,176,124,0.08)] transition-all duration-200",
+					"hover:brightness-95 hover:shadow-(--hover-shadow) transition-all duration-200",
 				)}
 			>
 				<div className="flex items-center gap-2">
@@ -60,7 +60,7 @@ export default function PairSelector() {
 						animate={{ opacity: 1, y: 0, scale: 1 }}
 						exit={{ opacity: 0, y: -8, scale: 0.96 }}
 						transition={{ duration: 0.15, ease: "easeOut" }}
-						className="absolute z-50 mt-1 w-full rounded-lg border border-[rgba(0,176,124,0.15)] bg-(--bg-secondary) py-1 shadow-[0_8px_30px_rgba(0,0,0,0.6),0_0_15px_rgba(0,176,124,0.06)] overflow-hidden"
+						className="absolute z-50 mt-1 w-full rounded-lg border border-(--border) bg-(--bg-secondary) py-1 shadow-(--shadow-dropdown) overflow-hidden"
 					>
 						{TRADING_PAIRS.map((pair) => {
 							const isDisabled = pair.isComingSoon;

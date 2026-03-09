@@ -55,7 +55,7 @@ export default function Tabs({
 					{tab.value === value && variant === "pill" && (
 						<motion.div
 							layoutId="tab-pill"
-							className="absolute inset-0 rounded-md bg-(--bg-tertiary) shadow-[0_0_10px_rgba(0,176,124,0.08)]"
+							className="absolute inset-0 rounded-md bg-(--bg-tertiary) shadow-(--hover-shadow)"
 							style={{ zIndex: -1 }}
 							transition={{
 								type: "spring",
@@ -67,7 +67,7 @@ export default function Tabs({
 					{tab.value === value && variant === "default" && (
 						<motion.div
 							layoutId="tab-underline"
-							className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#00b07c] shadow-[0_0_8px_rgba(0,176,124,0.5)]"
+							className="absolute bottom-0 left-0 right-0 h-0.5 bg-(--accent) shadow-[0_0_8px_rgba(var(--green-rgb),0.3)]"
 							transition={{
 								type: "spring",
 								stiffness: 400,

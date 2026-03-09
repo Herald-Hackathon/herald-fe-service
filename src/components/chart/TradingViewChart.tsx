@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useUiStore } from "@/stores/uiStore";
 
 interface TradingViewChartProps {
 	symbol: string;
@@ -6,12 +7,15 @@ interface TradingViewChartProps {
 
 export default function TradingViewChart({ symbol }: TradingViewChartProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
+	const theme = useUiStore((s) => s.theme);
 
 	useEffect(() => {
 		const container = containerRef.current;
 		if (!container) return;
 
 		container.innerHTML = "";
+
+		const isLight = theme === "light";
 
 		const widgetContainer = document.createElement("div");
 		widgetContainer.className = "tradingview-widget-container";
@@ -27,11 +31,15 @@ export default function TradingViewChart({ symbol }: TradingViewChartProps) {
 			symbol,
 			interval: "5",
 			timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-			theme: "dark",
+			theme: isLight ? "light" : "dark",
 			style: "1",
 			locale: "en",
-			backgroundColor: "rgba(15, 15, 15, 1)",
-			gridColor: "rgba(42, 42, 62, 0.5)",
+			backgroundColor: isLight
+				? "rgba(255, 255, 255, 1)"
+				: "rgba(15, 15, 15, 1)",
+			gridColor: isLight
+				? "rgba(200, 200, 200, 0.5)"
+				: "rgba(42, 42, 62, 0.5)",
 			allow_symbol_change: false,
 			hide_top_toolbar: false,
 			hide_legend: true,
@@ -50,7 +58,7 @@ export default function TradingViewChart({ symbol }: TradingViewChartProps) {
 				container.innerHTML = "";
 			}
 		};
-	}, [symbol]);
+	}, [symbol, theme]);
 
 	return <div ref={containerRef} style={{ width: "100%", height: "100%" }} />;
 }

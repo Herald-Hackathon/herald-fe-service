@@ -14,11 +14,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
 	primary:
-		"bg-[#00b07c] text-white font-semibold hover:bg-[#00c98d] active:bg-[#009e6f] hover:shadow-[0_0_20px_rgba(0,176,124,0.4),0_0_40px_rgba(0,176,124,0.15)] shadow-[0_0_10px_rgba(0,176,124,0.2)]",
+		"bg-(--green) text-white font-semibold hover:bg-(--green-bright) active:brightness-90 hover:shadow-[var(--glow-green)] shadow-[0_0_10px_rgba(var(--green-rgb),0.2)]",
 	secondary:
-		"bg-(--bg-tertiary) text-(--text-primary) border border-(--border) hover:border-[rgba(0,176,124,0.3)] hover:bg-[#2a2a2a] hover:shadow-[0_0_15px_rgba(0,176,124,0.1)]",
+		"bg-(--bg-tertiary) text-(--text-primary) border border-(--border) hover:border-(--border-hover) hover:brightness-95 hover:shadow-[var(--hover-shadow)]",
 	danger:
-		"bg-[#f6465d] text-white font-semibold hover:bg-[#ff5c72] active:bg-[#e03b50] hover:shadow-[0_0_20px_rgba(246,70,93,0.4),0_0_40px_rgba(246,70,93,0.15)] shadow-[0_0_10px_rgba(246,70,93,0.2)]",
+		"bg-(--red) text-white font-semibold hover:bg-(--red-bright) active:brightness-90 hover:shadow-[var(--glow-red)] shadow-[0_0_10px_rgba(var(--red-rgb),0.2)]",
 	ghost:
 		"bg-transparent text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--bg-tertiary)",
 };
