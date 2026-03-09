@@ -46,8 +46,9 @@ export default function LeverageSlider({
 				LEVERAGE_MIN,
 				Math.min(maxLeverage, parsed),
 			);
-			const snapped =
-				Math.round(clamped / LEVERAGE_STEP) * LEVERAGE_STEP;
+			const snapped = parseFloat(
+				(Math.round(clamped / LEVERAGE_STEP) * LEVERAGE_STEP).toFixed(2),
+			);
 			onChange(snapped);
 		}
 		setIsEditing(false);
