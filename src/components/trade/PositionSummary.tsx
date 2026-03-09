@@ -12,16 +12,21 @@ interface PositionSummaryProps {
 function SummaryRow({
 	label,
 	value,
-	valueClassName,
 	tooltip,
+	indent,
 }: {
 	label: string;
 	value: string;
-	valueClassName?: string;
 	tooltip?: string;
+	indent?: boolean;
 }) {
 	return (
-		<div className="flex items-center justify-between py-1.5 text-xs">
+		<div
+			className={cn(
+				"flex items-center justify-between py-1.5 text-xs",
+				indent && "pl-3",
+			)}
+		>
 			<span className="flex items-center gap-1 text-(--text-secondary)">
 				{label}
 				{tooltip && (
@@ -33,12 +38,7 @@ function SummaryRow({
 					</span>
 				)}
 			</span>
-			<span
-				className={cn(
-					"text-(--text-primary) font-medium",
-					valueClassName,
-				)}
-			>
+			<span className="text-(--text-primary) font-medium tabular-nums">
 				{value}
 			</span>
 		</div>
@@ -51,34 +51,39 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 	const totalFees = data.platformFee + data.tradingFee;
 
 	return (
-		<div>
+		<div className="divide-y divide-(--border)">
 			{/* Main rows */}
-			<SummaryRow
-				label="Entry Price"
-				value={`${formatPrice(data.entryPrice)} USDC`}
-			/>
-			<SummaryRow
-				label="Est. Liq. Price"
-				value={`${formatPrice(data.estLiquidationPrice)} USDC`}
-			/>
-			<SummaryRow
-				label="Position Size"
-				value={formatTokenAmount(data.positionSize, data.positionSizeUnit)}
-			/>
-			<SummaryRow
-				label="Position Value"
-				value={formatUsd(data.positionValue, 2)}
-			/>
+			<div className="pb-1.5">
+				<SummaryRow
+					label="Entry Price"
+					value={`${formatPrice(data.entryPrice)} USDC`}
+				/>
+				<SummaryRow
+					label="Est. Liq. Price"
+					value={`${formatPrice(data.estLiquidationPrice)} USDC`}
+				/>
+				<SummaryRow
+					label="Position Size"
+					value={formatTokenAmount(
+						data.positionSize,
+						data.positionSizeUnit,
+					)}
+				/>
+				<SummaryRow
+					label="Position Value"
+					value={formatUsd(data.positionValue, 2)}
+				/>
+			</div>
 
 			{/* Fees section with toggle */}
-			<div className="mt-1">
+			<div className="pt-1.5">
 				<button
 					type="button"
 					onClick={() => setFeesExpanded((prev) => !prev)}
 					className="flex w-full items-center justify-between py-1.5 text-xs cursor-pointer"
 				>
 					<span className="text-(--text-secondary)">Total Fees</span>
-					<span className="flex items-center gap-1 text-(--text-primary) font-medium">
+					<span className="flex items-center gap-1 text-(--text-primary) font-medium tabular-nums">
 						{formatUsd(totalFees)}
 						<ChevronDown
 							className={cn(
@@ -98,26 +103,27 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 							transition={{ duration: 0.2 }}
 							className="overflow-hidden"
 						>
-							<div className="border-t border-(--border) ml-2 pl-2 border-l">
-								<SummaryRow
-									label="Platform Fee"
-									value={formatUsd(data.platformFee)}
-									tooltip="Fee charged by the platform on each trade"
-								/>
-								<SummaryRow
-									label="Trading Fee"
-									value={formatUsd(data.tradingFee)}
-									tooltip="Fee for executing the trade"
-								/>
-								<SummaryRow
-									label="Hourly Borrow Fee"
-									value={formatTokenAmount(
-										data.hourlyBorrowFee,
-										data.positionSizeUnit,
-									)}
-									tooltip="Recurring fee charged per hour for borrowed funds"
-								/>
-							</div>
+							<SummaryRow
+								label="Platform Fee"
+								value={formatUsd(data.platformFee)}
+								tooltip="Fee charged by the platform on each trade"
+								indent
+							/>
+							<SummaryRow
+								label="Trading Fee"
+								value={formatUsd(data.tradingFee)}
+								tooltip="Fee for executing the trade"
+								indent
+							/>
+							<SummaryRow
+								label="Hourly Borrow Fee"
+								value={formatTokenAmount(
+									data.hourlyBorrowFee,
+									data.positionSizeUnit,
+								)}
+								tooltip="Recurring fee charged per hour for borrowed funds"
+								indent
+							/>
 						</motion.div>
 					)}
 				</AnimatePresence>

@@ -4,6 +4,7 @@ import { useGetMaxLeverageForAmount } from "@/hooks/useGetMaxLeverage";
 import type { TradeDirection } from "@/types";
 import { generateSliderMarks } from "@/utils/common";
 import { cn } from "@/utils/cn";
+import { Info } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 interface LeverageSliderProps {
@@ -67,8 +68,14 @@ export default function LeverageSlider({
 	return (
 		<div className="space-y-1.5">
 			<div className="flex items-center justify-between">
-				<span className="text-xs text-(--text-secondary) uppercase tracking-wider">
+				<span className="flex items-center gap-1 text-xs text-(--text-secondary) uppercase tracking-wider">
 					Leverage
+					<span className="relative group/tip">
+						<Info className="size-3 opacity-50 cursor-help" />
+						<span className="absolute bottom-full left-0 mb-1.5 px-2 py-1 text-[10px] normal-case tracking-normal rounded bg-(--bg-primary) border border-(--border) text-(--text-primary) whitespace-nowrap opacity-0 pointer-events-none group-hover/tip:opacity-100 transition-opacity z-50">
+							Multiplier applied to your deposit amount
+						</span>
+					</span>
 				</span>
 				{isEditing ? (
 					<div className="flex items-center gap-0.5">
