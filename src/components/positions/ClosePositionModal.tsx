@@ -25,7 +25,7 @@ function ProfitRow({
 	valueClassName?: string;
 }) {
 	return (
-		<div className="flex items-center justify-between py-2 border-b border-(--border) last:border-0">
+		<div className="flex items-center justify-between py-2.5 border-b border-(--border)/50 last:border-0">
 			<span className="text-sm text-(--text-secondary)">{label}</span>
 			<span className={cn("text-sm font-medium text-(--text-primary)", valueClassName)}>
 				{value}
@@ -43,8 +43,6 @@ export default function ClosePositionModal({
 	const { profit, isLoading } = useGetEstimatedProfit(open ? positionId : null);
 	const { closeLong, closeShort, isPending, isConfirming, isSuccess, error, reset } =
 		useLeveragedTrading();
-
-	console.log("profit", profit);
 
 	const isLong = position?.direction === "long";
 	const isBusy = isPending || isConfirming;
@@ -94,11 +92,11 @@ export default function ClosePositionModal({
 						: undefined
 				}
 			>
-				<div className="mt-4 space-y-1">
+				<div className="mt-4 space-y-1 rounded-lg bg-(--bg-primary)/50 p-3">
 					{isLoading ? (
 						<div className="flex items-center justify-center py-8 gap-2 text-(--text-secondary)">
 							<Loader2 size={16} className="animate-spin" />
-							<span className="text-sm">Fetching position details…</span>
+							<span className="text-sm">Fetching position details...</span>
 						</div>
 					) : (
 						<>
@@ -123,13 +121,13 @@ export default function ClosePositionModal({
 								}
 							/>
 							{profitUsdc !== null && (
-								<div className="flex items-center justify-between py-2">
+								<div className="flex items-center justify-between py-2.5">
 									<span className="text-sm text-(--text-secondary)">
 										Estimated P&amp;L
 									</span>
 									<div
 										className={cn(
-											"flex items-center gap-1 text-sm font-semibold",
+											"flex items-center gap-1.5 text-sm font-bold",
 											isProfitable ? "text-(--green)" : "text-(--red)",
 										)}
 									>
@@ -166,7 +164,7 @@ export default function ClosePositionModal({
 						{isBusy ? (
 							<span className="flex items-center justify-center gap-2">
 								<Loader2 size={14} className="animate-spin" />
-								{isConfirming ? "Confirming…" : "Closing…"}
+								{isConfirming ? "Confirming..." : "Closing..."}
 							</span>
 						) : (
 							"Close Position"

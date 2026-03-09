@@ -17,15 +17,15 @@ export default function PnlDisplay({ net, gross }: PnlDisplayProps) {
 		<div className="text-left">
 			<div
 				className={cn(
-					"text-sm font-medium",
-					isPositive ? "text-(--green)" : "text-(--red)",
+					"text-sm font-semibold",
+					isPositive ? "text-(--green) text-glow-green" : "text-(--red) text-glow-red",
 				)}
 			>
 				{formatPnl(net)}
 			</div>
 			<div
 				className={cn(
-					"text-xs",
+					"text-xs opacity-70",
 					gross >= 0 ? "text-(--green)" : "text-(--red)",
 				)}
 			>

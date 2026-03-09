@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import type { PositionSummaryData } from "@/types";
 import { formatPrice, formatTokenAmount, formatUsd } from "@/utils/format";
 
@@ -17,7 +18,7 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 			value: `${formatPrice(data.entryPrice)} USDC`,
 		},
 		{
-			label: "Estimated Liquidation Price",
+			label: "Est. Liq. Price",
 			value: `${formatPrice(data.estLiquidationPrice)} USDC`,
 		},
 		{ label: "Platform Fee", value: formatUsd(data.platformFee) },
@@ -29,15 +30,20 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 	];
 
 	return (
-		<div className="space-y-2">
-			{rows.map((row) => (
-				<div
+		<div className="space-y-1.5">
+			{rows.map((row, i) => (
+				<motion.div
 					key={row.label}
-					className="flex items-center justify-between text-sm"
+					initial={{ opacity: 0, x: -10 }}
+					animate={{ opacity: 1, x: 0 }}
+					transition={{ delay: i * 0.03 }}
+					className="flex items-center justify-between text-sm py-1"
 				>
 					<span className="text-(--text-secondary)">{row.label}</span>
-					<span className="text-(--text-primary)">{row.value}</span>
-				</div>
+					<span className="text-(--text-primary) font-medium">
+						{row.value}
+					</span>
+				</motion.div>
 			))}
 		</div>
 	);

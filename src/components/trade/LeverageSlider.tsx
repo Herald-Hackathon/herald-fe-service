@@ -3,6 +3,7 @@ import { LEVERAGE_MIN, LEVERAGE_STEP } from "@/constants";
 import { useGetMaxLeverage } from "@/hooks/useGetMaxLeverage";
 import type { TradeDirection } from "@/types";
 import { generateSliderMarks } from "@/utils/common";
+import { cn } from "@/utils/cn";
 import { useEffect, useMemo } from "react";
 
 interface LeverageSliderProps {
@@ -30,10 +31,17 @@ export default function LeverageSlider({
 	}, [maxLeverage]);
 
 	return (
-		<div className="space-y-1">
+		<div className="space-y-1.5">
 			<div className="flex items-center justify-between">
-				<span className="text-xs text-(--text-secondary)">Leverage</span>
-				<span className="text-sm font-semibold text-(--text-primary)">
+				<span className="text-xs text-(--text-secondary) uppercase tracking-wider">
+					Leverage
+				</span>
+				<span
+					className={cn(
+						"text-sm font-bold",
+						direction === "long" ? "text-[#00b07c]" : "text-[#f6465d]",
+					)}
+				>
 					{value}x
 				</span>
 			</div>

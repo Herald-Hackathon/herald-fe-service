@@ -28,11 +28,13 @@ export function DialogContent({
 
 	return (
 		<RadixDialog.Portal>
-			<RadixDialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+			<RadixDialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
 			<RadixDialog.Content
 				className={cn(
 					"fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2",
-					"w-full max-w-md rounded-xl border border-(--border) bg-(--bg-secondary) shadow-2xl",
+					"w-full max-w-md rounded-2xl border border-(--border) bg-(--bg-secondary)",
+					"shadow-[0_0_40px_rgba(0,0,0,0.5),0_0_20px_rgba(0,176,124,0.08)]",
+				"border-[rgba(0,176,124,0.15)]",
 					"p-6 focus:outline-none",
 					"data-[state=open]:animate-in data-[state=closed]:animate-out",
 					"data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
@@ -57,10 +59,10 @@ export function DialogContent({
 				{children}
 				<RadixDialog.Close
 					className={cn(
-						"absolute right-4 top-4 rounded-sm opacity-70 text-(--text-secondary) transition-opacity focus:outline-none",
+						"absolute right-4 top-4 rounded-lg p-1 text-(--text-secondary) transition-all focus:outline-none",
 						disableClose
 							? "opacity-30 cursor-not-allowed pointer-events-none"
-							: "hover:opacity-100 hover:text-(--text-primary)",
+							: "hover:text-(--text-primary) hover:bg-(--bg-tertiary)",
 					)}
 					disabled={disableClose}
 				>
