@@ -31,7 +31,10 @@ export default function Slider({
 		const rect = track.getBoundingClientRect();
 		const clickPercent = (e.clientX - rect.left) / rect.width;
 		const raw = min + clickPercent * (max - min);
-		const snapped = Math.round(raw / step) * step;
+		const decimals = (step.toString().split(".")[1] || "").length;
+		const snapped = parseFloat(
+			(Math.round(raw / step) * step).toFixed(decimals),
+		);
 		onChange(Math.max(min, Math.min(max, snapped)));
 	};
 
@@ -44,7 +47,7 @@ export default function Slider({
 				onClick={handleTrackClick}
 			>
 				{/* Background track */}
-				<div className="absolute inset-x-0 h-0.5 rounded-full bg-(--border)" />
+				<div className="absolute inset-x-0 h-0.5 rounded-full bg-(--border-hover)" />
 
 				{/* Filled track */}
 				<div
@@ -77,7 +80,7 @@ export default function Slider({
 												? "bg-(--green) border-(--green)"
 												: "bg-(--red) border-(--red)",
 										)
-									: "size-2 border-2 border-(--border) bg-(--bg-secondary)",
+									: "size-2 border-2 border-(--border-hover) bg-(--bg-secondary)",
 							)}
 							style={{ left: `${dotPercent}%` }}
 						/>
@@ -102,7 +105,10 @@ export default function Slider({
 					max={max}
 					step={step}
 					value={value}
-					onChange={(e) => onChange(Number(e.target.value))}
+					onChange={(e) => {
+						const decimals = (step.toString().split(".")[1] || "").length;
+						onChange(parseFloat(Number(e.target.value).toFixed(decimals)));
+					}}
 					className="absolute inset-0 w-full opacity-0 cursor-pointer z-20"
 				/>
 			</div>
