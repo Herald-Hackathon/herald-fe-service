@@ -1,4 +1,5 @@
 import ChartContainer from "@/components/chart/ChartContainer";
+import DragHandle from "@/components/layout/DragHandle";
 import PositionsContainer from "@/components/positions/PositionsContainer";
 import TradePanel from "@/components/trade/TradePanel";
 import { useCallback, useEffect, useState } from "react";
@@ -93,7 +94,7 @@ export default function HomePage() {
 		const headerHeight = 55;
 		const footerHeight = 56;
 		const containerPadding = 20;
-		const gridGap = 10;
+		const gridGap = 4;
 		const totalRows = 12;
 
 		const availableHeight =
@@ -133,24 +134,28 @@ export default function HomePage() {
 						xxs: 0,
 					}}
 					cols={{ xl: 14, lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 }}
+					margin={[5,5]}
 					width={width}
 					rowHeight={rowHeight}
 					dragConfig={{
 						enabled: true,
-						cancel: "input[type=range], button, input, .close-position-modal",
+						handle: ".drag-handle",
 					}}
 					resizeConfig={{
 						enabled: true,
 						handles: ["se", "ne", "nw", "sw"],
 					}}
 				>
-					<div key="chart" className="overflow-hidden">
+					<div key="chart" className="group relative overflow-hidden">
+						<DragHandle />
 						<ChartContainer />
 					</div>
-					<div key="positions" className="overflow-hidden">
+					<div key="positions" className="group relative overflow-hidden">
+						<DragHandle />
 						<PositionsContainer />
 					</div>
-					<div key="trade" className="overflow-hidden">
+					<div key="trade" className="group relative overflow-hidden">
+						<DragHandle />
 						<TradePanel />
 					</div>
 				</Responsive>
