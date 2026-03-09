@@ -36,16 +36,81 @@
 	--glass-bg: rgba(24, 24, 24, 0.7);
 	--glass-border: rgba(0, 176, 124, 0.08);
 
+	/* RGB channels for use in rgba() */
+	--green-rgb: 0, 176, 124;
+	--red-rgb: 246, 70, 93;
+
+	/* Interactive state shadows & borders */
+	--focus-border: rgba(0, 176, 124, 0.4);
+	--hover-border: rgba(0, 176, 124, 0.3);
+	--focus-shadow: 0 0 15px rgba(0, 176, 124, 0.12), inset 0 0 10px rgba(0, 176, 124, 0.03);
+	--hover-shadow: 0 0 12px rgba(0, 176, 124, 0.08);
+	--shadow-card: 0 1px 4px rgba(0, 0, 0, 0.04);
+	--shadow-dropdown: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 176, 124, 0.06);
+
+	color-scheme: dark;
 	font-family: "Inter", system-ui, -apple-system, sans-serif;
 	line-height: 1.5;
 	font-weight: 400;
-	color-scheme: dark;
 	color: var(--text-primary);
 	background-color: var(--bg-primary);
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="light"] {
+	/* Layered whites — subtle cool tint for depth */
+	--bg-primary: #f8f9fb;
+	--bg-secondary: #ffffff;
+	--bg-tertiary: #eef1f5;
+	--bg-card: rgba(255, 255, 255, 0.95);
+	--border: #e2e5eb;
+	--border-hover: #c9cdd6;
+	--text-primary: #0f172a;
+	--text-secondary: #64748b;
+
+	/* Trading colors — vivid but not harsh on white */
+	--green: #059669;
+	--green-bright: #10b981;
+	--green-dim: rgba(5, 150, 105, 0.08);
+	--red: #dc2626;
+	--red-bright: #ef4444;
+	--red-dim: rgba(220, 38, 38, 0.08);
+
+	/* Accent — rich emerald */
+	--accent: #059669;
+	--accent-secondary: #10b981;
+	--accent-dim: rgba(5, 150, 105, 0.05);
+
+	/* Gradients — softer, more elegant */
+	--gradient-accent: linear-gradient(135deg, #059669, #10b981);
+	--gradient-green: linear-gradient(135deg, #059669, #10b981);
+	--gradient-red: linear-gradient(135deg, #dc2626, #ef4444);
+
+	/* Shadows instead of glows — feels premium on light */
+	--glow-accent: 0 1px 3px rgba(5, 150, 105, 0.12), 0 4px 12px rgba(5, 150, 105, 0.06);
+	--glow-green: 0 1px 3px rgba(5, 150, 105, 0.12), 0 4px 12px rgba(5, 150, 105, 0.06);
+	--glow-red: 0 1px 3px rgba(220, 38, 38, 0.12), 0 4px 12px rgba(220, 38, 38, 0.06);
+
+	/* Glass — frosted white */
+	--glass-bg: rgba(255, 255, 255, 0.85);
+	--glass-border: rgba(5, 150, 105, 0.08);
+
+	/* RGB channels */
+	--green-rgb: 5, 150, 105;
+	--red-rgb: 220, 38, 38;
+
+	/* Interactive states — softer for light */
+	--focus-border: rgba(5, 150, 105, 0.35);
+	--hover-border: rgba(5, 150, 105, 0.25);
+	--focus-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+	--hover-shadow: 0 1px 4px rgba(5, 150, 105, 0.06);
+	--shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+	--shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+
+	color-scheme: light;
 }
 
 body {
@@ -93,7 +158,7 @@ input[type="number"] {
 	inset: 0;
 	border-radius: inherit;
 	padding: 1px;
-	background: linear-gradient(135deg, rgba(0, 176, 124, 0.3), rgba(0, 176, 124, 0.05));
+	background: linear-gradient(135deg, rgba(var(--green-rgb), 0.3), rgba(var(--green-rgb), 0.05));
 	-webkit-mask:
 		linear-gradient(#fff 0 0) content-box,
 		linear-gradient(#fff 0 0);
@@ -109,32 +174,32 @@ input[type="number"] {
 
 /* Neon glow utility classes */
 .neon-green {
-	box-shadow: 0 0 10px rgba(0, 176, 124, 0.2), 0 0 30px rgba(0, 176, 124, 0.1);
+	box-shadow: 0 0 10px rgba(var(--green-rgb), 0.2), 0 0 30px rgba(var(--green-rgb), 0.1);
 }
 .neon-green-strong {
-	box-shadow: 0 0 15px rgba(0, 176, 124, 0.35), 0 0 45px rgba(0, 176, 124, 0.15), 0 0 80px rgba(0, 176, 124, 0.05);
+	box-shadow: 0 0 15px rgba(var(--green-rgb), 0.35), 0 0 45px rgba(var(--green-rgb), 0.15), 0 0 80px rgba(var(--green-rgb), 0.05);
 }
 .neon-red {
-	box-shadow: 0 0 10px rgba(246, 70, 93, 0.2), 0 0 30px rgba(246, 70, 93, 0.1);
+	box-shadow: 0 0 10px rgba(var(--red-rgb), 0.2), 0 0 30px rgba(var(--red-rgb), 0.1);
 }
 .neon-red-strong {
-	box-shadow: 0 0 15px rgba(246, 70, 93, 0.35), 0 0 45px rgba(246, 70, 93, 0.15), 0 0 80px rgba(246, 70, 93, 0.05);
+	box-shadow: 0 0 15px rgba(var(--red-rgb), 0.35), 0 0 45px rgba(var(--red-rgb), 0.15), 0 0 80px rgba(var(--red-rgb), 0.05);
 }
 .neon-border-green {
-	border-color: rgba(0, 176, 124, 0.4);
-	box-shadow: 0 0 12px rgba(0, 176, 124, 0.15), inset 0 0 12px rgba(0, 176, 124, 0.03);
+	border-color: rgba(var(--green-rgb), 0.4);
+	box-shadow: 0 0 12px rgba(var(--green-rgb), 0.15), inset 0 0 12px rgba(var(--green-rgb), 0.03);
 }
 .neon-border-red {
-	border-color: rgba(246, 70, 93, 0.4);
-	box-shadow: 0 0 12px rgba(246, 70, 93, 0.15), inset 0 0 12px rgba(246, 70, 93, 0.03);
+	border-color: rgba(var(--red-rgb), 0.4);
+	box-shadow: 0 0 12px rgba(var(--red-rgb), 0.15), inset 0 0 12px rgba(var(--red-rgb), 0.03);
 }
 
 /* Neon text glow */
 .text-glow-green {
-	text-shadow: 0 0 8px rgba(0, 176, 124, 0.5), 0 0 20px rgba(0, 176, 124, 0.2);
+	text-shadow: 0 0 8px rgba(var(--green-rgb), 0.5), 0 0 20px rgba(var(--green-rgb), 0.2);
 }
 .text-glow-red {
-	text-shadow: 0 0 8px rgba(246, 70, 93, 0.5), 0 0 20px rgba(246, 70, 93, 0.2);
+	text-shadow: 0 0 8px rgba(var(--red-rgb), 0.5), 0 0 20px rgba(var(--red-rgb), 0.2);
 }
 
 /* Animated background gradient */
@@ -151,9 +216,9 @@ input[type="number"] {
 .animated-bg {
 	background: linear-gradient(
 		-45deg,
-		#0e0e0e,
+		var(--bg-primary),
 		#0f1412,
-		#0e0e0e,
+		var(--bg-primary),
 		#0e1210
 	);
 	background-size: 400% 400%;
@@ -174,7 +239,7 @@ input[type="number"] {
 	background: linear-gradient(
 		90deg,
 		var(--bg-tertiary) 25%,
-		rgba(0, 176, 124, 0.06) 50%,
+		rgba(var(--green-rgb), 0.06) 50%,
 		var(--bg-tertiary) 75%
 	);
 	background-size: 200% 100%;
@@ -185,27 +250,27 @@ input[type="number"] {
 @keyframes pulse-glow {
 	0%,
 	100% {
-		box-shadow: 0 0 5px rgba(0, 176, 124, 0.15);
+		box-shadow: 0 0 5px rgba(var(--green-rgb), 0.15);
 	}
 	50% {
-		box-shadow: 0 0 20px rgba(0, 176, 124, 0.4), 0 0 40px rgba(0, 176, 124, 0.15);
+		box-shadow: 0 0 20px rgba(var(--green-rgb), 0.4), 0 0 40px rgba(var(--green-rgb), 0.15);
 	}
 }
 
 @keyframes pulse-glow-red {
 	0%,
 	100% {
-		box-shadow: 0 0 5px rgba(246, 70, 93, 0.15);
+		box-shadow: 0 0 5px rgba(var(--red-rgb), 0.15);
 	}
 	50% {
-		box-shadow: 0 0 20px rgba(246, 70, 93, 0.4), 0 0 40px rgba(246, 70, 93, 0.15);
+		box-shadow: 0 0 20px rgba(var(--red-rgb), 0.4), 0 0 40px rgba(var(--red-rgb), 0.15);
 	}
 }
 
 /* Neon flicker for headings */
 @keyframes neon-flicker {
 	0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-		text-shadow: 0 0 4px rgba(0, 176, 124, 0.3), 0 0 11px rgba(0, 176, 124, 0.2), 0 0 19px rgba(0, 176, 124, 0.1);
+		text-shadow: 0 0 4px rgba(var(--green-rgb), 0.3), 0 0 11px rgba(var(--green-rgb), 0.2), 0 0 19px rgba(var(--green-rgb), 0.1);
 	}
 	20%, 24%, 55% {
 		text-shadow: none;
@@ -214,14 +279,39 @@ input[type="number"] {
 
 /* Selection color */
 ::selection {
-	background: rgba(0, 176, 124, 0.3);
+	background: rgba(var(--green-rgb), 0.3);
 	color: var(--text-primary);
 }
 
 /* Sonner toast overrides */
 [data-sonner-toaster] [data-sonner-toast] {
 	background: var(--bg-secondary) !important;
-	border: 1px solid rgba(0, 176, 124, 0.15) !important;
+	border: 1px solid rgba(var(--green-rgb), 0.15) !important;
 	color: var(--text-primary) !important;
-	box-shadow: 0 0 20px rgba(0, 176, 124, 0.08) !important;
+	box-shadow: 0 0 20px rgba(var(--green-rgb), 0.08) !important;
+}
+
+/* ========== Light theme overrides ========== */
+
+[data-theme="light"] .react-grid-layout .react-grid-placeholder {
+	border: 1px solid rgba(var(--green-rgb), 0.25) !important;
+	background: rgba(var(--green-rgb), 0.04) !important;
+}
+
+[data-theme="light"] .glass {
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid var(--border);
+	box-shadow: var(--shadow-card);
+}
+
+/* Remove text glow in light mode — solid color is enough */
+[data-theme="light"] .text-glow-green,
+[data-theme="light"] .text-glow-red {
+	text-shadow: none;
+}
+
+[data-theme="light"] .animated-bg {
+	background: linear-gradient(-45deg, var(--bg-primary), #f0faf5, var(--bg-primary), #eef8f3);
+	background-size: 400% 400%;
+	animation: bg-shift 20s ease infinite;
 }

@@ -1,6 +1,33 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-interface UiState {}
+type Theme = "dark" | "light";
 
-export const useUiStore = create<UiState>(() => ({}));
+interface UiState {
+	theme: Theme;
+	toggleTheme: () => void;
+}
+
+export const useUiStore = create<UiState>()(
+	persist(
+		(set, get) => ({
+			theme: "dark",
+			toggleTheme: () => {
+				const next = get().theme === "dark" ? "light" : "dark";
+				document.documentElement.setAttribute("data-theme", next);
+				set({ theme: next });
+			},
+		}),
+		{
+			name: "ui-store",
+			onRehydrateStorage: () => (state) => {
+				if (state?.theme) {
+					document.documentElement.setAttribute(
+						"data-theme",
+						state.theme,
+					);
+				}
+			},
+		},
+	),
+);

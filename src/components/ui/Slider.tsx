@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { useRef } from "react";
 
 interface SliderProps {
 	value: number;
@@ -21,16 +22,80 @@ export default function Slider({
 	color = "green",
 	className,
 }: SliderProps) {
+	const trackRef = useRef<HTMLDivElement>(null);
 	const percent = ((value - min) / (max - min)) * 100;
-	const trackColor = color === "green" ? "#00b07c" : "#f6465d";
-	const glowColor =
-		color === "green"
-			? "rgba(0, 176, 124, 0.4)"
-			: "rgba(246, 70, 93, 0.4)";
+
+	const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
+		const track = trackRef.current;
+		if (!track) return;
+		const rect = track.getBoundingClientRect();
+		const clickPercent = (e.clientX - rect.left) / rect.width;
+		const raw = min + clickPercent * (max - min);
+		const snapped = Math.round(raw / step) * step;
+		onChange(Math.max(min, Math.min(max, snapped)));
+	};
 
 	return (
-		<div className={cn("space-y-2 mb-11", className)}>
-			<div className="relative">
+		<div className={cn("pt-2 pb-8", className)}>
+			{/* Track container */}
+			<div
+				ref={trackRef}
+				className="relative h-5 flex items-center cursor-pointer"
+				onClick={handleTrackClick}
+			>
+				{/* Background track */}
+				<div className="absolute inset-x-0 h-0.5 rounded-full bg-(--border)" />
+
+				{/* Filled track */}
+				<div
+					className={cn(
+						"absolute left-0 h-0.5 rounded-full",
+						color === "green" ? "bg-(--green)" : "bg-(--red)",
+					)}
+					style={{ width: `${percent}%` }}
+				/>
+
+				{/* Preset dots on track */}
+				{presets?.map((preset, idx) => {
+					const dotPercent = ((preset - min) / (max - min)) * 100;
+					const isFilled = preset <= value;
+
+					return (
+						<button
+							key={idx}
+							type="button"
+							onClick={(e) => {
+								e.stopPropagation();
+								onChange(preset);
+							}}
+							className={cn(
+								"absolute -translate-x-1/2 rounded-full transition-all duration-150 cursor-pointer z-10",
+								isFilled
+									? cn(
+											"size-2 border-2",
+											color === "green"
+												? "bg-(--green) border-(--green)"
+												: "bg-(--red) border-(--red)",
+										)
+									: "size-2 border-2 border-(--border) bg-(--bg-secondary)",
+							)}
+							style={{ left: `${dotPercent}%` }}
+						/>
+					);
+				})}
+
+				{/* Thumb — always visible at current value */}
+				<div
+					className={cn(
+						"absolute -translate-x-1/2 size-4 rounded-full border-2 z-10 pointer-events-none",
+						color === "green"
+							? "bg-(--green) border-(--green) shadow-[0_0_6px_rgba(var(--green-rgb),0.4)]"
+							: "bg-(--red) border-(--red) shadow-[0_0_6px_rgba(var(--red-rgb),0.4)]",
+					)}
+					style={{ left: `${percent}%` }}
+				/>
+
+				{/* Hidden range input for keyboard accessibility */}
 				<input
 					type="range"
 					min={min}
@@ -38,51 +103,39 @@ export default function Slider({
 					step={step}
 					value={value}
 					onChange={(e) => onChange(Number(e.target.value))}
-					className={cn(
-						"w-full h-1.5 rounded-full appearance-none cursor-pointer outline-none",
-						"[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-[#242424] [&::-webkit-slider-thumb]:cursor-pointer",
-						color === "green" &&
-							"[&::-webkit-slider-thumb]:bg-[#00b07c]",
-						color === "red" &&
-							"[&::-webkit-slider-thumb]:bg-[#f6465d]",
-					)}
-					style={{
-						background: `linear-gradient(to right, ${trackColor} 0%, ${trackColor} ${percent}%, #2a2a2a ${percent}%, #2a2a2a 100%)`,
-						boxShadow:
-							percent > 0
-								? `0 0 8px ${glowColor}`
-								: "none",
-					}}
+					className="absolute inset-0 w-full opacity-0 cursor-pointer z-20"
 				/>
 			</div>
 
+			{/* Labels below */}
 			{presets && (
-				<div className="px-2.5">
-					<div className="w-full relative">
-						{presets.map((preset, idx) => (
+				<div className="relative mt-1">
+					{presets.map((preset, idx) => {
+						const labelPercent = ((preset - min) / (max - min)) * 100;
+						const isActive = preset === value;
+
+						return (
 							<button
 								key={idx}
 								type="button"
 								onClick={() => onChange(preset)}
 								className={cn(
-									"text-xs px-1.5 py-0.5 rounded-md absolute -translate-x-1/2 transition-all duration-200 cursor-pointer",
-									value === preset
+									"absolute -translate-x-1/2 text-[11px] transition-colors duration-150 cursor-pointer",
+									isActive
 										? cn(
 												"font-semibold",
 												color === "green"
-													? "text-[#00b07c] text-glow-green"
-													: "text-[#f6465d] text-glow-red",
+													? "text-(--green)"
+													: "text-(--red)",
 											)
 										: "text-(--text-secondary) hover:text-(--text-primary)",
 								)}
-								style={{
-									left: `${((preset - min) / (max - min)) * 100}%`,
-								}}
+								style={{ left: `${labelPercent}%` }}
 							>
 								{preset === 0 ? "0" : `${preset}x`}
 							</button>
-						))}
-					</div>
+						);
+					})}
 				</div>
 			)}
 		</div>

@@ -8,6 +8,16 @@ import "./index.css";
 import { queryClient } from "./lib/queryClient";
 import { initAppKit, wagmiConfig } from "./lib/appkit";
 
+// Apply persisted theme before render to prevent flash
+try {
+	const stored = JSON.parse(localStorage.getItem("ui-store") || "{}");
+	if (stored.state?.theme) {
+		document.documentElement.setAttribute("data-theme", stored.state.theme);
+	}
+} catch {
+	// ignore
+}
+
 async function bootstrap() {
 	try {
 		await initAppKit();

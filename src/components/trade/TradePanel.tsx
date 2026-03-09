@@ -73,7 +73,7 @@ export default function TradePanel() {
 	}, [depositToken.symbol, setDepositAmount]);
 
 	return (
-		<div className="flex flex-col h-full bg-(--bg-secondary) rounded-lg overflow-hidden border border-[rgba(0,176,124,0.1)] shadow-[0_0_15px_rgba(0,176,124,0.04)]">
+		<div className="flex flex-col h-full bg-(--bg-secondary) rounded-lg overflow-hidden border border-(--border) shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
 			<div className="px-4 py-3 border-b border-(--border)">
 				<h2 className="text-base font-semibold text-(--text-primary)">
 					Open Position

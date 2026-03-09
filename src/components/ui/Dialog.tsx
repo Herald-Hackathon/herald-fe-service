@@ -33,8 +33,8 @@ export function DialogContent({
 				className={cn(
 					"fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2",
 					"w-full max-w-md rounded-2xl border border-(--border) bg-(--bg-secondary)",
-					"shadow-[0_0_40px_rgba(0,0,0,0.5),0_0_20px_rgba(0,176,124,0.08)]",
-				"border-[rgba(0,176,124,0.15)]",
+					"shadow-[0_8px_40px_rgba(0,0,0,0.25),0_2px_12px_rgba(0,0,0,0.1)]",
+				"border-(--border)",
 					"p-6 focus:outline-none",
 					"data-[state=open]:animate-in data-[state=closed]:animate-out",
 					"data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",

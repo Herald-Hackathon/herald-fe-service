@@ -10,9 +10,9 @@ interface BadgeProps {
 
 const variantStyles: Record<BadgeVariant, string> = {
 	green:
-		"bg-(--green-dim) text-[#00b07c] border border-[#00b07c]/20 shadow-[0_0_8px_rgba(0,176,124,0.1)]",
+		"bg-(--green-dim) text-(--green) border border-(--green)/20 shadow-[0_0_8px_rgba(var(--green-rgb),0.1)]",
 	red:
-		"bg-(--red-dim) text-[#f6465d] border border-[#f6465d]/20 shadow-[0_0_8px_rgba(246,70,93,0.1)]",
+		"bg-(--red-dim) text-(--red) border border-(--red)/20 shadow-[0_0_8px_rgba(var(--red-rgb),0.1)]",
 	neutral:
 		"bg-(--bg-tertiary) text-(--text-secondary) border border-(--border)",
 };

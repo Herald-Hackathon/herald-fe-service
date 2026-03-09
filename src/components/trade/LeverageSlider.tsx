@@ -4,7 +4,7 @@ import { useGetMaxLeverage } from "@/hooks/useGetMaxLeverage";
 import type { TradeDirection } from "@/types";
 import { generateSliderMarks } from "@/utils/common";
 import { cn } from "@/utils/cn";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 interface LeverageSliderProps {
 	value: number;
@@ -20,6 +20,9 @@ export default function LeverageSlider({
 	isUSDCMargin,
 }: LeverageSliderProps) {
 	const { maxLeverage } = useGetMaxLeverage(direction, isUSDCMargin);
+	const [isEditing, setIsEditing] = useState(false);
+	const [inputValue, setInputValue] = useState("");
+	const inputRef = useRef<HTMLInputElement>(null);
 
 	useEffect(() => {
 		if (value > maxLeverage) onChange(maxLeverage);
@@ -30,20 +33,81 @@ export default function LeverageSlider({
 		return generateSliderMarks(LEVERAGE_MIN, maxLeverage, LEVERAGE_STEP);
 	}, [maxLeverage]);
 
+	const startEditing = () => {
+		setInputValue(String(value));
+		setIsEditing(true);
+		requestAnimationFrame(() => inputRef.current?.select());
+	};
+
+	const commitValue = () => {
+		const parsed = Number.parseFloat(inputValue);
+		if (!Number.isNaN(parsed)) {
+			const clamped = Math.max(
+				LEVERAGE_MIN,
+				Math.min(maxLeverage, parsed),
+			);
+			const snapped =
+				Math.round(clamped / LEVERAGE_STEP) * LEVERAGE_STEP;
+			onChange(snapped);
+		}
+		setIsEditing(false);
+	};
+
+	const handleKeyDown = (e: React.KeyboardEvent) => {
+		if (e.key === "Enter") commitValue();
+		if (e.key === "Escape") setIsEditing(false);
+	};
+
 	return (
 		<div className="space-y-1.5">
 			<div className="flex items-center justify-between">
 				<span className="text-xs text-(--text-secondary) uppercase tracking-wider">
 					Leverage
 				</span>
-				<span
-					className={cn(
-						"text-sm font-bold",
-						direction === "long" ? "text-[#00b07c]" : "text-[#f6465d]",
-					)}
-				>
-					{value}x
-				</span>
+				{isEditing ? (
+					<div className="flex items-center gap-0.5">
+						<input
+							ref={inputRef}
+							type="number"
+							value={inputValue}
+							onChange={(e) => setInputValue(e.target.value)}
+							onBlur={commitValue}
+							onKeyDown={handleKeyDown}
+							min={LEVERAGE_MIN}
+							max={maxLeverage}
+							step={LEVERAGE_STEP}
+							className={cn(
+								"w-14 text-right text-sm font-bold bg-transparent outline-none border-b",
+								direction === "long"
+									? "text-(--green) border-(--green)"
+									: "text-(--red) border-(--red)",
+							)}
+						/>
+						<span
+							className={cn(
+								"text-sm font-bold",
+								direction === "long"
+									? "text-(--green)"
+									: "text-(--red)",
+							)}
+						>
+							x
+						</span>
+					</div>
+				) : (
+					<button
+						type="button"
+						onClick={startEditing}
+						className={cn(
+							"text-sm font-bold cursor-pointer hover:opacity-80 transition-opacity",
+							direction === "long"
+								? "text-(--green)"
+								: "text-(--red)",
+						)}
+					>
+						{value}x
+					</button>
+				)}
 			</div>
 			<Slider
 				value={value}
