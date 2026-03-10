@@ -95,8 +95,6 @@ export function useLeveragedTrading() {
 		}
 		const usdcAmountParsed = parseUnits(usdcAmount.toString(), TOKENS.USDC.decimals);
 		const allowance = await getUsdcAllowance(address);
-		// eslint-disable-next-line no-console -- testing allowance check
-		console.log("[allowance check] allowance:", allowance, "usdcAmountParsed:", usdcAmountParsed.toString(), "needsApproval:", allowance < usdcAmountParsed);
 		if (allowance < usdcAmountParsed) {
 			if (toastIdRef.current !== null) {
 				toast.dismiss(toastIdRef.current);
@@ -153,6 +151,7 @@ export function useLeveragedTrading() {
 				abi: LEVERAGED_TRADING_ABI,
 				functionName: "openLongWithUsdc",
 				args: [usdcAmountParsed, leverageMultiplierParsed],
+				gas: BigInt(8000000),
 			});
 
 		runWithErrorHandling(ensureUsdcAllowanceAndOpen(usdcAmount, openLong, "Opening long position…"));
@@ -175,6 +174,7 @@ export function useLeveragedTrading() {
 				functionName: "openLongWithHbar",
 				args: [marginAmountParsed, leverageMultiplierParsed],
 				value: parseUnits(marginAmount.toString(), 18),
+				gas: BigInt(8000000),
 			}),
 		);
 	};
@@ -195,6 +195,7 @@ export function useLeveragedTrading() {
 				abi: LEVERAGED_TRADING_ABI,
 				functionName: "openShortWithUsdc",
 				args: [usdcAmountParsed, leverageMultiplierParsed],
+				gas: BigInt(8000000),
 			});
 
 		runWithErrorHandling(ensureUsdcAllowanceAndOpen(usdcAmount, openShort, "Opening short position…"));
@@ -217,7 +218,7 @@ export function useLeveragedTrading() {
 				functionName: "openShortWithHbar",
 				args: [marginAmountParsed, leverageMultiplierParsed],
 				value: parseUnits(marginAmount.toString(), 18),
-				gas: BigInt(4000000),
+				gas: BigInt(8000000),
 			}),
 		);
 	};
