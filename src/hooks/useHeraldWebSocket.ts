@@ -51,7 +51,17 @@ function updatePriceCache(
 		{ queryKey: ["priceData"] },
 		(old) => {
 			if (!old) return old;
-			return { ...old, price: payload.price_usd, timestamp: Date.now() };
+			const oldestOpen = old.price / (1 + old.change24h / 100);
+			const newChange =
+				oldestOpen > 0
+					? ((payload.price_usd - oldestOpen) / oldestOpen) * 100
+					: 0;
+			return {
+				...old,
+				price: payload.price_usd,
+				change24h: newChange,
+				timestamp: Date.now(),
+			};
 		},
 	);
 }
