@@ -3,29 +3,30 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import type { Position } from "@/types";
 import { cn } from "@/utils/cn";
-import { formatDate, formatPrice } from "@/utils/format";
+import { formatDate, formatPrice, getHederaExplorerTxUrl } from "@/utils/format";
 import PnlDisplay from "./PnlDisplay";
+import { ExternalLink } from "lucide-react";
 
 interface PositionRowProps {
 	position: Position;
 	index: number;
-	showClose?: boolean;
 	showLiquidationPrice?: boolean;
 	isHistoryTab?: boolean;
 	positionSizeDisplayToken: "HBAR" | "USDC";
 	liquidationPrice: number;
-	onCloseClick?: (position: Position) => void;
+	onClaimClick?: (position: Position) => void;
+	isClaiming?: boolean;
 }
 
 export default function PositionRow({
 	position,
 	index,
-	showClose = true,
 	showLiquidationPrice = true,
 	isHistoryTab = false,
 	positionSizeDisplayToken,
 	liquidationPrice,
-	onCloseClick,
+	onClaimClick,
+	isClaiming = false,
 }: PositionRowProps) {
 	const displayAmount =
 		positionSizeDisplayToken === "HBAR"
@@ -53,11 +54,35 @@ export default function PositionRow({
 							>
 								{position.status === "liquidated" ? "Liquidated" : "Closed"}
 							</span>
-							{position.closedAt && (
-								<span className="text-xs text-(--text-secondary)">
-									{formatDate(position.closedAt)}
-								</span>
-							)}
+							<div className="flex items-center gap-1.5 flex-wrap">
+								{position.closedAt && (
+									<span className="text-xs text-(--text-secondary)">
+										{formatDate(position.closedAt)}
+									</span>
+								)}
+								{position.closeTxHash && (
+									<a
+										href={getHederaExplorerTxUrl(position.closeTxHash)}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--accent) transition-colors"
+										title="View on block explorer"
+									>
+										<ExternalLink size={14} />
+									</a>
+								)}
+								{position.status === "liquidated" && onClaimClick && (
+									<Button
+										variant="primary"
+										size="sm"
+										onClick={() => onClaimClick(position)}
+										disabled={isClaiming}
+										loading={isClaiming}
+									>
+										Claim
+									</Button>
+								)}
+							</div>
 						</div>
 					</td>
 				)}
@@ -83,6 +108,13 @@ export default function PositionRow({
 				<td className="px-3 py-3 text-sm text-(--text-primary)">
 					{formatPrice(position.entryPrice)}
 				</td>
+				{isHistoryTab && (
+					<td className="px-3 py-3 text-sm text-(--text-primary)">
+						{position.exitPrice != null
+							? formatPrice(position.exitPrice)
+							: "—"}
+					</td>
+				)}
 				{showLiquidationPrice && (
 					<td className="px-3 py-3 text-sm text-(--red)">
 						{formatPrice(liquidationPrice)}
@@ -90,17 +122,6 @@ export default function PositionRow({
 				)}
 				<td className="px-3 py-3">
 					<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
-				</td>
-				<td className="px-3 py-3">
-					{showClose && position.status === "open" && (
-						<Button
-							variant="danger"
-							size="sm"
-							onClick={() => onCloseClick?.(position)}
-						>
-							Close
-						</Button>
-					)}
 				</td>
 			</motion.tr>
 	);

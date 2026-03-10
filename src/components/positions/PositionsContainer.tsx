@@ -57,6 +57,11 @@ function mapApiPositions(
 				? (price - entryPrice) * positionSizeHbar
 				: (entryPrice - price) * positionSizeHbar;
 
+		const exitPrice =
+			pos.exit_price && pos.exit_price !== "0"
+				? Number(formatUnits(BigInt(pos.exit_price), 18))
+				: undefined;
+
 		return {
 			id: pos.position_id.toString(),
 			pair: "HBAR-USDC",
@@ -76,6 +81,8 @@ function mapApiPositions(
 			status: pos.status as PositionStatus,
 			openedAt: new Date(pos.created_at).getTime(),
 			closedAt: pos.closed_at ? new Date(pos.closed_at).getTime() : undefined,
+			exitPrice,
+			closeTxHash: pos.close_tx_hash || undefined,
 		} satisfies Position;
 	});
 }
@@ -115,7 +122,6 @@ export default function PositionsContainer() {
 			<div className="flex-1 overflow-auto">
 				<PositionsTable
 					positions={positions}
-					showClose={activeTab === "position"}
 					showLiquidationPrice={activeTab === "position"}
 					isHistoryTab={activeTab === "history"}
 				/>

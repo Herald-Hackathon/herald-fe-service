@@ -69,6 +69,8 @@ export interface Position {
 	status: PositionStatus;
 	openedAt: number;
 	closedAt?: number;
+	exitPrice?: number;
+	closeTxHash?: string;
 }
 
 export interface TradeFormState {

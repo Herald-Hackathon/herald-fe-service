@@ -265,12 +265,31 @@ export function useLeveragedTrading() {
 		});
 	};
 
+	const claim = (positionId: number) => {
+		loadingLabelRef.current = "Claiming…";
+		toastIdRef.current = toast.loading("Claiming…", {
+			description: "Waiting for wallet approval.",
+		});
+		successLabelRef.current = "Claimed";
+
+		runWithErrorHandling(
+			writeContractAsync({
+				address: LEVERAGED_TRADING_ADDRESS,
+				abi: LEVERAGED_TRADING_ABI,
+				functionName: "claim",
+				args: [BigInt(positionId)],
+				gas: BigInt(8000000),
+			}),
+		);
+	};
+
 	return {
 		openLongWithUsdc,
 		openLongWithHbar,
 		openShortWithUsdc,
 		openShortWithHbar,
 		closePosition,
+		claim,
 		getUsdcAllowance,
 		hash,
 		isPending,

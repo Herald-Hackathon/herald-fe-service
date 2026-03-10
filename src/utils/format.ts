@@ -52,6 +52,14 @@ export function formatTokenAmount(
 	})} ${symbol}`;
 }
 
+export function getHederaExplorerTxUrl(txHash: string): string {
+	const base =
+		import.meta.env.VITE_HEDERA_NETWORK === "mainnet"
+			? "https://hashscan.io/mainnet"
+			: "https://hashscan.io/testnet";
+	return `${base}/transaction/${txHash}`;
+}
+
 export function prettyNumber(
 	num: number | string | bigint,
 	minimumFractionDigits = 0,
