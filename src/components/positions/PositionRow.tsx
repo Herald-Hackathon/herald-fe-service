@@ -57,10 +57,16 @@ export default function PositionRow({
 								"font-semibold uppercase",
 								position.status === "liquidated"
 									? "text-(--red)"
-									: "text-(--text-primary)",
+									: position.status === "claimed"
+										? "text-(--accent)"
+										: "text-(--text-primary)",
 							)}
 						>
-							{position.status === "liquidated" ? "Liquidated" : "Closed"}
+							{position.status === "liquidated"
+								? "Liquidated"
+								: position.status === "claimed"
+									? "Claimed"
+									: "Closed"}
 						</span>
 						<div className="flex items-center gap-1.5 flex-wrap">
 							{position.closedAt && (
