@@ -41,7 +41,7 @@ export function usePriceData() {
 			};
 		},
 		enabled: poolId != null,
-		staleTime: 5 * 60_000,
-		refetchInterval: 10 * 60_000,
+		staleTime: 15 * 60_000,
+		refetchInterval: 15 * 60_000,
 	});
 }
