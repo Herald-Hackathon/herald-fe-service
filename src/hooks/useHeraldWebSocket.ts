@@ -1,7 +1,12 @@
 import { useWallet } from "@/hooks/useWallet";
 import { getHeraldWebSocketUrl } from "@/services/api/config";
-import type { HeraldWsMessage, PositionUpdatePayload } from "@/types";
-import { useQueryClient } from "@tanstack/react-query";
+import type {
+	HeraldWsMessage,
+	PriceData,
+	PositionUpdatePayload,
+	SaucerswapPricePayload,
+} from "@/types";
+import { QueryClient, useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 import useWebSocket from "react-use-websocket";
 import { toast } from "sonner";
@@ -10,6 +15,7 @@ function processMessage(
 	data: string,
 	invalidatePositions: () => void,
 	invalidatePrice: () => void,
+	updateWsPrice: (payload: SaucerswapPricePayload) => void,
 ) {
 	try {
 		const msg = JSON.parse(data) as HeraldWsMessage;
@@ -26,10 +32,28 @@ function processMessage(
 			}
 		} else if (msg.event === "price_update") {
 			invalidatePrice();
+		} else if (msg.event === "saucerswap_price") {
+			const payload = msg.data as SaucerswapPricePayload | undefined;
+			if (payload) {
+				updateWsPrice(payload);
+			}
 		}
 	} catch {
 		// ignore parse errors
 	}
+}
+
+function updatePriceCache(
+	queryClient: QueryClient,
+	payload: SaucerswapPricePayload,
+) {
+	queryClient.setQueriesData<PriceData>(
+		{ queryKey: ["priceData"] },
+		(old) => {
+			if (!old) return old;
+			return { ...old, price: payload.price_usd, timestamp: Date.now() };
+		},
+	);
 }
 
 export function useHeraldWebSocket() {
@@ -45,13 +69,25 @@ export function useHeraldWebSocket() {
 		void queryClient.invalidateQueries({ queryKey: ["getPrice"] });
 	}, [queryClient]);
 
+	const updateWsPrice = useCallback(
+		(payload: SaucerswapPricePayload) => {
+			updatePriceCache(queryClient, payload);
+		},
+		[queryClient],
+	);
+
 	const socketUrl = address ? getHeraldWebSocketUrl(address) : null;
 
 	const handleMessage = useCallback(
 		(event: MessageEvent) => {
-			processMessage(event.data, invalidatePositions, invalidatePrice);
+			processMessage(
+				event.data,
+				invalidatePositions,
+				invalidatePrice,
+				updateWsPrice,
+			);
 		},
-		[invalidatePositions, invalidatePrice],
+		[invalidatePositions, invalidatePrice, updateWsPrice],
 	);
 
 	useWebSocket(socketUrl, {

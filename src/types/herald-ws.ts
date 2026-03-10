@@ -10,3 +10,9 @@ export interface PositionUpdatePayload {
 	position_id: string;
 	user: string;
 }
+
+export interface SaucerswapPricePayload {
+	token_id: string;
+	asset: string;
+	price_usd: number;
+}
