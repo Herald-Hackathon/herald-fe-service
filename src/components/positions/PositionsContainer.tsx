@@ -96,11 +96,9 @@ export default function PositionsContainer() {
 	const currentPrice =
 		priceData?.price != null ? Number(priceData.price) : priceStorePrice;
 
-	const status = activeTab === "position" ? "open" : "closed";
-	const { data: positionsData } = useGetPositions(
-		address ?? "",
-		status,
-	);
+	const status =
+		activeTab === "position" ? ["opened"] : ["closed", "liquidated"];
+	const { data: positionsData } = useGetPositions(address ?? "", status);
 
 	const positions = useMemo<Position[]>(() => {
 		const items = positionsData?.data?.items;

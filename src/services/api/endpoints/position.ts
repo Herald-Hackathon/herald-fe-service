@@ -38,12 +38,15 @@ export interface GetPositionsResponse {
 	};
 }
 
-export function useGetPositions(user: string, status?: string) {
+export function useGetPositions(user: string, status?: string[]) {
 	return useQuery({
 		queryKey: ["getPositions", user, status],
 		queryFn: () =>
 			get<GetPositionsResponse>("/public/positions", {
-				params: { user: user.toLowerCase(), ...(status && { status }) },
+				params: {
+					user: user.toLowerCase(),
+					...(status && status.length > 0 && { status }),
+				},
 			}),
 		enabled: !!user,
 		staleTime: 0,
