@@ -71,6 +71,7 @@ export function useLeveragedTrading() {
 				});
 				toastIdRef.current = null;
 			}
+			reset();
 		});
 	};
 
@@ -121,6 +122,7 @@ export function useLeveragedTrading() {
 				toast.error("Approval failed", {
 					description: (err as Error)?.message?.split("\n")[0] ?? "An unexpected error occurred.",
 				});
+				reset();
 				throw err;
 			}
 			if (toastIdRef.current !== null) {
