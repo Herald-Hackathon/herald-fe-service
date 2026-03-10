@@ -16,11 +16,6 @@ export const LEVERAGED_TRADING_ABI = [
 		type: "error",
 	},
 	{
-		inputs: [],
-		name: "AlreadyInitialized",
-		type: "error",
-	},
-	{
 		inputs: [
 			{
 				internalType: "address",
@@ -42,19 +37,13 @@ export const LEVERAGED_TRADING_ABI = [
 		type: "error",
 	},
 	{
-		inputs: [
-			{
-				internalType: "address",
-				name: "token",
-				type: "address",
-			},
-			{
-				internalType: "int32",
-				name: "responseCode",
-				type: "int32",
-			},
-		],
+		inputs: [],
 		name: "HTSAssociationFailed",
+		type: "error",
+	},
+	{
+		inputs: [],
+		name: "InsufficientMsgValue",
 		type: "error",
 	},
 	{
@@ -74,12 +63,17 @@ export const LEVERAGED_TRADING_ABI = [
 	},
 	{
 		inputs: [],
-		name: "NoFeesToWithdraw",
+		name: "LeverageExceedsClosable",
 		type: "error",
 	},
 	{
 		inputs: [],
-		name: "NoProxyExists",
+		name: "LeverageTooLow",
+		type: "error",
+	},
+	{
+		inputs: [],
+		name: "NoFeesToWithdraw",
 		type: "error",
 	},
 	{
@@ -95,6 +89,11 @@ export const LEVERAGED_TRADING_ABI = [
 	{
 		inputs: [],
 		name: "NothingToClaim",
+		type: "error",
+	},
+	{
+		inputs: [],
+		name: "OraclePriceZero",
 		type: "error",
 	},
 	{
@@ -132,6 +131,11 @@ export const LEVERAGED_TRADING_ABI = [
 	},
 	{
 		inputs: [],
+		name: "TransferFromFailed",
+		type: "error",
+	},
+	{
+		inputs: [],
 		name: "UUPSUnauthorizedCallContext",
 		type: "error",
 	},
@@ -144,6 +148,11 @@ export const LEVERAGED_TRADING_ABI = [
 			},
 		],
 		name: "UUPSUnsupportedProxiableUUID",
+		type: "error",
+	},
+	{
+		inputs: [],
+		name: "ZeroDeposit",
 		type: "error",
 	},
 	{
@@ -223,6 +232,12 @@ export const LEVERAGED_TRADING_ABI = [
 				internalType: "uint256",
 				name: "positionId",
 				type: "uint256",
+			},
+			{
+				indexed: true,
+				internalType: "address",
+				name: "proxy",
+				type: "address",
 			},
 			{
 				indexed: false,
@@ -331,6 +346,12 @@ export const LEVERAGED_TRADING_ABI = [
 				type: "uint256",
 			},
 			{
+				indexed: true,
+				internalType: "address",
+				name: "proxy",
+				type: "address",
+			},
+			{
 				indexed: false,
 				internalType: "bool",
 				name: "isLong",
@@ -384,6 +405,12 @@ export const LEVERAGED_TRADING_ABI = [
 				internalType: "uint256",
 				name: "positionId",
 				type: "uint256",
+			},
+			{
+				indexed: true,
+				internalType: "address",
+				name: "proxy",
+				type: "address",
 			},
 			{
 				indexed: false,
@@ -1140,25 +1167,6 @@ export const LEVERAGED_TRADING_ABI = [
 				internalType: "address",
 				name: "",
 				type: "address",
-			},
-		],
-		stateMutability: "view",
-		type: "function",
-	},
-	{
-		inputs: [
-			{
-				internalType: "address",
-				name: "_user",
-				type: "address",
-			},
-		],
-		name: "hasPosition",
-		outputs: [
-			{
-				internalType: "bool",
-				name: "",
-				type: "bool",
 			},
 		],
 		stateMutability: "view",

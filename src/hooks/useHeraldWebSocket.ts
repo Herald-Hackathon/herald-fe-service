@@ -19,7 +19,6 @@ function processMessage(
 ) {
 	try {
 		const msg = JSON.parse(data) as HeraldWsMessage;
-		console.log("msg", msg);
 		if (msg.event === "position_update") {
 			const payload = msg.data as PositionUpdatePayload | undefined;
 			if (payload) {
@@ -71,7 +70,6 @@ export function useHeraldWebSocket() {
 	const queryClient = useQueryClient();
 
 	const invalidatePositions = useCallback(() => {
-		console.log("invalidating positions query");
 		void queryClient.invalidateQueries({ queryKey: ["getPositions"] });
 	}, [queryClient]);
 

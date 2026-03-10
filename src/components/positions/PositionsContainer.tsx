@@ -31,6 +31,7 @@ function mapApiPositions(
 				BigInt(pos.margin_amount),
 				isUsdcPosition ? TOKENS.USDC.decimals : TOKENS.HBAR.decimals,
 			) || 0;
+		const marginAmountNum = Number(marginAmount);
 		const positionSizeHbar = pos.is_long
 			? Number(
 					formatUnits(BigInt(pos.total_collateral), TOKENS.HBAR.decimals),
@@ -45,16 +46,23 @@ function mapApiPositions(
 			: Number(
 					formatUnits(BigInt(pos.total_collateral), TOKENS.USDC.decimals),
 				) || 0;
-		const pnlGross = pos.is_long
-			? (price - entryPrice) * positionSizeHbar
-			: (entryPrice - price) * positionSizeHbar;
+
+		const isClosed = pos.status === "closed" || pos.status === "liquidated";
+		const realizedProfitUsdc = Number(
+			formatUnits(BigInt(pos.realized_profit_usdc ?? 0), TOKENS.USDC.decimals),
+		);
+		const pnlGross = isClosed
+			? realizedProfitUsdc
+			: pos.is_long
+				? (price - entryPrice) * positionSizeHbar
+				: (entryPrice - price) * positionSizeHbar;
 
 		return {
 			id: pos.position_id.toString(),
 			pair: "HBAR-USDC",
 			direction: pos.is_long ? "long" : "short",
 			depositToken: isUsdcPosition ? "USDC" : "HBAR",
-			depositAmount: Number(marginAmount),
+			depositAmount: marginAmountNum,
 			leverage: Number(pos.leverage_level.toFixed(2)) || 1,
 			positionSizeHbar,
 			positionSizeUsdc,
@@ -64,7 +72,7 @@ function mapApiPositions(
 			pnlNet: pnlGross,
 			pnlGross,
 			pnlPercent:
-				Number(marginAmount) > 0 ? (pnlGross / Number(marginAmount)) * 100 : 0,
+				marginAmountNum > 0 ? (pnlGross / marginAmountNum) * 100 : 0,
 			status: pos.status as PositionStatus,
 			openedAt: new Date(pos.created_at).getTime(),
 			closedAt: pos.closed_at ? new Date(pos.closed_at).getTime() : undefined,

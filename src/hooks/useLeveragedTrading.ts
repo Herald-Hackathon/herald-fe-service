@@ -14,6 +14,7 @@ export function useLeveragedTrading() {
 	const queryClient = useQueryClient();
 	const toastIdRef = useRef<string | number | null>(null);
 	const successLabelRef = useRef<string>("Transaction confirmed");
+	const loadingLabelRef = useRef<string>("");
 
 	const {
 		data: hash,
@@ -23,9 +24,18 @@ export function useLeveragedTrading() {
 		reset,
 	} = useWriteContract();
 
-	const { isLoading: isConfirming, isSuccess, data: transactionReceipt } = useWaitForTransactionReceipt({
+	const { isLoading: isConfirming, isSuccess, data: transactionReceipt, error: transactionError } = useWaitForTransactionReceipt({
 		hash,
 	});
+
+	useEffect(() => {
+		if (hash && toastIdRef.current !== null && loadingLabelRef.current) {
+			toast.loading(loadingLabelRef.current, {
+				id: toastIdRef.current,
+				description: "Confirming transaction on-chain.",
+			});
+		}
+	}, [hash]);
 
 	useEffect(() => {
 		if (transactionReceipt) {
@@ -41,16 +51,16 @@ export function useLeveragedTrading() {
 	}, [transactionReceipt, queryClient]);
 
 	useEffect(() => {
-		if (error) {
+		if (error || transactionError) {
 			if (toastIdRef.current !== null) {
 				toast.error("Transaction failed", {
 					id: toastIdRef.current,
-					description: error.message?.split("\n")[0] ?? "An unexpected error occurred.",
+					description: error?.message?.split("\n")[0] ?? transactionError?.message?.split("\n")[0] ?? "An unexpected error occurred.",
 				});
 				toastIdRef.current = null;
 			}
 		}
-	}, [error]);
+	}, [error, transactionError]);
 
 	const runWithErrorHandling = (promise: Promise<unknown>) => {
 		return promise.catch((err) => {
@@ -92,6 +102,7 @@ export function useLeveragedTrading() {
 				toast.dismiss(toastIdRef.current);
 				toastIdRef.current = null;
 			}
+			loadingLabelRef.current = "Approving USDC…";
 			toastIdRef.current = toast.loading("Approving USDC…", {
 				description: "Waiting for wallet approval.",
 			});
@@ -118,6 +129,7 @@ export function useLeveragedTrading() {
 				toast.dismiss(toastIdRef.current);
 				toastIdRef.current = null;
 			}
+			loadingLabelRef.current = loadingLabel;
 			toastIdRef.current = toast.loading(loadingLabel, {
 				description: "Waiting for wallet approval.",
 			});
@@ -129,6 +141,7 @@ export function useLeveragedTrading() {
 		const usdcAmountParsed = parseUnits(usdcAmount.toString(), TOKENS.USDC.decimals);
 		const leverageMultiplierParsed = BigInt(10000 * leverageMultiplier);
 
+		loadingLabelRef.current = "Opening long position…";
 		toastIdRef.current = toast.loading("Opening long position…", {
 			description: "Waiting for wallet approval.",
 		});
@@ -149,6 +162,7 @@ export function useLeveragedTrading() {
 		const marginAmountParsed = parseUnits(marginAmount.toString(), TOKENS.HBAR.decimals);
 		const leverageMultiplierParsed = BigInt(10000 * leverageMultiplier);
 
+		loadingLabelRef.current = "Opening long position…";
 		toastIdRef.current = toast.loading("Opening long position…", {
 			description: "Waiting for wallet approval.",
 		});
@@ -169,6 +183,7 @@ export function useLeveragedTrading() {
 		const usdcAmountParsed = parseUnits(usdcAmount.toString(), TOKENS.USDC.decimals);
 		const leverageMultiplierParsed = BigInt(10000 * leverageMultiplier);
 
+		loadingLabelRef.current = "Opening short position…";
 		toastIdRef.current = toast.loading("Opening short position…", {
 			description: "Waiting for wallet approval.",
 		});
@@ -189,6 +204,7 @@ export function useLeveragedTrading() {
 		const marginAmountParsed = parseUnits(marginAmount.toString(), TOKENS.HBAR.decimals);
 		const leverageMultiplierParsed = BigInt(10000 * leverageMultiplier);
 
+		loadingLabelRef.current = "Opening short position…";
 		toastIdRef.current = toast.loading("Opening short position…", {
 			description: "Waiting for wallet approval.",
 		});
@@ -207,6 +223,7 @@ export function useLeveragedTrading() {
 	};
 
 	const approve = (amount: number) => {
+		loadingLabelRef.current = "Approving USDC…";
 		toastIdRef.current = toast.loading("Approving USDC…", {
 			description: "Waiting for wallet approval.",
 		});
@@ -229,6 +246,7 @@ export function useLeveragedTrading() {
 	};
 
 	const closePosition = (positionId: number) => {
+		loadingLabelRef.current = "Closing position…";
 		toastIdRef.current = toast.loading("Closing position…", {
 			description: "Waiting for wallet approval.",
 		});
@@ -239,6 +257,7 @@ export function useLeveragedTrading() {
 			abi: LEVERAGED_TRADING_ABI,
 			functionName: "closePosition",
 			args: [BigInt(positionId)],
+			gas: BigInt(8000000),
 			// gas: BigInt(4000000),
 		});
 	};
