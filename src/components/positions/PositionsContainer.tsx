@@ -122,6 +122,7 @@ export default function PositionsContainer() {
 			<div className="flex-1 overflow-auto">
 				<PositionsTable
 					positions={positions}
+					showClose={activeTab === "position"}
 					showLiquidationPrice={activeTab === "position"}
 					isHistoryTab={activeTab === "history"}
 				/>

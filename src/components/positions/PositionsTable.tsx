@@ -6,11 +6,13 @@ import type { Abi } from "viem";
 import { useAccount, useReadContracts } from "wagmi";
 import { ArrowLeftRight } from "lucide-react";
 import { motion } from "framer-motion";
+import ClosePositionModal from "./ClosePositionModal";
 import PositionRow from "./PositionRow";
 import { useLeveragedTrading } from "@/hooks/useLeveragedTrading";
 
 interface PositionsTableProps {
 	positions: Position[];
+	showClose?: boolean;
 	showLiquidationPrice?: boolean;
 	isHistoryTab?: boolean;
 }
@@ -21,6 +23,7 @@ const COLUMN_HEADERS = [
 	"Entry Price",
 	"Est Liq. Price",
 	"PnL(ROI %)",
+	"Action",
 ];
 
 const HISTORY_COLUMN_HEADERS = [
@@ -34,15 +37,28 @@ const HISTORY_COLUMN_HEADERS = [
 
 export default function PositionsTable({
 	positions,
+	showClose = true,
 	showLiquidationPrice = true,
 	isHistoryTab = false,
 }: PositionsTableProps) {
 	const { address: userAddress } = useAccount();
+	const [modalOpen, setModalOpen] = useState(false);
+	const [selectedPosition, setSelectedPosition] = useState<Position | null>(null);
 	const [positionSizeDisplayToken, setPositionSizeDisplayToken] =
 		useState<"HBAR" | "USDC">("HBAR");
 	const { claim, isPending: isClaimPending, isConfirming: isClaimConfirming } =
 		useLeveragedTrading();
 	const isClaiming = isClaimPending || isClaimConfirming;
+
+	const handleCloseClick = (position: Position) => {
+		setSelectedPosition(position);
+		setModalOpen(true);
+	};
+
+	const handleModalOpenChange = (open: boolean) => {
+		setModalOpen(open);
+		if (!open) setSelectedPosition(null);
+	};
 
 	const handleClaimClick = (position: Position) => {
 		claim(Number(position.id));
@@ -131,6 +147,7 @@ export default function PositionsTable({
 						{(isHistoryTab ? HISTORY_COLUMN_HEADERS : COLUMN_HEADERS)
 							.slice(1)
 							.filter((h) => h !== "Est Liq. Price" || showLiquidationPrice)
+							.filter((h) => h !== "Action" || (showClose && !isHistoryTab))
 							.map((header) => (
 								<th
 									key={header}
@@ -147,18 +164,25 @@ export default function PositionsTable({
 							key={position.id}
 							position={position}
 							index={i}
+							showClose={showClose && !isHistoryTab}
 							showLiquidationPrice={showLiquidationPrice}
 							isHistoryTab={isHistoryTab}
 							positionSizeDisplayToken={positionSizeDisplayToken}
 							liquidationPrice={
 								liquidationPriceByPositionId.get(position.id) ?? 0
 							}
+							onCloseClick={showClose && !isHistoryTab ? handleCloseClick : undefined}
 							onClaimClick={isHistoryTab ? handleClaimClick : undefined}
 							isClaiming={isHistoryTab && isClaiming}
 						/>
 					))}
 				</tbody>
 			</table>
+			<ClosePositionModal
+				position={selectedPosition}
+				open={modalOpen}
+				onOpenChange={handleModalOpenChange}
+			/>
 		</div>
 	);
 }

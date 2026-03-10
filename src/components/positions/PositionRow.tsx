@@ -10,10 +10,12 @@ import { ExternalLink } from "lucide-react";
 interface PositionRowProps {
 	position: Position;
 	index: number;
+	showClose?: boolean;
 	showLiquidationPrice?: boolean;
 	isHistoryTab?: boolean;
 	positionSizeDisplayToken: "HBAR" | "USDC";
 	liquidationPrice: number;
+	onCloseClick?: (position: Position) => void;
 	onClaimClick?: (position: Position) => void;
 	isClaiming?: boolean;
 }
@@ -21,10 +23,12 @@ interface PositionRowProps {
 export default function PositionRow({
 	position,
 	index,
+	showClose = false,
 	showLiquidationPrice = true,
 	isHistoryTab = false,
 	positionSizeDisplayToken,
 	liquidationPrice,
+	onCloseClick,
 	onClaimClick,
 	isClaiming = false,
 }: PositionRowProps) {
@@ -123,6 +127,19 @@ export default function PositionRow({
 				<td className="px-3 py-3">
 					<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
 				</td>
+				{showClose && (
+					<td className="px-3 py-3">
+						{position.status === "open" && (
+							<Button
+								variant="danger"
+								size="sm"
+								onClick={() => onCloseClick?.(position)}
+							>
+								Close
+							</Button>
+						)}
+					</td>
+				)}
 			</motion.tr>
 	);
 }
