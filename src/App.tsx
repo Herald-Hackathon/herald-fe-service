@@ -4,6 +4,7 @@ import "./App.css";
 import Layout from "@/components/layout";
 import HeraldPage from "@/pages/herald";
 import HomePage from "./pages/home";
+import LandingPage from "@/pages/landing";
 import TermsOfUsePage from "@/pages/terms";
 import PrivacyPolicyPage from "@/pages/privacy";
 
@@ -19,6 +20,7 @@ function App() {
 						</Layout>
 					}
 				/>
+				<Route path="/landing" element={<LandingPage />} />
 				<Route
 					path="/terms"
 					element={
