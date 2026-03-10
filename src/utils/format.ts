@@ -32,11 +32,11 @@ export function formatPercent(pct: number): string {
 	return `${sign}${value.toFixed(2)}%`;
 }
 
-export function formatUsd(amount: number, decimals = 2): string {
+export function formatUsd(amount: number, decimals = 6): string {
 	const num = Number(amount);
 	const value = Number.isNaN(num) ? 0 : num;
 	return `${value.toLocaleString("en-US", {
-		minimumFractionDigits: decimals,
+		minimumFractionDigits: 2,
 		maximumFractionDigits: decimals,
 	})} USDC`;
 }
