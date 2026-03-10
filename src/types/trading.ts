@@ -13,7 +13,7 @@ export type ChartPeriod =
 	| "5Y"
 	| "All";
 
-export type PositionStatus = "open" | "closed" | "liquidated";
+export type PositionStatus = "open" | "closed" | "liquidated" | "claimed";
 
 export interface Token {
 	symbol: string;
