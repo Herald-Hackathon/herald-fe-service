@@ -33,6 +33,7 @@ const HISTORY_COLUMN_HEADERS = [
 	"Exit Price",
 	"Est Liq. Price",
 	"PnL(ROI %)",
+	"Open",
 ];
 
 export default function PositionsTable({

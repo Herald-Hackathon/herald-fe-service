@@ -3,7 +3,11 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import type { Position } from "@/types";
 import { cn } from "@/utils/cn";
-import { formatDate, formatPrice, getHederaExplorerTxUrl } from "@/utils/format";
+import {
+	formatDate,
+	formatPrice,
+	getHederaExplorerTxUrl,
+} from "@/utils/format";
 import PnlDisplay from "./PnlDisplay";
 import { ExternalLink } from "lucide-react";
 
@@ -45,101 +49,103 @@ export default function PositionRow({
 			transition={{ delay: index * 0.05, duration: 0.2 }}
 			className="border-b border-(--border) hover:bg-(--bg-tertiary) transition-colors"
 		>
-				{isHistoryTab && (
-					<td className="px-3 py-3 text-sm">
-						<div className="flex flex-col gap-0.5">
-							<span
-								className={cn(
-									"font-semibold uppercase",
-									position.status === "liquidated"
-										? "text-(--red)"
-										: "text-(--text-primary)",
-								)}
-							>
-								{position.status === "liquidated" ? "Liquidated" : "Closed"}
-							</span>
-							<div className="flex items-center gap-1.5 flex-wrap">
-								{position.closedAt && (
-									<span className="text-xs text-(--text-secondary)">
-										{formatDate(position.closedAt)}
-									</span>
-								)}
-								{position.closeTxHash && (
-									<a
-										href={getHederaExplorerTxUrl(position.closeTxHash)}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--accent) transition-colors"
-										title="View on block explorer"
-									>
-										<ExternalLink size={14} />
-									</a>
-								)}
-								{position.status === "liquidated" && onClaimClick && (
-									<Button
-										variant="primary"
-										size="sm"
-										onClick={() => onClaimClick(position)}
-										disabled={isClaiming}
-										loading={isClaiming}
-									>
-										Claim
-									</Button>
-								)}
-							</div>
+			{isHistoryTab && (
+				<td className="px-3 py-3 text-sm">
+					<div className="flex flex-col gap-0.5">
+						<span
+							className={cn(
+								"font-semibold uppercase",
+								position.status === "liquidated"
+									? "text-(--red)"
+									: "text-(--text-primary)",
+							)}
+						>
+							{position.status === "liquidated" ? "Liquidated" : "Closed"}
+						</span>
+						<div className="flex items-center gap-1.5 flex-wrap">
+							{position.closedAt && (
+								<span className="text-xs text-(--text-secondary)">
+									{formatDate(position.closedAt)}
+								</span>
+							)}
+							{position.closeTxHash && (
+								<a
+									href={getHederaExplorerTxUrl(position.closeTxHash)}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--accent) transition-colors"
+									title="View on block explorer"
+								>
+									<ExternalLink size={14} />
+								</a>
+							)}
+							{position.status === "liquidated" && onClaimClick && (
+								<Button
+									variant="primary"
+									size="sm"
+									onClick={() => onClaimClick(position)}
+									disabled={isClaiming}
+									loading={isClaiming}
+								>
+									Claim
+								</Button>
+							)}
 						</div>
-					</td>
-				)}
-				<td className="px-3 py-3 text-sm">
-					<div className="font-medium text-(--text-primary)">{position.pair}</div>
-					<Badge variant={isLong ? "green" : "red"}>
-						{isLong ? "Long" : "Short"} {position.leverage}x
-					</Badge>
-				</td>
-				<td className="px-3 py-3 text-sm">
-					<div
-						className={cn(
-							"text-xs font-semibold",
-							isLong ? "text-(--green)" : "text-(--red)",
-						)}
-					>
-						{formatPrice(displayAmount)} {positionSizeDisplayToken}
 					</div>
 				</td>
+			)}
+			<td className="px-3 py-3 text-sm">
+				<div className="font-medium text-(--text-primary)">{position.pair}</div>
+				<Badge variant={isLong ? "green" : "red"}>
+					{isLong ? "Long" : "Short"} {position.leverage}x
+				</Badge>
+			</td>
+			<td className="px-3 py-3 text-sm">
+				<div
+					className={cn(
+						"text-xs font-semibold",
+						isLong ? "text-(--green)" : "text-(--red)",
+					)}
+				>
+					{formatPrice(displayAmount)} {positionSizeDisplayToken}
+				</div>
+			</td>
+			<td className="px-3 py-3 text-sm text-(--text-primary)">
+				{position.depositAmount} {position.depositToken}
+			</td>
+			<td className="px-3 py-3 text-sm text-(--text-primary)">
+				{formatPrice(position.entryPrice)}
+			</td>
+			{isHistoryTab && (
 				<td className="px-3 py-3 text-sm text-(--text-primary)">
-					{position.depositAmount} {position.depositToken}
+					{position.exitPrice != null ? formatPrice(position.exitPrice) : "—"}
 				</td>
-				<td className="px-3 py-3 text-sm text-(--text-primary)">
-					{formatPrice(position.entryPrice)}
+			)}
+			{showLiquidationPrice && (
+				<td className="px-3 py-3 text-sm text-(--red)">
+					{formatPrice(liquidationPrice)}
 				</td>
-				{isHistoryTab && (
-					<td className="px-3 py-3 text-sm text-(--text-primary)">
-						{position.exitPrice != null
-							? formatPrice(position.exitPrice)
-							: "—"}
-					</td>
-				)}
-				{showLiquidationPrice && (
-					<td className="px-3 py-3 text-sm text-(--red)">
-						{formatPrice(liquidationPrice)}
-					</td>
-				)}
+			)}
+
+			<td className="px-3 py-3">
+				<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
+			</td>
+			{isHistoryTab && (
+				<td className="px-3 py-3 text-sm">{formatDate(position.openedAt)}</td>
+			)}
+			{showClose && (
 				<td className="px-3 py-3">
-					<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
+					{position.status === "open" && (
+						<Button
+							variant="danger"
+							size="sm"
+							onClick={() => onCloseClick?.(position)}
+						>
+							Close
+						</Button>
+					)}
 				</td>
-				{showClose && (
-					<td className="px-3 py-3">
-						{position.status === "open" && (
-							<Button
-								variant="danger"
-								size="sm"
-								onClick={() => onCloseClick?.(position)}
-							>
-								Close
-							</Button>
-						)}
-					</td>
-				)}
-			</motion.tr>
+			)}
+		</motion.tr>
 	);
 }
