@@ -139,7 +139,7 @@ export function useLeveragedTrading() {
 
 	const openLongWithUsdc = (usdcAmount: number, leverageMultiplier: number) => {
 		const usdcAmountParsed = parseUnits(usdcAmount.toString(), TOKENS.USDC.decimals);
-		const leverageMultiplierParsed = BigInt(10000 * leverageMultiplier);
+		const leverageMultiplierParsed = parseUnits(leverageMultiplier.toString(), 4);
 
 		loadingLabelRef.current = "Opening long position…";
 		toastIdRef.current = toast.loading("Opening long position…", {
@@ -161,7 +161,7 @@ export function useLeveragedTrading() {
 
 	const openLongWithHbar = (marginAmount: number, leverageMultiplier: number) => {
 		const marginAmountParsed = parseUnits(marginAmount.toString(), TOKENS.HBAR.decimals);
-		const leverageMultiplierParsed = BigInt(10000 * leverageMultiplier);
+		const leverageMultiplierParsed = parseUnits(leverageMultiplier.toString(), 4);
 
 		loadingLabelRef.current = "Opening long position…";
 		toastIdRef.current = toast.loading("Opening long position…", {
@@ -183,7 +183,7 @@ export function useLeveragedTrading() {
 
 	const openShortWithUsdc = (usdcAmount: number, leverageMultiplier: number) => {
 		const usdcAmountParsed = parseUnits(usdcAmount.toString(), TOKENS.USDC.decimals);
-		const leverageMultiplierParsed = BigInt(10000 * leverageMultiplier);
+		const leverageMultiplierParsed = parseUnits(leverageMultiplier.toString(), 4);
 
 		loadingLabelRef.current = "Opening short position…";
 		toastIdRef.current = toast.loading("Opening short position…", {
@@ -205,7 +205,7 @@ export function useLeveragedTrading() {
 
 	const openShortWithHbar = (marginAmount: number, leverageMultiplier: number) => {
 		const marginAmountParsed = parseUnits(marginAmount.toString(), TOKENS.HBAR.decimals);
-		const leverageMultiplierParsed = BigInt(10000 * leverageMultiplier);
+		const leverageMultiplierParsed = parseUnits(leverageMultiplier.toString(), 4);
 
 		loadingLabelRef.current = "Opening short position…";
 		toastIdRef.current = toast.loading("Opening short position…", {
