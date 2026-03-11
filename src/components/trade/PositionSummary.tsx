@@ -2,7 +2,7 @@ import type { PositionSummaryData } from "@/types";
 import { cn } from "@/utils/cn";
 import { formatPrice, formatTokenAmount, formatUsd } from "@/utils/format";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronsDown, Info } from "lucide-react";
+import { ChevronDown, Info } from "lucide-react";
 import { useState } from "react";
 
 interface PositionSummaryProps {
