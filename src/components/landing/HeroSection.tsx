@@ -26,7 +26,6 @@ export default function HeroSection() {
 								? "url(/images/overview-bg.png)"
 								: "url(/images/overview-bg-light.png)",
 						backgroundSize: "cover",
-						backgroundPosition: "center",
 						backgroundRepeat: "no-repeat",
 						willChange: "transform",
 						transform:
