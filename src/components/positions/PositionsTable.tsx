@@ -48,17 +48,31 @@ export default function PositionsTable({
 }: PositionsTableProps) {
 	const { address: userAddress } = useAccount();
 	const [modalOpen, setModalOpen] = useState(false);
-	const [selectedPosition, setSelectedPosition] = useState<Position | null>(null);
-	const [positionSizeDisplayToken, setPositionSizeDisplayToken] =
-		useState<"HBAR" | "USDC">("HBAR");
-	const { claim, isPending: isClaimPending, isConfirming: isClaimConfirming } =
-		useLeveragedTrading();
+	const [selectedPosition, setSelectedPosition] = useState<Position | null>(
+		null,
+	);
+	const [positionSizeDisplayToken, setPositionSizeDisplayToken] = useState<
+		"HBAR" | "USDC"
+	>("HBAR");
+	const {
+		claim,
+		isPending: isClaimPending,
+		isConfirming: isClaimConfirming,
+	} = useLeveragedTrading();
 	const isClaiming = isClaimPending || isClaimConfirming;
 
 	const columnDefs = isHistoryTab ? HISTORY_COLUMNS : OPEN_COLUMNS;
-	const storageKey = isHistoryTab ? "herald-columns-history" : "herald-columns-open";
-	const { visibleColumns, allColumns, toggleColumn, reorderColumns, setColumnOrder, isHidden } =
-		useColumnSettings(storageKey, columnDefs);
+	const storageKey = isHistoryTab
+		? "herald-columns-history"
+		: "herald-columns-open";
+	const {
+		visibleColumns,
+		allColumns,
+		toggleColumn,
+		reorderColumns,
+		setColumnOrder,
+		isHidden,
+	} = useColumnSettings(storageKey, columnDefs);
 
 	// Filter out columns based on props
 	const filteredColumns = visibleColumns.filter((id) => {
@@ -131,7 +145,9 @@ export default function PositionsTable({
 						type="button"
 						onClick={(e) => {
 							e.stopPropagation();
-							setPositionSizeDisplayToken((t) => (t === "HBAR" ? "USDC" : "HBAR"));
+							setPositionSizeDisplayToken((t) =>
+								t === "HBAR" ? "USDC" : "HBAR",
+							);
 						}}
 						whileHover={{ scale: 1.2 }}
 						whileTap={{ scale: 0.9, rotate: 180 }}
@@ -194,8 +210,8 @@ export default function PositionsTable({
 										: ""
 								}`}
 							>
-								<div className="flex items-center gap-1">
-									<span className="opacity-0 group-hover/col:opacity-100 transition-opacity text-(--text-secondary)">
+								<div className="flex items-center">
+									<span className="w-0 overflow-hidden opacity-0 group-hover/col:w-4 group-hover/col:opacity-100 transition-all duration-150 text-(--text-secondary) shrink-0">
 										<GripVertical size={12} />
 									</span>
 									{renderHeaderContent(colId)}
@@ -220,7 +236,9 @@ export default function PositionsTable({
 							index={i}
 							columns={filteredColumns}
 							positionSizeDisplayToken={positionSizeDisplayToken}
-							liquidationPrice={liquidationPriceByPositionId.get(position.id) ?? 0}
+							liquidationPrice={
+								liquidationPriceByPositionId.get(position.id) ?? 0
+							}
 							onCloseClick={
 								showClose && !isHistoryTab ? handleCloseClick : undefined
 							}
