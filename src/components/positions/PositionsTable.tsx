@@ -1,14 +1,16 @@
 import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS } from "@/constants";
 import type { Position } from "@/types";
 import { formatUnits } from "viem";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import type { Abi } from "viem";
 import { useAccount, useReadContracts } from "wagmi";
-import { ArrowLeftRight } from "lucide-react";
+import { ArrowLeftRight, GripVertical } from "lucide-react";
 import { motion } from "framer-motion";
 import ClosePositionModal from "./ClosePositionModal";
 import PositionRow from "./PositionRow";
+import ColumnSettingsPopover from "./ColumnSettingsPopover";
 import { useLeveragedTrading } from "@/hooks/useLeveragedTrading";
+import { useColumnSettings, type ColumnDef } from "@/hooks/useColumnSettings";
 
 interface PositionsTableProps {
 	positions: Position[];
@@ -17,23 +19,25 @@ interface PositionsTableProps {
 	isHistoryTab?: boolean;
 }
 
-const COLUMN_HEADERS = [
-	"Pair",
-	"Deposit",
-	"Entry Price",
-	"Est Liq. Price",
-	"PnL(ROI %)",
-	"Action",
+const OPEN_COLUMNS: ColumnDef[] = [
+	{ id: "pair", label: "Pair", alwaysVisible: true },
+	{ id: "size", label: "Size", defaultVisible: true },
+	{ id: "deposit", label: "Deposit", defaultVisible: true },
+	{ id: "entryPrice", label: "Entry Price", defaultVisible: true },
+	{ id: "estLiqPrice", label: "Est Liq. Price", defaultVisible: true },
+	{ id: "pnl", label: "PnL(ROI %)", defaultVisible: true },
+	{ id: "action", label: "Action", alwaysVisible: true },
 ];
 
-const HISTORY_COLUMN_HEADERS = [
-	"Pair",
-	"Deposit",
-	"Entry Price",
-	"Exit Price",
-	"Est Liq. Price",
-	"PnL(ROI %)",
-	"Open / Close",
+const HISTORY_COLUMNS: ColumnDef[] = [
+	{ id: "type", label: "Type", alwaysVisible: true },
+	{ id: "pair", label: "Pair", alwaysVisible: true },
+	{ id: "size", label: "Size", defaultVisible: true },
+	{ id: "deposit", label: "Deposit", defaultVisible: true },
+	{ id: "entryPrice", label: "Entry Price", defaultVisible: true },
+	{ id: "exitPrice", label: "Exit Price", defaultVisible: true },
+	{ id: "pnl", label: "PnL(ROI %)", defaultVisible: true },
+	{ id: "openClose", label: "Open / Close", defaultVisible: true },
 ];
 
 export default function PositionsTable({
@@ -50,6 +54,23 @@ export default function PositionsTable({
 	const { claim, isPending: isClaimPending, isConfirming: isClaimConfirming } =
 		useLeveragedTrading();
 	const isClaiming = isClaimPending || isClaimConfirming;
+
+	const columnDefs = isHistoryTab ? HISTORY_COLUMNS : OPEN_COLUMNS;
+	const storageKey = isHistoryTab ? "herald-columns-history" : "herald-columns-open";
+	const { visibleColumns, allColumns, toggleColumn, reorderColumns, isHidden } =
+		useColumnSettings(storageKey, columnDefs);
+
+	// Filter out columns based on props
+	const filteredColumns = visibleColumns.filter((id) => {
+		if (id === "estLiqPrice" && !showLiquidationPrice) return false;
+		if (id === "action" && (!showClose || isHistoryTab)) return false;
+		return true;
+	});
+
+	// Drag state for header reordering
+	const [dragColId, setDragColId] = useState<string | null>(null);
+	const [dragOverColId, setDragOverColId] = useState<string | null>(null);
+	const dragRef = useRef<string | null>(null);
 
 	const handleCloseClick = (position: Position) => {
 		setSelectedPosition(position);
@@ -86,10 +107,7 @@ export default function PositionsTable({
 			args: readonly unknown[];
 		}[],
 		query: {
-			enabled:
-				!!userAddress &&
-				positions.length > 0 &&
-				showLiquidationPrice,
+			enabled: !!userAddress && positions.length > 0 && showLiquidationPrice,
 		},
 	});
 
@@ -98,14 +116,36 @@ export default function PositionsTable({
 		liquidationResults?.forEach((item, i) => {
 			const position = positions[i];
 			if (position && item?.status === "success" && item.result != null) {
-				map.set(
-					position.id,
-					Number(formatUnits(item.result as bigint, 18)),
-				);
+				map.set(position.id, Number(formatUnits(item.result as bigint, 18)));
 			}
 		});
 		return map;
 	}, [liquidationResults, positions]);
+
+	const renderHeaderContent = (colId: string) => {
+		if (colId === "size") {
+			return (
+				<div className="flex items-center gap-1.5">
+					<span>Size ({positionSizeDisplayToken})</span>
+					<motion.button
+						type="button"
+						onClick={(e) => {
+							e.stopPropagation();
+							setPositionSizeDisplayToken((t) => (t === "HBAR" ? "USDC" : "HBAR"));
+						}}
+						whileHover={{ scale: 1.2 }}
+						whileTap={{ scale: 0.9, rotate: 180 }}
+						className="p-0.5 rounded-md hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--text-primary) transition-colors"
+						title={`Show in ${positionSizeDisplayToken === "HBAR" ? "USDC" : "HBAR"}`}
+					>
+						<ArrowLeftRight size={14} />
+					</motion.button>
+				</div>
+			);
+		}
+		const col = columnDefs.find((c) => c.id === colId);
+		return col?.label ?? colId;
+	};
 
 	if (positions.length === 0) {
 		return (
@@ -120,43 +160,56 @@ export default function PositionsTable({
 			<table className="w-full">
 				<thead>
 					<tr className="border-b border-(--border)">
-						{isHistoryTab && (
-							<th className="px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider">
-								Type
-							</th>
-						)}
-						<th className="px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider">
-							{COLUMN_HEADERS[0]}
-						</th>
-						<th className="px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider">
-							<div className="flex items-center gap-1.5">
-								<span>Size ({positionSizeDisplayToken})</span>
-								<motion.button
-									type="button"
-									onClick={() =>
-										setPositionSizeDisplayToken((t) => (t === "HBAR" ? "USDC" : "HBAR"))
+						{filteredColumns.map((colId) => (
+							<th
+								key={colId}
+								draggable
+								onDragStart={() => {
+									setDragColId(colId);
+									dragRef.current = colId;
+								}}
+								onDragEnd={() => {
+									setDragColId(null);
+									setDragOverColId(null);
+									dragRef.current = null;
+								}}
+								onDragOver={(e) => {
+									e.preventDefault();
+									setDragOverColId(colId);
+								}}
+								onDrop={(e) => {
+									e.preventDefault();
+									if (dragRef.current) {
+										reorderColumns(dragRef.current, colId);
 									}
-									whileHover={{ scale: 1.2 }}
-									whileTap={{ scale: 0.9, rotate: 180 }}
-									className="p-0.5 rounded-md hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--text-primary) transition-colors"
-									title={`Show in ${positionSizeDisplayToken === "HBAR" ? "USDC" : "HBAR"}`}
-								>
-									<ArrowLeftRight size={14} />
-								</motion.button>
-							</div>
+									setDragColId(null);
+									setDragOverColId(null);
+									dragRef.current = null;
+								}}
+								className={`px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider cursor-grab active:cursor-grabbing select-none group/col transition-colors hover:bg-(--bg-tertiary) hover:text-(--text-primary) ${
+									dragColId === colId ? "opacity-40" : ""
+								} ${
+									dragOverColId === colId && dragColId !== colId
+										? "bg-(--bg-tertiary)"
+										: ""
+								}`}
+							>
+								<div className="flex items-center gap-1">
+									<span className="opacity-0 group-hover/col:opacity-100 transition-opacity text-(--text-secondary)">
+										<GripVertical size={12} />
+									</span>
+									{renderHeaderContent(colId)}
+								</div>
+							</th>
+						))}
+						<th className="px-2 py-2.5 w-10 text-right">
+							<ColumnSettingsPopover
+								columns={allColumns}
+								isHidden={isHidden}
+								onToggle={toggleColumn}
+								onReorder={reorderColumns}
+							/>
 						</th>
-						{(isHistoryTab ? HISTORY_COLUMN_HEADERS : COLUMN_HEADERS)
-							.slice(1)
-							.filter((h) => h !== "Est Liq. Price" || showLiquidationPrice)
-							.filter((h) => h !== "Action" || (showClose && !isHistoryTab))
-							.map((header) => (
-								<th
-									key={header}
-									className="px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider"
-								>
-									{header}
-								</th>
-							))}
 					</tr>
 				</thead>
 				<tbody>
@@ -165,14 +218,12 @@ export default function PositionsTable({
 							key={position.id}
 							position={position}
 							index={i}
-							showClose={showClose && !isHistoryTab}
-							showLiquidationPrice={showLiquidationPrice}
-							isHistoryTab={isHistoryTab}
+							columns={filteredColumns}
 							positionSizeDisplayToken={positionSizeDisplayToken}
-							liquidationPrice={
-								liquidationPriceByPositionId.get(position.id) ?? 0
+							liquidationPrice={liquidationPriceByPositionId.get(position.id) ?? 0}
+							onCloseClick={
+								showClose && !isHistoryTab ? handleCloseClick : undefined
 							}
-							onCloseClick={showClose && !isHistoryTab ? handleCloseClick : undefined}
 							onClaimClick={isHistoryTab ? handleClaimClick : undefined}
 							isClaiming={isHistoryTab && isClaiming}
 						/>

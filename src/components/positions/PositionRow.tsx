@@ -14,9 +14,7 @@ import { ExternalLink } from "lucide-react";
 interface PositionRowProps {
 	position: Position;
 	index: number;
-	showClose?: boolean;
-	showLiquidationPrice?: boolean;
-	isHistoryTab?: boolean;
+	columns: string[];
 	positionSizeDisplayToken: "HBAR" | "USDC";
 	liquidationPrice: number;
 	onCloseClick?: (position: Position) => void;
@@ -27,9 +25,7 @@ interface PositionRowProps {
 export default function PositionRow({
 	position,
 	index,
-	showClose = false,
-	showLiquidationPrice = true,
-	isHistoryTab = false,
+	columns,
 	positionSizeDisplayToken,
 	liquidationPrice,
 	onCloseClick,
@@ -42,109 +38,105 @@ export default function PositionRow({
 			: position.positionSizeUsdc;
 	const isLong = position.direction === "long";
 
-	return (
-		<motion.tr
-			initial={{ opacity: 0, y: 10 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ delay: index * 0.05, duration: 0.2 }}
-			className="border-b border-(--border) hover:bg-(--bg-tertiary) transition-colors"
-		>
-			{isHistoryTab && (
-				<td className="px-3 py-3 text-sm">
-					<div className="flex flex-col gap-0.5">
-						<span
-							className={cn(
-								"font-semibold uppercase",
-								position.status === "liquidated"
-									? "text-(--red)"
-									: position.status === "claimed"
-										? "text-(--accent)"
-										: "text-(--text-primary)",
-							)}
-						>
-							{position.status === "liquidated"
-								? "Liquidated"
-								: position.status === "claimed"
-									? "Claimed"
-									: "Closed"}
-						</span>
-						{position.status === "liquidated" && onClaimClick && (
-							<Button
-								variant="primary"
-								size="sm"
-								onClick={() => onClaimClick(position)}
-								disabled={isClaiming}
-								loading={isClaiming}
+	const renderCell = (colId: string) => {
+		switch (colId) {
+			case "type":
+				return (
+					<td key={colId} className="px-3 py-3 text-sm">
+						<div className="flex flex-col gap-0.5">
+							<span
+								className={cn(
+									"font-semibold uppercase",
+									position.status === "liquidated"
+										? "text-(--red)"
+										: position.status === "claimed"
+											? "text-(--accent)"
+											: "text-(--text-primary)",
+								)}
 							>
-								Claim
-							</Button>
-						)}
-					</div>
-				</td>
-			)}
-			<td className="px-3 py-3 text-sm">
-				<div className="font-medium text-(--text-primary)">{position.pair}</div>
-				<Badge variant={isLong ? "green" : "red"}>
-					{isLong ? "Long" : "Short"} {position.leverage}x
-				</Badge>
-			</td>
-			<td className="px-3 py-3 text-sm">
-				<div
-					className={cn(
-						"text-xs font-semibold",
-						isLong ? "text-(--green)" : "text-(--red)",
-					)}
-				>
-					{formatPrice(displayAmount)} {positionSizeDisplayToken}
-				</div>
-			</td>
-			<td className="px-3 py-3 text-sm text-(--text-primary)">
-				{position.depositAmount} {position.depositToken}
-			</td>
-			<td className="px-3 py-3 text-sm text-(--text-primary)">
-				{formatPrice(position.entryPrice)}
-			</td>
-			{isHistoryTab && (
-				<td className="px-3 py-3 text-sm text-(--text-primary)">
-					{position.exitPrice != null ? formatPrice(position.exitPrice) : "—"}
-				</td>
-			)}
-			{showLiquidationPrice && (
-				<td className="px-3 py-3 text-sm text-(--red)">
-					{formatPrice(liquidationPrice)}
-				</td>
-			)}
-
-			<td className="px-3 py-3">
-				<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
-			</td>
-			{isHistoryTab && (
-				<td className="px-3 py-3 text-sm">
-					<div className="flex flex-col gap-1.5">
-						<div className="flex items-center gap-1.5 flex-wrap">
-							<span className="text-(--text-primary) text-xs">
-								{formatDate(position.openedAt)}
+								{position.status === "liquidated"
+									? "Liquidated"
+									: position.status === "claimed"
+										? "Claimed"
+										: "Closed"}
 							</span>
-							{position.openTxHash && (
-								<a
-									href={getHederaExplorerTxUrl(position.openTxHash)}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--accent) transition-colors"
-									title="View on block explorer"
+							{position.status === "liquidated" && onClaimClick && (
+								<Button
+									variant="primary"
+									size="sm"
+									onClick={() => onClaimClick(position)}
+									disabled={isClaiming}
+									loading={isClaiming}
 								>
-									<ExternalLink size={14} />
-								</a>
+									Claim
+								</Button>
 							)}
 						</div>
-						{position.closedAt != null && (
+					</td>
+				);
+			case "pair":
+				return (
+					<td key={colId} className="px-3 py-3 text-sm">
+						<div className="font-medium text-(--text-primary)">{position.pair}</div>
+						<Badge variant={isLong ? "green" : "red"}>
+							{isLong ? "Long" : "Short"} {position.leverage}x
+						</Badge>
+					</td>
+				);
+			case "size":
+				return (
+					<td key={colId} className="px-3 py-3 text-sm">
+						<div
+							className={cn(
+								"text-xs font-semibold",
+								isLong ? "text-(--green)" : "text-(--red)",
+							)}
+						>
+							{formatPrice(displayAmount)} {positionSizeDisplayToken}
+						</div>
+					</td>
+				);
+			case "deposit":
+				return (
+					<td key={colId} className="px-3 py-3 text-sm text-(--text-primary)">
+						{position.depositAmount} {position.depositToken}
+					</td>
+				);
+			case "entryPrice":
+				return (
+					<td key={colId} className="px-3 py-3 text-sm text-(--text-primary)">
+						{formatPrice(position.entryPrice)}
+					</td>
+				);
+			case "exitPrice":
+				return (
+					<td key={colId} className="px-3 py-3 text-sm text-(--text-primary)">
+						{position.exitPrice != null ? formatPrice(position.exitPrice) : "—"}
+					</td>
+				);
+			case "estLiqPrice":
+				return (
+					<td key={colId} className="px-3 py-3 text-sm text-(--red)">
+						{formatPrice(liquidationPrice)}
+					</td>
+				);
+			case "pnl":
+				return (
+					<td key={colId} className="px-3 py-3">
+						<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
+					</td>
+				);
+			case "openClose":
+				return (
+					<td key={colId} className="px-3 py-3 text-sm">
+						<div className="flex flex-col gap-1.5">
 							<div className="flex items-center gap-1.5 flex-wrap">
 								<span className="text-(--text-primary) text-xs">
-									{formatDate(position.closedAt)}
+									{formatDate(position.openedAt)}
 								</span>
-								{position.closeTxHash && (
+								{position.openTxHash && (
 									<a
-										href={getHederaExplorerTxUrl(position.closeTxHash)}
+										href={getHederaExplorerTxUrl(position.openTxHash)}
 										target="_blank"
 										rel="noopener noreferrer"
 										className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--accent) transition-colors"
@@ -154,23 +146,55 @@ export default function PositionRow({
 									</a>
 								)}
 							</div>
+							{position.closedAt != null && (
+								<div className="flex items-center gap-1.5 flex-wrap">
+									<span className="text-(--text-primary) text-xs">
+										{formatDate(position.closedAt)}
+									</span>
+									{position.closeTxHash && (
+										<a
+											href={getHederaExplorerTxUrl(position.closeTxHash)}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--accent) transition-colors"
+											title="View on block explorer"
+										>
+											<ExternalLink size={14} />
+										</a>
+									)}
+								</div>
+							)}
+						</div>
+					</td>
+				);
+			case "action":
+				return (
+					<td key={colId} className="px-3 py-3">
+						{position.status === "open" && (
+							<Button
+								variant="danger"
+								size="sm"
+								onClick={() => onCloseClick?.(position)}
+							>
+								Close
+							</Button>
 						)}
-					</div>
-				</td>
-			)}
-			{showClose && (
-				<td className="px-3 py-3">
-					{position.status === "open" && (
-						<Button
-							variant="danger"
-							size="sm"
-							onClick={() => onCloseClick?.(position)}
-						>
-							Close
-						</Button>
-					)}
-				</td>
-			)}
+					</td>
+				);
+			default:
+				return null;
+		}
+	};
+
+	return (
+		<motion.tr
+			initial={{ opacity: 0, y: 10 }}
+			animate={{ opacity: 1, y: 0 }}
+			transition={{ delay: index * 0.05, duration: 0.2 }}
+			className="border-b border-(--border) hover:bg-(--bg-tertiary) transition-colors"
+		>
+			{columns.map(renderCell)}
+			<td className="w-10" />
 		</motion.tr>
 	);
 }
