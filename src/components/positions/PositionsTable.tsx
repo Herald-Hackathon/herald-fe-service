@@ -57,7 +57,7 @@ export default function PositionsTable({
 
 	const columnDefs = isHistoryTab ? HISTORY_COLUMNS : OPEN_COLUMNS;
 	const storageKey = isHistoryTab ? "herald-columns-history" : "herald-columns-open";
-	const { visibleColumns, allColumns, toggleColumn, reorderColumns, isHidden } =
+	const { visibleColumns, allColumns, toggleColumn, reorderColumns, setColumnOrder, isHidden } =
 		useColumnSettings(storageKey, columnDefs);
 
 	// Filter out columns based on props
@@ -207,7 +207,7 @@ export default function PositionsTable({
 								columns={allColumns}
 								isHidden={isHidden}
 								onToggle={toggleColumn}
-								onReorder={reorderColumns}
+								onReorder={setColumnOrder}
 							/>
 						</th>
 					</tr>

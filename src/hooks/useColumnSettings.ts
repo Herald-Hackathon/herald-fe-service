@@ -91,5 +91,9 @@ export function useColumnSettings(storageKey: string, columns: ColumnDef[]) {
 		.map((id) => columns.find((c) => c.id === id)!)
 		.filter(Boolean);
 
-	return { visibleColumns, allColumns, toggleColumn, reorderColumns, isHidden };
+	const setColumnOrder = useCallback((newOrder: string[]) => {
+		setSettings((prev) => ({ ...prev, order: newOrder }));
+	}, []);
+
+	return { visibleColumns, allColumns, toggleColumn, reorderColumns, setColumnOrder, isHidden };
 }
