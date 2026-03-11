@@ -44,10 +44,10 @@ export function formatUsd(amount: number, decimals = 6): string {
 export function formatTokenAmount(
 	amount: number,
 	symbol: string,
-	decimals = 2,
+	decimals = 6,
 ): string {
 	return `${amount.toLocaleString("en-US", {
-		minimumFractionDigits: decimals,
+		minimumFractionDigits: 2,
 		maximumFractionDigits: decimals,
 	})} ${symbol}`;
 }

@@ -165,6 +165,18 @@ export const LEVERAGED_TRADING_ABI = [
 				type: "address",
 			},
 			{
+				indexed: true,
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
+			{
+				indexed: true,
+				internalType: "address",
+				name: "proxy",
+				type: "address",
+			},
+			{
 				indexed: false,
 				internalType: "uint256",
 				name: "whbarAmount",
@@ -1035,7 +1047,7 @@ export const LEVERAGED_TRADING_ABI = [
 					},
 					{
 						internalType: "uint256",
-						name: "positionSizeUsd",
+						name: "positionSizeUsdc",
 						type: "uint256",
 					},
 					{

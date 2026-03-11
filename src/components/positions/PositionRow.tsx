@@ -68,35 +68,17 @@ export default function PositionRow({
 									? "Claimed"
 									: "Closed"}
 						</span>
-						<div className="flex items-center gap-1.5 flex-wrap">
-							{position.closedAt && (
-								<span className="text-xs text-(--text-secondary)">
-									{formatDate(position.closedAt)}
-								</span>
-							)}
-							{position.closeTxHash && (
-								<a
-									href={getHederaExplorerTxUrl(position.closeTxHash)}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--accent) transition-colors"
-									title="View on block explorer"
-								>
-									<ExternalLink size={14} />
-								</a>
-							)}
-							{position.status === "liquidated" && onClaimClick && (
-								<Button
-									variant="primary"
-									size="sm"
-									onClick={() => onClaimClick(position)}
-									disabled={isClaiming}
-									loading={isClaiming}
-								>
-									Claim
-								</Button>
-							)}
-						</div>
+						{position.status === "liquidated" && onClaimClick && (
+							<Button
+								variant="primary"
+								size="sm"
+								onClick={() => onClaimClick(position)}
+								disabled={isClaiming}
+								loading={isClaiming}
+							>
+								Claim
+							</Button>
+						)}
 					</div>
 				</td>
 			)}
@@ -137,7 +119,44 @@ export default function PositionRow({
 				<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
 			</td>
 			{isHistoryTab && (
-				<td className="px-3 py-3 text-sm">{formatDate(position.openedAt)}</td>
+				<td className="px-3 py-3 text-sm">
+					<div className="flex flex-col gap-1.5">
+						<div className="flex items-center gap-1.5 flex-wrap">
+							<span className="text-(--text-primary) text-xs">
+								{formatDate(position.openedAt)}
+							</span>
+							{position.openTxHash && (
+								<a
+									href={getHederaExplorerTxUrl(position.openTxHash)}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--accent) transition-colors"
+									title="View on block explorer"
+								>
+									<ExternalLink size={14} />
+								</a>
+							)}
+						</div>
+						{position.closedAt != null && (
+							<div className="flex items-center gap-1.5 flex-wrap">
+								<span className="text-(--text-primary) text-xs">
+									{formatDate(position.closedAt)}
+								</span>
+								{position.closeTxHash && (
+									<a
+										href={getHederaExplorerTxUrl(position.closeTxHash)}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="p-0.5 rounded hover:bg-(--bg-tertiary) text-(--text-secondary) hover:text-(--accent) transition-colors"
+										title="View on block explorer"
+									>
+										<ExternalLink size={14} />
+									</a>
+								)}
+							</div>
+						)}
+					</div>
+				</td>
 			)}
 			{showClose && (
 				<td className="px-3 py-3">

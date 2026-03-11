@@ -70,6 +70,7 @@ export interface Position {
 	openedAt: number;
 	closedAt?: number;
 	exitPrice?: number;
+	openTxHash?: string;
 	closeTxHash?: string;
 }
 

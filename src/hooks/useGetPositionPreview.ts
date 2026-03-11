@@ -1,8 +1,6 @@
 import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS } from "@/constants";
-import { FEES } from "@/constants/trading";
 import { TOKENS } from "@/constants/tokens";
 import type { PositionSummaryData, Token, TradeDirection } from "@/types";
-import { calculateFees } from "@/utils/math";
 import { formatUnits, parseUnits } from "viem";
 import { useMemo } from "react";
 import { useReadContract } from "wagmi";
@@ -12,25 +10,29 @@ interface PositionPreviewRaw {
 	debtAmount: bigint;
 	entryPrice: bigint;
 	liquidationPrice: bigint;
-	positionSizeUsd: bigint;
+	positionSizeUsdc: bigint;
 	collateralAsset: `0x${string}`;
 	debtAsset: `0x${string}`;
+	flashLoanFeeUsdc: bigint;
+	swapFeeEstimateUsdc: bigint;
+	platformFeeBps: bigint;
+	platformFeeEstimateUsdc: bigint;
+	borrowCostPerHourUsdc: bigint;
 }
 
 const PRICE_DECIMALS = 18;
 const USDC_ADDRESS = TOKENS.USDC.address.toLowerCase();
 
-function transformPreviewToSummary(
-	preview: PositionPreviewRaw,
-	amount: number,
-	depositTokenSymbol: string,
-): PositionSummaryData {
+const USDC_DECIMALS = 6;
+
+function transformPreviewToSummary(preview: PositionPreviewRaw): PositionSummaryData {
+	console.log("preview", preview);
 	const entryPriceNum = Number(formatUnits(preview.entryPrice, PRICE_DECIMALS));
 	const liquidationPriceNum = Number(
 		formatUnits(preview.liquidationPrice, PRICE_DECIMALS),
 	);
-	const positionSizeUsdNum = Number(
-		formatUnits(preview.positionSizeUsd, 8),
+	const positionSizeUsdcNum = Number(
+		formatUnits(preview.positionSizeUsdc, USDC_DECIMALS),
 	);
 
 	const isUsdcCollateral =
@@ -41,18 +43,29 @@ function transformPreviewToSummary(
 	);
 	const positionSizeUnit = isUsdcCollateral ? "USDC" : "HBAR";
 
-	const depositUsd =
-		depositTokenSymbol === "USDC" ? amount : amount * entryPriceNum;
-	const fees = calculateFees(depositUsd, positionSizeUsdNum, FEES);
+	const platformFee = Number(
+		formatUnits(preview.platformFeeEstimateUsdc, USDC_DECIMALS),
+	);
+	const swapFee = Number(
+		formatUnits(preview.swapFeeEstimateUsdc, USDC_DECIMALS),
+	);
+	const flashLoanFee = Number(
+		formatUnits(preview.flashLoanFeeUsdc, USDC_DECIMALS),
+	);
+	const hourlyBorrowFee = Number(
+		formatUnits(preview.borrowCostPerHourUsdc, USDC_DECIMALS),
+	);
+	console.log("hourlyBorrowFee", hourlyBorrowFee);
+
 	return {
 		positionSize,
 		positionSizeUnit,
-		positionValue: positionSizeUsdNum,
+		positionValue: positionSizeUsdcNum,
 		entryPrice: entryPriceNum,
 		estLiquidationPrice: liquidationPriceNum,
-		platformFee: fees.platform,
-		tradingFee: fees.trading,
-		hourlyBorrowFee: fees.hourlyBorrow,
+		platformFee,
+		tradingFee: swapFee + flashLoanFee,
+		hourlyBorrowFee,
 	};
 }
 
@@ -81,12 +94,8 @@ export function useGetPositionPreview(
 
 	const positionSummaryData = useMemo((): PositionSummaryData | undefined => {
 		if (!positionPreview) return undefined;
-		return transformPreviewToSummary(
-			positionPreview as PositionPreviewRaw,
-			amount,
-			depositToken.symbol,
-		);
-	}, [positionPreview, amount, depositToken.symbol]);
+		return transformPreviewToSummary(positionPreview as PositionPreviewRaw);
+	}, [positionPreview]);
 
 	return { positionPreview, positionSummaryData, ...rest };
 }

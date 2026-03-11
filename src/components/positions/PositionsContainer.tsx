@@ -82,6 +82,7 @@ function mapApiPositions(
 			openedAt: new Date(pos.created_at).getTime(),
 			closedAt: pos.closed_at ? new Date(pos.closed_at).getTime() : undefined,
 			exitPrice,
+			openTxHash: pos.open_tx_hash || undefined,
 			closeTxHash: pos.close_tx_hash || undefined,
 		} satisfies Position;
 	});
