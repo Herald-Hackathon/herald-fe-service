@@ -4,7 +4,7 @@ import { useGetMaxLeverageForAmount } from "@/hooks/useGetMaxLeverage";
 import type { TradeDirection } from "@/types";
 import { generateSliderMarks } from "@/utils/common";
 import { cn } from "@/utils/cn";
-import { Info } from "lucide-react";
+import { Info, Pencil } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 interface LeverageSliderProps {
@@ -110,11 +110,13 @@ export default function LeverageSlider({
 						type="button"
 						onClick={startEditing}
 						className={cn(
-							"text-sm font-bold cursor-pointer hover:opacity-80 transition-opacity",
+							"group flex items-center gap-0.5 text-sm font-bold cursor-text transition-all",
+							"border-b border-dashed border-transparent hover:border-current",
 							direction === "long" ? "text-(--green)" : "text-(--red)",
 						)}
 					>
 						{value}x
+						<Pencil className="size-2.5 opacity-0 group-hover:opacity-50 transition-opacity" />
 					</button>
 				)}
 			</div>
