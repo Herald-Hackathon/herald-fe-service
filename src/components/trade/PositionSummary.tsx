@@ -2,7 +2,7 @@ import type { PositionSummaryData } from "@/types";
 import { cn } from "@/utils/cn";
 import { formatPrice, formatTokenAmount, formatUsd } from "@/utils/format";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronsDown, Info } from "lucide-react";
+import { ChevronDown, ChevronsDown, Info } from "lucide-react";
 import { useState } from "react";
 
 interface PositionSummaryProps {
@@ -77,17 +77,56 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 				<button
 					type="button"
 					onClick={() => setFeesExpanded((prev) => !prev)}
-					className="flex w-full items-center py-1.5 text-xs cursor-pointer"
+					className="flex w-full group/fees items-center py-1.5 text-xs cursor-pointer"
 				>
 					<span className="flex-1 text-left text-(--text-secondary)">
 						Total Fees
 					</span>
-					<ChevronsDown
+					<div
 						className={cn(
-							"size-3 text-(--text-secondary) mx-2",
+							"transition-transform duration-200 flex flex-col items-center",
 							feesExpanded && "rotate-180",
 						)}
-					/>
+					>
+						<motion.div
+							animate={{
+								opacity: [0.4, 1, 0.4],
+								y: [0, 5, 0],
+							}}
+							transition={{
+								duration: 1.2,
+								repeat: Infinity,
+								ease: "easeInOut",
+								times: [0, 0.5, 1],
+							}}
+						>
+							<ChevronDown
+								strokeWidth={2.5}
+								size={16}
+								className="text-(--text-primary) group-hover/fees:text-(--green)"
+							/>
+						</motion.div>
+						<motion.div
+							className="-mt-2.25"
+							animate={{
+								opacity: [0.4, 1, 0.4],
+								y: [0, 4, 0],
+							}}
+							transition={{
+								duration: 1.2,
+								repeat: Infinity,
+								ease: "easeInOut",
+								times: [0, 0.5, 1],
+								delay: 0.15,
+							}}
+						>
+							<ChevronDown
+								strokeWidth={2.5}
+								size={16}
+								className="text-(--text-primary) group-hover/fees:text-(--green)"
+							/>
+						</motion.div>
+					</div>
 					<span className="flex-1 text-right text-(--text-primary) font-medium tabular-nums">
 						{formatUsd(totalFees)}
 					</span>
