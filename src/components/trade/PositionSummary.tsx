@@ -2,7 +2,7 @@ import type { PositionSummaryData } from "@/types";
 import { cn } from "@/utils/cn";
 import { formatPrice, formatTokenAmount, formatUsd } from "@/utils/format";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Info } from "lucide-react";
+import { ChevronsDown, Info } from "lucide-react";
 import { useState } from "react";
 
 interface PositionSummaryProps {
@@ -64,10 +64,7 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 				/>
 				<SummaryRow
 					label="Position Size"
-					value={formatTokenAmount(
-						data.positionSize,
-						data.positionSizeUnit,
-					)}
+					value={formatTokenAmount(data.positionSize, data.positionSizeUnit)}
 				/>
 				<SummaryRow
 					label="Position Value"
@@ -80,17 +77,19 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 				<button
 					type="button"
 					onClick={() => setFeesExpanded((prev) => !prev)}
-					className="flex w-full items-center justify-between py-1.5 text-xs cursor-pointer"
+					className="flex w-full items-center py-1.5 text-xs cursor-pointer"
 				>
-					<span className="text-(--text-secondary)">Total Fees</span>
-					<span className="flex items-center gap-1 text-(--text-primary) font-medium tabular-nums">
+					<span className="flex-1 text-left text-(--text-secondary)">
+						Total Fees
+					</span>
+					<ChevronsDown
+						className={cn(
+							"size-3 text-(--text-secondary) mx-2",
+							feesExpanded && "rotate-180",
+						)}
+					/>
+					<span className="flex-1 text-right text-(--text-primary) font-medium tabular-nums">
 						{formatUsd(totalFees)}
-						<ChevronDown
-							className={cn(
-								"size-3 text-(--text-secondary) transition-transform duration-200",
-								feesExpanded && "rotate-180",
-							)}
-						/>
 					</span>
 				</button>
 
