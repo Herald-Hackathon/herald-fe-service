@@ -32,7 +32,7 @@ function SummaryRow({
 				{tooltip && (
 					<span className="relative group/tip">
 						<Info className="size-3 opacity-50 cursor-help" />
-						<span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 text-[10px] rounded bg-(--bg-primary) border border-(--border) text-(--text-primary) whitespace-nowrap opacity-0 pointer-events-none group-hover/tip:opacity-100 transition-opacity z-50">
+						<span className="absolute bottom-full left-1/2 -translate-x-1/2 mt-1.5 px-2 py-1 text-[10px] rounded bg-(--bg-primary) border border-(--border) text-(--text-primary) whitespace-nowrap opacity-0 pointer-events-none group-hover/tip:opacity-100 transition-opacity z-50">
 							{tooltip}
 						</span>
 					</span>
@@ -136,10 +136,13 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 					{feesExpanded && (
 						<motion.div
 							initial={{ height: 0, opacity: 0 }}
-							animate={{ height: "auto", opacity: 1 }}
-							exit={{ height: 0, opacity: 0 }}
+							animate={{
+								height: "auto",
+								opacity: 1,
+								overflow: "visible",
+							}}
+							exit={{ height: 0, opacity: 0, overflow: "hidden" }}
 							transition={{ duration: 0.2 }}
-							className="overflow-hidden"
 						>
 							<SummaryRow
 								label="Platform Fee"

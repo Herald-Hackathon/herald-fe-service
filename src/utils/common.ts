@@ -20,5 +20,7 @@ export function generateSliderMarks(
 
 	marks[marks.length - 1] = max; // Ensure the last mark is exactly max
 
-	return marks;
+	const marksSet = new Set(marks);
+
+	return [...marksSet]; // Remove duplicates
 }

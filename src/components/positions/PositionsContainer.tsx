@@ -52,12 +52,18 @@ function mapApiPositions(
 					formatUnits(BigInt(pos.total_collateral), TOKENS.USDC.decimals),
 				) || 0;
 
-		const isClosed = pos.status === "closed" || pos.status === "liquidated" || pos.status === "claimed";
+		const isClosed =
+			pos.status === "closed" ||
+			pos.status === "liquidated" ||
+			pos.status === "claimed";
 		const wsEstimated = estimatedProfitByPositionId[pos.position_id.toString()];
 		const realizedProfitUsdc = wsEstimated
 			? wsEstimated.realizedProfitUsdc
 			: Number(
-					formatUnits(BigInt(pos.realized_profit_usdc ?? 0), TOKENS.USDC.decimals),
+					formatUnits(
+						BigInt(pos.realized_profit_usdc ?? 0),
+						TOKENS.USDC.decimals,
+					),
 				);
 		const effectivePrice = wsEstimated?.currentPrice ?? price;
 		const pnlGross =
@@ -86,8 +92,7 @@ function mapApiPositions(
 			estLiquidationPrice: 0,
 			pnlNet: pnlGross,
 			pnlGross,
-			pnlPercent:
-				marginAmountNum > 0 ? (pnlGross / marginAmountNum) * 100 : 0,
+			pnlPercent: marginAmountNum > 0 ? (pnlGross / marginAmountNum) * 100 : 0,
 			status: pos.status as PositionStatus,
 			openedAt: new Date(pos.created_at).getTime(),
 			closedAt: pos.closed_at ? new Date(pos.closed_at).getTime() : undefined,
@@ -101,29 +106,23 @@ function mapApiPositions(
 export default function PositionsContainer() {
 	const [activeTab, setActiveTab] = useState("position");
 	const { address } = useWallet();
-	const priceStorePrice = usePriceStore((s) => s.prices["HBAR-USDC"]?.price ?? 0);
+	const wsPrice = usePriceStore((s) => s.wsPrice["HBAR"] ?? 0);
 	const { data: priceData } = useGetTokenPrice("hbar");
 	const estimatedProfitByPositionId = useEstimatedProfitStore(
 		(s) => s.byPositionId,
 	);
 
 	const currentPrice =
-		priceData?.price != null ? Number(priceData.price) : priceStorePrice;
+		priceData?.price != null ? Number(priceData.price) : wsPrice;
 
 	const status =
-		activeTab === "position"
-			? ["open"]
-			: ["closed", "liquidated", "claimed"];
+		activeTab === "position" ? ["open"] : ["closed", "liquidated", "claimed"];
 	const { data: positionsData } = useGetPositions(address ?? "", status);
 
 	const positions = useMemo<Position[]>(() => {
 		const items = positionsData?.data?.items;
 		if (!items) return [];
-		return mapApiPositions(
-			items,
-			currentPrice,
-			estimatedProfitByPositionId,
-		);
+		return mapApiPositions(items, currentPrice, estimatedProfitByPositionId);
 	}, [positionsData, currentPrice, estimatedProfitByPositionId]);
 
 	return (
