@@ -25,6 +25,8 @@ export interface Position {
 	proxy_address: string;
 	close_tx_hash: string;
 	exit_price: string;
+	claimable_amount: string;
+	claimable_token: string;
 }
 
 export interface GetPositionsResponse {

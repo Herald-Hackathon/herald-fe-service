@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAccount, useConfig, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
-import { readContract, waitForTransactionReceipt } from "@wagmi/core/actions";
+import { readContract, simulateContract, waitForTransactionReceipt } from "@wagmi/core/actions";
 import { parseUnits } from "viem";
 import { toast } from "sonner";
 import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS, USDC_ADDRESS } from "@/constants";
@@ -64,6 +64,7 @@ export function useLeveragedTrading() {
 
 	const runWithErrorHandling = (promise: Promise<unknown>) => {
 		return promise.catch((err) => {
+			console.error("Transaction failed", err);
 			if (toastIdRef.current !== null) {
 				toast.error("Transaction failed", {
 					id: toastIdRef.current,
@@ -107,12 +108,15 @@ export function useLeveragedTrading() {
 			});
 			successLabelRef.current = "USDC approved";
 			try {
-				const approveHash = await writeContractAsync({
+				const approveArgs = {
 					address: USDC_ADDRESS,
 					abi: USDC_ABI,
-					functionName: "approve",
-					args: [LEVERAGED_TRADING_ADDRESS, usdcAmountParsed],
-				});
+					functionName: "approve" as const,
+					args: [LEVERAGED_TRADING_ADDRESS, usdcAmountParsed] as const,
+				};
+				const approveSim = await simulateContract(config, approveArgs);
+				console.log("[approve] simulate result:", approveSim);
+				const approveHash = await writeContractAsync(approveArgs);
 				await waitForTransactionReceipt(config, { hash: approveHash });
 			} catch (err) {
 				if (toastIdRef.current !== null) {
@@ -147,14 +151,17 @@ export function useLeveragedTrading() {
 		});
 		successLabelRef.current = "Long position opened";
 
-		const openLong = () =>
-			writeContractAsync({
+		const openLong = async () => {
+			const args = {
 				address: LEVERAGED_TRADING_ADDRESS,
 				abi: LEVERAGED_TRADING_ABI,
-				functionName: "openLongWithUsdc",
-				args: [usdcAmountParsed, leverageMultiplierParsed],
-				gas: BigInt(8000000),
-			});
+				functionName: "openLongWithUsdc" as const,
+				args: [usdcAmountParsed, leverageMultiplierParsed] as const,
+			};
+			const sim = await simulateContract(config, args);
+			console.log("[openLongWithUsdc] simulate result:", sim);
+			return writeContractAsync({ ...args, gas: BigInt(8000000) });
+		};
 
 		runWithErrorHandling(ensureUsdcAllowanceAndOpen(usdcAmount, openLong, "Opening long position…"));
 	};
@@ -169,15 +176,19 @@ export function useLeveragedTrading() {
 		});
 		successLabelRef.current = "Long position opened";
 
+		const openLongHbarArgs = {
+			address: LEVERAGED_TRADING_ADDRESS,
+			abi: LEVERAGED_TRADING_ABI,
+			functionName: "openLongWithHbar" as const,
+			args: [marginAmountParsed, leverageMultiplierParsed] as const,
+			value: parseUnits(marginAmount.toString(), 18),
+		};
 		runWithErrorHandling(
-			writeContractAsync({
-				address: LEVERAGED_TRADING_ADDRESS,
-				abi: LEVERAGED_TRADING_ABI,
-				functionName: "openLongWithHbar",
-				args: [marginAmountParsed, leverageMultiplierParsed],
-				value: parseUnits(marginAmount.toString(), 18),
-				gas: BigInt(8000000),
-			}),
+			(async () => {
+				const sim = await simulateContract(config, openLongHbarArgs);
+				console.log("[openLongWithHbar] simulate result:", sim);
+				return writeContractAsync({ ...openLongHbarArgs, gas: BigInt(8000000) });
+			})(),
 		);
 	};
 
@@ -191,14 +202,17 @@ export function useLeveragedTrading() {
 		});
 		successLabelRef.current = "Short position opened";
 
-		const openShort = () =>
-			writeContractAsync({
+		const openShort = async () => {
+			const args = {
 				address: LEVERAGED_TRADING_ADDRESS,
 				abi: LEVERAGED_TRADING_ABI,
-				functionName: "openShortWithUsdc",
-				args: [usdcAmountParsed, leverageMultiplierParsed],
-				gas: BigInt(8000000),
-			});
+				functionName: "openShortWithUsdc" as const,
+				args: [usdcAmountParsed, leverageMultiplierParsed] as const,
+			};
+			const sim = await simulateContract(config, args);
+			console.log("[openShortWithUsdc] simulate result:", sim);
+			return writeContractAsync({ ...args, gas: BigInt(8000000) });
+		};
 
 		runWithErrorHandling(ensureUsdcAllowanceAndOpen(usdcAmount, openShort, "Opening short position…"));
 	};
@@ -213,15 +227,19 @@ export function useLeveragedTrading() {
 		});
 		successLabelRef.current = "Short position opened";
 
+		const openShortHbarArgs = {
+			address: LEVERAGED_TRADING_ADDRESS,
+			abi: LEVERAGED_TRADING_ABI,
+			functionName: "openShortWithHbar" as const,
+			args: [marginAmountParsed, leverageMultiplierParsed] as const,
+			value: parseUnits(marginAmount.toString(), 18),
+		};
 		runWithErrorHandling(
-			writeContractAsync({
-				address: LEVERAGED_TRADING_ADDRESS,
-				abi: LEVERAGED_TRADING_ABI,
-				functionName: "openShortWithHbar",
-				args: [marginAmountParsed, leverageMultiplierParsed],
-				value: parseUnits(marginAmount.toString(), 18),
-				gas: BigInt(8000000),
-			}),
+			(async () => {
+				const sim = await simulateContract(config, openShortHbarArgs);
+				console.log("[openShortWithHbar] simulate result:", sim);
+				return writeContractAsync({ ...openShortHbarArgs, gas: BigInt(8000000) });
+			})(),
 		);
 	};
 
@@ -232,20 +250,19 @@ export function useLeveragedTrading() {
 		});
 		successLabelRef.current = "USDC approved";
 
-		writeContractAsync({
+		const approveArgs = {
 			address: USDC_ADDRESS,
 			abi: USDC_ABI,
-			functionName: "approve",
-			args: [LEVERAGED_TRADING_ADDRESS, parseUnits(amount.toString(), TOKENS.USDC.decimals)],
-		}).catch((err) => {
-			if (toastIdRef.current !== null) {
-				toast.error("Approval failed", {
-					id: toastIdRef.current,
-					description: err?.message?.split("\n")[0] ?? "An unexpected error occurred.",
-				});
-				toastIdRef.current = null;
-			}
-		});
+			functionName: "approve" as const,
+			args: [LEVERAGED_TRADING_ADDRESS, parseUnits(amount.toString(), TOKENS.USDC.decimals)] as const,
+		};
+		runWithErrorHandling(
+			(async () => {
+				const sim = await simulateContract(config, approveArgs);
+				console.log("[approve] simulate result:", sim);
+				return writeContractAsync(approveArgs);
+			})(),
+		);
 	};
 
 	const closePosition = (positionId: number) => {
@@ -255,14 +272,19 @@ export function useLeveragedTrading() {
 		});
 		successLabelRef.current = "Position closed";
 
-		return writeContractAsync({
+		const closeArgs = {
 			address: LEVERAGED_TRADING_ADDRESS,
 			abi: LEVERAGED_TRADING_ABI,
-			functionName: "closePosition",
-			args: [BigInt(positionId)],
-			gas: BigInt(8000000),
-			// gas: BigInt(4000000),
-		});
+			functionName: "closePosition" as const,
+			args: [BigInt(positionId)] as const,
+		};
+		return runWithErrorHandling(
+			(async () => {
+				const sim = await simulateContract(config, closeArgs);
+				console.log("[closePosition] simulate result:", sim);
+				return writeContractAsync({ ...closeArgs, gas: BigInt(8000000) });
+			})(),
+		);
 	};
 
 	const claim = (positionId: number) => {
@@ -272,14 +294,22 @@ export function useLeveragedTrading() {
 		});
 		successLabelRef.current = "Claimed";
 
+		const claimArgs = {
+			address: LEVERAGED_TRADING_ADDRESS,
+			abi: LEVERAGED_TRADING_ABI,
+			functionName: "claim" as const,
+			args: [BigInt(positionId)] as const,
+		};
+
 		runWithErrorHandling(
-			writeContractAsync({
-				address: LEVERAGED_TRADING_ADDRESS,
-				abi: LEVERAGED_TRADING_ABI,
-				functionName: "claim",
-				args: [BigInt(positionId)],
-				gas: BigInt(8000000),
-			}),
+			(async () => {
+				const sim = await simulateContract(config, claimArgs);
+				console.log("[claim] simulate result:", sim);
+				return writeContractAsync({
+					...claimArgs,
+					gas: BigInt(8000000),
+				});
+			})(),
 		);
 	};
 

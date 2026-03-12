@@ -1,7 +1,7 @@
 import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS } from "@/constants";
 import type { Position } from "@/types";
 import { formatUnits } from "viem";
-import { useMemo, useState, useRef } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import type { Abi } from "viem";
 import { useAccount, useReadContracts } from "wagmi";
 import { ArrowLeftRight, GripVertical } from "lucide-react";
@@ -96,7 +96,18 @@ export default function PositionsTable({
 		if (!open) setSelectedPosition(null);
 	};
 
+	const [claimingPositionId, setClaimingPositionId] = useState<string | null>(
+		null,
+	);
+
+	useEffect(() => {
+		if (claimingPositionId && !isClaiming) {
+			queueMicrotask(() => setClaimingPositionId(null));
+		}
+	}, [claimingPositionId, isClaiming]);
+
 	const handleClaimClick = (position: Position) => {
+		setClaimingPositionId(position.id);
 		claim(Number(position.id));
 	};
 
@@ -243,6 +254,7 @@ export default function PositionsTable({
 								showClose && !isHistoryTab ? handleCloseClick : undefined
 							}
 							onClaimClick={isHistoryTab ? handleClaimClick : undefined}
+							claimingPositionId={isHistoryTab ? claimingPositionId : null}
 							isClaiming={isHistoryTab && isClaiming}
 						/>
 					))}

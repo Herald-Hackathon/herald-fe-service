@@ -179,14 +179,14 @@ export const LEVERAGED_TRADING_ABI = [
 			{
 				indexed: false,
 				internalType: "uint256",
-				name: "whbarAmount",
+				name: "amount",
 				type: "uint256",
 			},
 			{
 				indexed: false,
-				internalType: "uint256",
-				name: "usdcAmount",
-				type: "uint256",
+				internalType: "address",
+				name: "claimedToken",
+				type: "address",
 			},
 		],
 		name: "Claimed",

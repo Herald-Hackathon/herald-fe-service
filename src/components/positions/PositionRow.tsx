@@ -19,6 +19,7 @@ interface PositionRowProps {
 	liquidationPrice: number;
 	onCloseClick?: (position: Position) => void;
 	onClaimClick?: (position: Position) => void;
+	claimingPositionId?: string | null;
 	isClaiming?: boolean;
 }
 
@@ -30,6 +31,7 @@ export default function PositionRow({
 	liquidationPrice,
 	onCloseClick,
 	onClaimClick,
+	claimingPositionId = null,
 	isClaiming = false,
 }: PositionRowProps) {
 	const displayAmount =
@@ -66,7 +68,7 @@ export default function PositionRow({
 									size="sm"
 									onClick={() => onClaimClick(position)}
 									disabled={isClaiming}
-									loading={isClaiming}
+									loading={claimingPositionId === position.id}
 								>
 									Claim
 								</Button>
