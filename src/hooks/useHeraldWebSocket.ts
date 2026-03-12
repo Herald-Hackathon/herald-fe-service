@@ -1,6 +1,7 @@
 import { useWallet } from "@/hooks/useWallet";
 import { getHeraldWebSocketUrl } from "@/services/api/config";
 import { useEstimatedProfitStore } from "@/stores/estimatedProfitStore";
+import { usePriceStore } from "@/stores/priceStore";
 import type {
 	EstimatedProfitPayload,
 	HeraldWsMessage,
@@ -50,27 +51,25 @@ function processMessage(
 	}
 }
 
+/** Update React Query priceData cache with latest WS price (only if API data exists). */
 function updatePriceCache(
 	queryClient: QueryClient,
 	payload: SaucerswapPricePayload,
 ) {
-	queryClient.setQueriesData<PriceData>(
-		{ queryKey: ["priceData"] },
-		(old) => {
-			if (!old) return old;
-			const oldestOpen = old.price / (1 + old.change24h / 100);
-			const newChange =
-				oldestOpen > 0
-					? ((payload.price_usd - oldestOpen) / oldestOpen) * 100
-					: 0;
-			return {
-				...old,
-				price: payload.price_usd,
-				change24h: newChange,
-				timestamp: Date.now(),
-			};
-		},
-	);
+	queryClient.setQueriesData<PriceData>({ queryKey: ["priceData"] }, (old) => {
+		if (!old) return old;
+		const oldestOpen = old.price / (1 + old.change24h / 100);
+		const newChange =
+			oldestOpen > 0
+				? ((payload.price_usd - oldestOpen) / oldestOpen) * 100
+				: 0;
+		return {
+			...old,
+			price: payload.price_usd,
+			change24h: newChange,
+			timestamp: Date.now(),
+		};
+	});
 }
 
 export function useHeraldWebSocket() {
@@ -85,18 +84,23 @@ export function useHeraldWebSocket() {
 		void queryClient.invalidateQueries({ queryKey: ["getPrice"] });
 	}, [queryClient]);
 
+	const setWsPrice = usePriceStore((s) => s.setWsPrice);
+
 	const updateWsPrice = useCallback(
 		(payload: SaucerswapPricePayload) => {
+			setWsPrice(payload.asset, payload.price_usd);
 			updatePriceCache(queryClient, payload);
 		},
-		[queryClient],
+		[queryClient, setWsPrice],
 	);
 
 	const setEstimatedProfits = useEstimatedProfitStore(
 		(s) => s.setEstimatedProfits,
 	);
 
-	const socketUrl = address ? getHeraldWebSocketUrl(address) : null;
+	const socketUrl = address
+		? getHeraldWebSocketUrl(address)
+		: getHeraldWebSocketUrl("");
 
 	const handleMessage = useCallback(
 		(event: MessageEvent) => {
