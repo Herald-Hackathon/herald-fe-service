@@ -172,8 +172,8 @@ export default function PositionsTable({
 	}
 
 	return (
-		<div className="overflow-x-auto">
-			<table className="w-full">
+		<div className="min-w-0">
+			<table className="w-full min-w-[600px]">
 				<thead>
 					<tr className="border-b border-(--border)">
 						{filteredColumns.map((colId) => (
@@ -202,7 +202,7 @@ export default function PositionsTable({
 									setDragOverColId(null);
 									dragRef.current = null;
 								}}
-								className={`px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider cursor-grab active:cursor-grabbing select-none group/col transition-colors hover:bg-(--bg-tertiary) hover:text-(--text-primary) ${
+								className={`sticky top-0 z-10 bg-(--bg-secondary) px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider cursor-grab active:cursor-grabbing select-none group/col transition-colors hover:bg-(--bg-tertiary) hover:text-(--text-primary) ${
 									dragColId === colId ? "opacity-40" : ""
 								} ${
 									dragOverColId === colId && dragColId !== colId
@@ -211,14 +211,14 @@ export default function PositionsTable({
 								}`}
 							>
 								<div className="flex items-center">
-									<span className="w-0 overflow-hidden opacity-0 group-hover/col:w-4 group-hover/col:opacity-100 transition-all duration-150 text-(--text-secondary) shrink-0">
+									<span className="overflow-hidden opacity-0 group-hover/col:opacity-100 transition-all duration-150 text-(--text-secondary) shrink-0">
 										<GripVertical size={12} />
 									</span>
 									{renderHeaderContent(colId)}
 								</div>
 							</th>
 						))}
-						<th className="px-2 py-2.5 w-10 text-right">
+						<th className="sticky top-0 z-10 bg-(--bg-secondary) px-2 py-2.5 w-10 text-right">
 							<ColumnSettingsPopover
 								columns={allColumns}
 								isHidden={isHidden}

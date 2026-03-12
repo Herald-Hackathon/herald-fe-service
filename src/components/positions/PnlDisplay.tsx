@@ -21,7 +21,7 @@ export default function PnlDisplay({ amount, roiPercent }: PnlDisplayProps) {
 ? "text-(--green) tx-glow-green"
 			: isNegative
 				? "text-(--red) tx-glow-red"
-			: "text-(--text-secondary)";
+			: "";
 
 	return (
 		<div className="text-left">

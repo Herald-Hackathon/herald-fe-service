@@ -5,6 +5,7 @@ import {
 	useGetPositions,
 	type Position as ApiPosition,
 } from "@/services/api/endpoints/position";
+import { useEstimatedProfitStore } from "@/stores/estimatedProfitStore";
 import { usePriceStore } from "@/stores/priceStore";
 import type { Position, PositionStatus } from "@/types";
 import { useMemo, useState } from "react";
@@ -20,6 +21,10 @@ const TABS = [
 function mapApiPositions(
 	apiPositions: ApiPosition[],
 	currentPrice: number,
+	estimatedProfitByPositionId: Record<
+		string,
+		{ realizedProfitUsdc: number; currentPrice: number }
+	>,
 ): Position[] {
 	const price = Number(currentPrice) || 0;
 	return apiPositions.map((pos) => {
@@ -47,15 +52,20 @@ function mapApiPositions(
 					formatUnits(BigInt(pos.total_collateral), TOKENS.USDC.decimals),
 				) || 0;
 
-		const isClosed = pos.status === "closed" || pos.status === "liquidated";
-		const realizedProfitUsdc = Number(
-			formatUnits(BigInt(pos.realized_profit_usdc ?? 0), TOKENS.USDC.decimals),
-		);
-		const pnlGross = isClosed
-			? realizedProfitUsdc
-			: pos.is_long
-				? (price - entryPrice) * positionSizeHbar
-				: (entryPrice - price) * positionSizeHbar;
+		const isClosed = pos.status === "closed" || pos.status === "liquidated" || pos.status === "claimed";
+		const wsEstimated = estimatedProfitByPositionId[pos.position_id.toString()];
+		const realizedProfitUsdc = wsEstimated
+			? wsEstimated.realizedProfitUsdc
+			: Number(
+					formatUnits(BigInt(pos.realized_profit_usdc ?? 0), TOKENS.USDC.decimals),
+				);
+		const effectivePrice = wsEstimated?.currentPrice ?? price;
+		const pnlGross =
+			wsEstimated || isClosed
+				? realizedProfitUsdc
+				: pos.is_long
+					? (effectivePrice - entryPrice) * positionSizeHbar
+					: (entryPrice - effectivePrice) * positionSizeHbar;
 
 		const exitPrice =
 			pos.exit_price && pos.exit_price !== "0"
@@ -93,6 +103,9 @@ export default function PositionsContainer() {
 	const { address } = useWallet();
 	const priceStorePrice = usePriceStore((s) => s.prices["HBAR-USDC"]?.price ?? 0);
 	const { data: priceData } = useGetTokenPrice("hbar");
+	const estimatedProfitByPositionId = useEstimatedProfitStore(
+		(s) => s.byPositionId,
+	);
 
 	const currentPrice =
 		priceData?.price != null ? Number(priceData.price) : priceStorePrice;
@@ -106,8 +119,12 @@ export default function PositionsContainer() {
 	const positions = useMemo<Position[]>(() => {
 		const items = positionsData?.data?.items;
 		if (!items) return [];
-		return mapApiPositions(items, currentPrice);
-	}, [positionsData, currentPrice]);
+		return mapApiPositions(
+			items,
+			currentPrice,
+			estimatedProfitByPositionId,
+		);
+	}, [positionsData, currentPrice, estimatedProfitByPositionId]);
 
 	return (
 		<div className="flex flex-col h-full bg-(--bg-secondary) rounded-lg overflow-hidden border border-(--border) shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
@@ -120,7 +137,7 @@ export default function PositionsContainer() {
 				/>
 			</div>
 
-			<div className="flex-1 overflow-auto">
+			<div className="flex-1 min-h-0 overflow-auto">
 				<PositionsTable
 					positions={positions}
 					showClose={activeTab === "position"}

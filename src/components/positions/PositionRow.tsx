@@ -42,7 +42,7 @@ export default function PositionRow({
 		switch (colId) {
 			case "type":
 				return (
-					<td key={colId} className="px-3 py-3 text-sm">
+					<td key={colId} className="pl-6 px-3 py-3 text-sm">
 						<div className="flex flex-col gap-0.5">
 							<span
 								className={cn(
@@ -76,7 +76,7 @@ export default function PositionRow({
 				);
 			case "pair":
 				return (
-					<td key={colId} className="px-3 py-3 text-sm">
+					<td key={colId} className="pl-6 px-3 py-3 text-sm">
 						<div className="font-medium text-(--text-primary)">{position.pair}</div>
 						<Badge variant={isLong ? "green" : "red"}>
 							{isLong ? "Long" : "Short"} {position.leverage}x
@@ -85,10 +85,10 @@ export default function PositionRow({
 				);
 			case "size":
 				return (
-					<td key={colId} className="px-3 py-3 text-sm">
+					<td key={colId} className="pl-6 px-3 py-3 text-sm">
 						<div
 							className={cn(
-								"text-xs font-semibold",
+								"text-sm font-semibold",
 								isLong ? "text-(--green)" : "text-(--red)",
 							)}
 						>
@@ -98,40 +98,40 @@ export default function PositionRow({
 				);
 			case "deposit":
 				return (
-					<td key={colId} className="px-3 py-3 text-sm text-(--text-primary)">
+					<td key={colId} className="pl-6 px-3 py-3 text-sm text-(--text-primary)">
 						{position.depositAmount} {position.depositToken}
 					</td>
 				);
 			case "entryPrice":
 				return (
-					<td key={colId} className="px-3 py-3 text-sm text-(--text-primary)">
+					<td key={colId} className="pl-6 px-3 py-3 text-sm text-(--text-primary)">
 						{formatPrice(position.entryPrice)}
 					</td>
 				);
 			case "exitPrice":
 				return (
-					<td key={colId} className="px-3 py-3 text-sm text-(--text-primary)">
+					<td key={colId} className="pl-6 px-3 py-3 text-sm text-(--text-primary)">
 						{position.exitPrice != null ? formatPrice(position.exitPrice) : "—"}
 					</td>
 				);
 			case "estLiqPrice":
 				return (
-					<td key={colId} className="px-3 py-3 text-sm text-(--red)">
+					<td key={colId} className="pl-6 px-3 py-3 text-sm text-(--red)">
 						{formatPrice(liquidationPrice)}
 					</td>
 				);
 			case "pnl":
 				return (
-					<td key={colId} className="px-3 py-3">
+					<td key={colId} className="pl-6 px-3 py-3">
 						<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
 					</td>
 				);
 			case "openClose":
 				return (
-					<td key={colId} className="px-3 py-3 text-sm">
+					<td key={colId} className="pl-6 px-3 py-3 text-sm">
 						<div className="flex flex-col gap-1.5">
 							<div className="flex items-center gap-1.5 flex-wrap">
-								<span className="text-(--text-primary) text-xs">
+								<span className="text-(--text-secondary) text-xs">
 									{formatDate(position.openedAt)}
 								</span>
 								{position.openTxHash && (
@@ -148,7 +148,7 @@ export default function PositionRow({
 							</div>
 							{position.closedAt != null && (
 								<div className="flex items-center gap-1.5 flex-wrap">
-									<span className="text-(--text-primary) text-xs">
+									<span className="text-(--text-secondary) text-xs">
 										{formatDate(position.closedAt)}
 									</span>
 									{position.closeTxHash && (
@@ -169,7 +169,7 @@ export default function PositionRow({
 				);
 			case "action":
 				return (
-					<td key={colId} className="px-3 py-3">
+					<td key={colId} className="pl-6 px-3 py-3">
 						{position.status === "open" && (
 							<Button
 								variant="danger"
@@ -194,7 +194,7 @@ export default function PositionRow({
 			className="border-b border-(--border) hover:bg-(--bg-tertiary) transition-colors"
 		>
 			{columns.map(renderCell)}
-			<td className="w-10" />
+			<td className="w-10 pl-6" />
 		</motion.tr>
 	);
 }

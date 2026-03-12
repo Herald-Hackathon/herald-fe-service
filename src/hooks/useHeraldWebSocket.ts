@@ -1,6 +1,8 @@
 import { useWallet } from "@/hooks/useWallet";
 import { getHeraldWebSocketUrl } from "@/services/api/config";
+import { useEstimatedProfitStore } from "@/stores/estimatedProfitStore";
 import type {
+	EstimatedProfitPayload,
 	HeraldWsMessage,
 	PriceData,
 	PositionUpdatePayload,
@@ -16,6 +18,7 @@ function processMessage(
 	invalidatePositions: () => void,
 	invalidatePrice: () => void,
 	updateWsPrice: (payload: SaucerswapPricePayload) => void,
+	setEstimatedProfits: (items: EstimatedProfitPayload) => void,
 ) {
 	try {
 		const msg = JSON.parse(data) as HeraldWsMessage;
@@ -35,6 +38,11 @@ function processMessage(
 			const payload = msg.data as SaucerswapPricePayload | undefined;
 			if (payload) {
 				updateWsPrice(payload);
+			}
+		} else if (msg.event === "estimated_profit") {
+			const payload = msg.data as EstimatedProfitPayload | undefined;
+			if (Array.isArray(payload) && payload.length > 0) {
+				setEstimatedProfits(payload);
 			}
 		}
 	} catch {
@@ -84,6 +92,10 @@ export function useHeraldWebSocket() {
 		[queryClient],
 	);
 
+	const setEstimatedProfits = useEstimatedProfitStore(
+		(s) => s.setEstimatedProfits,
+	);
+
 	const socketUrl = address ? getHeraldWebSocketUrl(address) : null;
 
 	const handleMessage = useCallback(
@@ -93,9 +105,10 @@ export function useHeraldWebSocket() {
 				invalidatePositions,
 				invalidatePrice,
 				updateWsPrice,
+				setEstimatedProfits,
 			);
 		},
-		[invalidatePositions, invalidatePrice, updateWsPrice],
+		[invalidatePositions, invalidatePrice, updateWsPrice, setEstimatedProfits],
 	);
 
 	useWebSocket(socketUrl, {

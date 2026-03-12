@@ -16,3 +16,11 @@ export interface SaucerswapPricePayload {
 	asset: string;
 	price_usd: number;
 }
+
+export interface EstimatedProfitItem {
+	position_id: string;
+	realized_profit_usdc: string;
+	current_price: string;
+}
+
+export type EstimatedProfitPayload = EstimatedProfitItem[];

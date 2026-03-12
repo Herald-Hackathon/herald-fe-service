@@ -931,9 +931,9 @@ export const LEVERAGED_TRADING_ABI = [
 						type: "bool",
 					},
 					{
-						internalType: "bool",
-						name: "active",
-						type: "bool",
+						internalType: "enum IPositionProxy.PositionStatus",
+						name: "status",
+						type: "uint8",
 					},
 					{
 						internalType: "uint256",
@@ -969,6 +969,11 @@ export const LEVERAGED_TRADING_ABI = [
 						internalType: "uint256",
 						name: "marginAmount",
 						type: "uint256",
+					},
+					{
+						internalType: "bool",
+						name: "isUsdcMargin",
+						type: "bool",
 					},
 				],
 				internalType: "struct IPositionProxy.Position",
@@ -1112,9 +1117,9 @@ export const LEVERAGED_TRADING_ABI = [
 						type: "bool",
 					},
 					{
-						internalType: "bool",
-						name: "active",
-						type: "bool",
+						internalType: "enum IPositionProxy.PositionStatus",
+						name: "status",
+						type: "uint8",
 					},
 					{
 						internalType: "uint256",
@@ -1150,6 +1155,11 @@ export const LEVERAGED_TRADING_ABI = [
 						internalType: "uint256",
 						name: "marginAmount",
 						type: "uint256",
+					},
+					{
+						internalType: "bool",
+						name: "isUsdcMargin",
+						type: "bool",
 					},
 				],
 				internalType: "struct IPositionProxy.Position[]",
