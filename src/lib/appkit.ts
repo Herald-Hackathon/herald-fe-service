@@ -1,6 +1,7 @@
 import { createAppKit } from "@reown/appkit/react";
 import { WagmiAdapter } from "@reown/appkit-adapter-wagmi";
 import { hederaTestnet, hedera } from "@reown/appkit/networks";
+import { http } from "viem";
 
 const projectId = import.meta.env.VITE_REOWN_PROJECT_ID;
 
@@ -24,6 +25,11 @@ const metadata = {
 const wagmiAdapter = new WagmiAdapter({
 	networks: [network],
 	projectId,
+	transports: {
+		[hederaTestnet.id]: http(
+			"https://empty-cold-pallet.hedera-testnet.quiknode.pro/35b7c65dfac0c47285f41f05fcc1cfb8943c77b3/",
+		),
+	}
 });
 
 export const wagmiConfig = wagmiAdapter.wagmiConfig;
