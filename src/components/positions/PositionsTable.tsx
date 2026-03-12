@@ -1,15 +1,15 @@
 import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS } from "@/constants";
 import type { Position } from "@/types";
 import { formatUnits } from "viem";
-import { useMemo, useState, useRef, useEffect } from "react";
+import { useMemo, useState, useRef } from "react";
 import type { Abi } from "viem";
 import { useAccount, useReadContracts } from "wagmi";
 import { ArrowLeftRight, GripVertical } from "lucide-react";
 import { motion } from "framer-motion";
 import ClosePositionModal from "./ClosePositionModal";
+import ClaimPositionModal from "./ClaimPositionModal";
 import PositionRow from "./PositionRow";
 import ColumnSettingsPopover from "./ColumnSettingsPopover";
-import { useLeveragedTrading } from "@/hooks/useLeveragedTrading";
 import { useColumnSettings, type ColumnDef } from "@/hooks/useColumnSettings";
 
 interface PositionsTableProps {
@@ -51,15 +51,12 @@ export default function PositionsTable({
 	const [selectedPosition, setSelectedPosition] = useState<Position | null>(
 		null,
 	);
+	const [claimModalOpen, setClaimModalOpen] = useState(false);
+	const [selectedPositionForClaim, setSelectedPositionForClaim] =
+		useState<Position | null>(null);
 	const [positionSizeDisplayToken, setPositionSizeDisplayToken] = useState<
 		"HBAR" | "USDC"
 	>("HBAR");
-	const {
-		claim,
-		isPending: isClaimPending,
-		isConfirming: isClaimConfirming,
-	} = useLeveragedTrading();
-	const isClaiming = isClaimPending || isClaimConfirming;
 
 	const columnDefs = isHistoryTab ? HISTORY_COLUMNS : OPEN_COLUMNS;
 	const storageKey = isHistoryTab
@@ -96,19 +93,14 @@ export default function PositionsTable({
 		if (!open) setSelectedPosition(null);
 	};
 
-	const [claimingPositionId, setClaimingPositionId] = useState<string | null>(
-		null,
-	);
-
-	useEffect(() => {
-		if (claimingPositionId && !isClaiming) {
-			queueMicrotask(() => setClaimingPositionId(null));
-		}
-	}, [claimingPositionId, isClaiming]);
+	const handleClaimModalOpenChange = (open: boolean) => {
+		setClaimModalOpen(open);
+		if (!open) setSelectedPositionForClaim(null);
+	};
 
 	const handleClaimClick = (position: Position) => {
-		setClaimingPositionId(position.id);
-		claim(Number(position.id));
+		setSelectedPositionForClaim(position);
+		setClaimModalOpen(true);
 	};
 
 	const contracts = useMemo(
@@ -254,8 +246,6 @@ export default function PositionsTable({
 								showClose && !isHistoryTab ? handleCloseClick : undefined
 							}
 							onClaimClick={isHistoryTab ? handleClaimClick : undefined}
-							claimingPositionId={isHistoryTab ? claimingPositionId : null}
-							isClaiming={isHistoryTab && isClaiming}
 						/>
 					))}
 				</tbody>
@@ -264,6 +254,11 @@ export default function PositionsTable({
 				position={selectedPosition}
 				open={modalOpen}
 				onOpenChange={handleModalOpenChange}
+			/>
+			<ClaimPositionModal
+				position={selectedPositionForClaim}
+				open={claimModalOpen}
+				onOpenChange={handleClaimModalOpenChange}
 			/>
 		</div>
 	);

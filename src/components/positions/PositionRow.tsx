@@ -19,8 +19,6 @@ interface PositionRowProps {
 	liquidationPrice: number;
 	onCloseClick?: (position: Position) => void;
 	onClaimClick?: (position: Position) => void;
-	claimingPositionId?: string | null;
-	isClaiming?: boolean;
 }
 
 export default function PositionRow({
@@ -31,8 +29,6 @@ export default function PositionRow({
 	liquidationPrice,
 	onCloseClick,
 	onClaimClick,
-	claimingPositionId = null,
-	isClaiming = false,
 }: PositionRowProps) {
 	const displayAmount =
 		positionSizeDisplayToken === "HBAR"
@@ -67,8 +63,6 @@ export default function PositionRow({
 									variant="primary"
 									size="sm"
 									onClick={() => onClaimClick(position)}
-									disabled={isClaiming}
-									loading={claimingPositionId === position.id}
 								>
 									Claim
 								</Button>

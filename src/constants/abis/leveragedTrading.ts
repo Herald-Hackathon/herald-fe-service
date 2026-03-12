@@ -771,6 +771,35 @@ export const LEVERAGED_TRADING_ABI = [
 				type: "uint256",
 			},
 		],
+		name: "getClaimableAmountForPosition",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "amount",
+				type: "uint256",
+			},
+			{
+				internalType: "address",
+				name: "token",
+				type: "address",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
+				internalType: "address",
+				name: "_user",
+				type: "address",
+			},
+			{
+				internalType: "uint256",
+				name: "positionId",
+				type: "uint256",
+			},
+		],
 		name: "getEstimatedLiquidationPrice",
 		outputs: [
 			{
