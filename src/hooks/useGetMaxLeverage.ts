@@ -2,12 +2,12 @@ import { LEVERAGE_MAX } from "@/constants";
 import { LEVERAGED_TRADING_ABI } from "@/constants/abis/leveragedTrading";
 import { LEVERAGED_TRADING_ADDRESS } from "@/constants/contracts";
 import type { TradeDirection } from "@/types";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { parseUnits } from "viem";
 import { useReadContract } from "wagmi";
 
 function parseMaxLeverageBps(maxLeverageBps: bigint | undefined): number {
-	if (maxLeverageBps === undefined || maxLeverageBps === 0n) return 1;
+	if (maxLeverageBps === undefined || maxLeverageBps === 0n) return 1.01;
 	const value = Math.floor((Number(maxLeverageBps) / 10000) * 100) / 100;
 	return Math.min(value, LEVERAGE_MAX);
 }
@@ -43,5 +43,17 @@ export function useGetMaxLeverageForAmount(
 		[data],
 	);
 
-	return { maxLeverage, hasAmount: amount > 0, ...rest };
+	// Keep previous max leverage while refetching to avoid resetting slider
+	const prevMaxLeverageRef = useRef(maxLeverage);
+	useEffect(() => {
+		if (!rest.isFetching && maxLeverage > 1) {
+			prevMaxLeverageRef.current = maxLeverage;
+		}
+	}, [maxLeverage, rest.isFetching]);
+
+	const stableMaxLeverage = rest.isFetching
+		? prevMaxLeverageRef.current
+		: maxLeverage;
+
+	return { maxLeverage: stableMaxLeverage, hasAmount: amount > 0, ...rest };
 }
