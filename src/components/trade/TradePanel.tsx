@@ -1,11 +1,12 @@
 import Button from "@/components/ui/Button";
+import { useGetMaxDeposit } from "@/hooks/useGetMaxDeposit";
 import { useGetPositionPreview } from "@/hooks/useGetPositionPreview";
 import { useLeveragedTrading } from "@/hooks/useLeveragedTrading";
 import { useTradeForm } from "@/hooks/useTradeForm";
 import { useWallet } from "@/hooks/useWallet";
 import { useBalance } from "wagmi";
 import { formatUnits } from "viem";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import DepositAmountInput from "./DepositAmountInput";
 import DepositTokenSelect from "./DepositTokenSelect";
 import DirectionTabs from "./DirectionTabs";
@@ -42,6 +43,15 @@ export default function TradePanel() {
 				? undefined
 				: (depositToken.address as `0x${string}`),
 	});
+
+	const isUSDCMargin = depositToken.symbol === "USDC";
+	const { maxDeposit } = useGetMaxDeposit(leverage, direction, isUSDCMargin);
+
+	const depositNum = Number.parseFloat(depositAmount) || 0;
+	const exceedsMax = useMemo(
+		() => maxDeposit !== undefined && depositNum > 0 && depositNum > maxDeposit,
+		[maxDeposit, depositNum],
+	);
 
 	const { positionSummaryData } = useGetPositionPreview(
 		depositAmount,
@@ -89,6 +99,9 @@ export default function TradePanel() {
 					value={depositAmount}
 					onChange={setDepositAmount}
 					onMax={handleMax}
+					maxDeposit={maxDeposit}
+					tokenSymbol={depositToken.symbol}
+					exceedsMax={exceedsMax}
 				/>
 
 				<LeverageSlider
@@ -96,13 +109,13 @@ export default function TradePanel() {
 					onChange={setLeverage}
 					depositAmount={depositAmount}
 					direction={direction}
-					isUSDCMargin={depositToken.symbol === "USDC"}
+					isUSDCMargin={isUSDCMargin}
 				/>
 
 				{isConnected ? (
 					<SubmitButton
 						direction={direction}
-						disabled={!isValid || isPending || isConfirming}
+						disabled={!isValid || exceedsMax || isPending || isConfirming}
 						onClick={() => {
 							const amount = Number.parseFloat(depositAmount);
 							const isUsdc = depositToken.symbol === "USDC";

@@ -848,6 +848,35 @@ export const LEVERAGED_TRADING_ABI = [
 	{
 		inputs: [
 			{
+				internalType: "uint256",
+				name: "leverageBps",
+				type: "uint256",
+			},
+			{
+				internalType: "bool",
+				name: "isLong",
+				type: "bool",
+			},
+			{
+				internalType: "bool",
+				name: "isUsdcMargin",
+				type: "bool",
+			},
+		],
+		name: "getMaxDepositForLeverage",
+		outputs: [
+			{
+				internalType: "uint256",
+				name: "maxDeposit",
+				type: "uint256",
+			},
+		],
+		stateMutability: "view",
+		type: "function",
+	},
+	{
+		inputs: [
+			{
 				internalType: "bool",
 				name: "isLong",
 				type: "bool",
