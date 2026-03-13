@@ -50,12 +50,12 @@ export default function DepositAmountInput({
 					)}
 				>
 					{exceedsMax ? (
-						<span>Exceeds max deposit for this leverage</span>
+						<span>Exceeds max deposit for this leverage level</span>
 					) : (
 						<span />
 					)}
 					<span>
-						Max: {prettyNumber(maxDeposit)} {tokenSymbol}
+						Deposit Limit: {prettyNumber(maxDeposit)} {tokenSymbol}
 					</span>
 				</div>
 			)}
