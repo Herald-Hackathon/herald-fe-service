@@ -4,6 +4,7 @@ import type { PositionSummaryData, Token, TradeDirection } from "@/types";
 import { formatUnits, parseUnits } from "viem";
 import { useMemo } from "react";
 import { useReadContract } from "wagmi";
+import { useDebouncedValue } from "./useDebouncedValue";
 
 interface PositionPreviewRaw {
 	collateralAmount: bigint;
@@ -75,8 +76,10 @@ export function useGetPositionPreview(
 	leverage: number,
 	direction: TradeDirection,
 ) {
-	const amount = Number.parseFloat(depositAmount) || 0;
-	const shouldFetchPreview = amount > 0 && leverage > 0;
+	const debouncedAmount = useDebouncedValue(depositAmount, 500);
+	const debouncedLeverage = useDebouncedValue(leverage, 500);
+	const amount = Number.parseFloat(debouncedAmount) || 0;
+	const shouldFetchPreview = amount > 0 && debouncedLeverage > 0;
 
 	const { data: positionPreview, ...rest } = useReadContract({
 		address: LEVERAGED_TRADING_ADDRESS,
@@ -84,8 +87,8 @@ export function useGetPositionPreview(
 		functionName: "getPositionPreview",
 		args: shouldFetchPreview
 			? [
-					parseUnits(depositAmount, depositToken.decimals),
-					BigInt(Math.round(leverage * 10000)),
+					parseUnits(debouncedAmount, depositToken.decimals),
+					BigInt(Math.round(debouncedLeverage * 10000)),
 					direction === "long",
 					depositToken.symbol === "USDC",
 				]

@@ -5,6 +5,7 @@ import type { TradeDirection } from "@/types";
 import { useEffect, useMemo, useRef } from "react";
 import { parseUnits } from "viem";
 import { useReadContract } from "wagmi";
+import { useDebouncedValue } from "./useDebouncedValue";
 
 function parseMaxLeverageBps(maxLeverageBps: bigint | undefined): number {
 	if (maxLeverageBps === undefined || maxLeverageBps === 0n) return 1.01;
@@ -17,16 +18,17 @@ export function useGetMaxLeverageForAmount(
 	direction: TradeDirection,
 	isUSDCMargin: boolean,
 ) {
-	const amount = Number.parseFloat(depositAmount) || 0;
+	const debouncedAmount = useDebouncedValue(depositAmount, 500);
+	const amount = Number.parseFloat(debouncedAmount) || 0;
 	const decimals = isUSDCMargin ? 6 : 8;
 	const marginAmountRaw = useMemo(() => {
 		if (amount <= 0) return undefined;
 		try {
-			return parseUnits(depositAmount, decimals);
+			return parseUnits(debouncedAmount, decimals);
 		} catch {
 			return undefined;
 		}
-	}, [depositAmount, amount, decimals]);
+	}, [debouncedAmount, amount, decimals]);
 
 	const { data, ...rest } = useReadContract({
 		address: LEVERAGED_TRADING_ADDRESS,

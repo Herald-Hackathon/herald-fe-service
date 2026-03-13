@@ -4,13 +4,15 @@ import type { TradeDirection } from "@/types";
 import { useMemo } from "react";
 import { formatUnits } from "viem";
 import { useReadContract } from "wagmi";
+import { useDebouncedValue } from "./useDebouncedValue";
 
 export function useGetMaxDeposit(
 	leverage: number,
 	direction: TradeDirection,
 	isUSDCMargin: boolean,
 ) {
-	const leverageBps = Math.round(leverage * 10000);
+	const debouncedLeverage = useDebouncedValue(leverage, 500);
+	const leverageBps = Math.round(debouncedLeverage * 10000);
 	const decimals = isUSDCMargin ? 6 : 8;
 
 	const { data, ...rest } = useReadContract({
