@@ -112,7 +112,7 @@ export default function PositionRow({
 				);
 			case "estLiqPrice":
 				return (
-					<td key={colId} className="pl-6 px-3 py-3 text-sm text-(--red)">
+					<td key={colId} className="pl-6 px-3 py-3 text-sm text-orange-500">
 						{formatPrice(liquidationPrice)}
 					</td>
 				);
