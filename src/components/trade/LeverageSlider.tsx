@@ -31,7 +31,9 @@ export default function LeverageSlider({
 		isUSDCMargin,
 	);
 
-	const effectiveMax = hasAmount ? maxLeverage : LEVERAGE_MIN;
+	const effectiveMax = hasAmount
+		? Math.max(maxLeverage, LEVERAGE_MIN)
+		: LEVERAGE_MIN;
 
 	useEffect(() => {
 		if (value > effectiveMax) onChange(effectiveMax);
