@@ -23,7 +23,7 @@ export default function Slider({
 	className,
 }: SliderProps) {
 	const trackRef = useRef<HTMLDivElement>(null);
-	const percent = ((value - min) / (max - min)) * 100;
+	const percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
 
 	const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
 		const track = trackRef.current;
@@ -60,7 +60,7 @@ export default function Slider({
 
 				{/* Preset dots on track */}
 				{presets?.map((preset, idx) => {
-					const dotPercent = ((preset - min) / (max - min)) * 100;
+					const dotPercent = max > min ? ((preset - min) / (max - min)) * 100 : 0;
 					const isFilled = preset <= value;
 
 					return (
@@ -117,7 +117,7 @@ export default function Slider({
 			{presets && (
 				<div className="relative mt-1">
 					{presets.map((preset, idx) => {
-						const labelPercent = ((preset - min) / (max - min)) * 100;
+						const labelPercent = max > min ? ((preset - min) / (max - min)) * 100 : 0;
 						const isActive = preset === value;
 
 						return (
