@@ -19,6 +19,7 @@ export function formatAddress(address: string): string {
 export function formatPrice(price: number, decimals = 6): string {
 	const num = Number(price);
 	const value = Number.isNaN(num) ? 0 : num;
+	if (value > 0 && value < 1 / 10 ** decimals) return `<${(1 / 10 ** decimals).toFixed(decimals)}`;
 	return `${value.toLocaleString("en-US", {
 		minimumFractionDigits: 2,
 		maximumFractionDigits: decimals,
@@ -35,6 +36,7 @@ export function formatPercent(pct: number): string {
 export function formatUsd(amount: number, decimals = 6): string {
 	const num = Number(amount);
 	const value = Number.isNaN(num) ? 0 : num;
+	if (value > 0 && value < 1 / 10 ** decimals) return `<${(1 / 10 ** decimals).toFixed(decimals)} USDC`;
 	return `${value.toLocaleString("en-US", {
 		minimumFractionDigits: 2,
 		maximumFractionDigits: decimals,
@@ -46,6 +48,7 @@ export function formatTokenAmount(
 	symbol: string,
 	decimals = 6,
 ): string {
+	if (amount > 0 && amount < 1 / 10 ** decimals) return `<${(1 / 10 ** decimals).toFixed(decimals)} ${symbol}`;
 	return `${amount.toLocaleString("en-US", {
 		minimumFractionDigits: 2,
 		maximumFractionDigits: decimals,

@@ -158,10 +158,14 @@ export default function PositionSummary({ data }: PositionSummaryProps) {
 							/>
 							<SummaryRow
 								label="Hourly Borrow Fee"
-								value={formatTokenAmount(
-									data.hourlyBorrowFee,
-									data.positionSizeUnit,
-								)}
+								value={
+									data.hourlyBorrowFee === 0 && data.positionSize > 0
+										? `<0.000001 ${data.positionSizeUnit}`
+										: formatTokenAmount(
+												data.hourlyBorrowFee,
+												data.positionSizeUnit,
+											)
+								}
 								tooltip="Recurring fee charged per hour for borrowed funds"
 								indent
 							/>
