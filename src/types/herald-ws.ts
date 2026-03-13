@@ -17,6 +17,28 @@ export interface SaucerswapPricePayload {
 	price_usd: number;
 }
 
+export interface ConversionRateItem {
+	avg: number;
+	open: number;
+	high: number;
+	low: number;
+	close: number;
+	liquidity: string;
+	liquidityUsd: string;
+	tvl: string;
+	tvlUsd: string;
+	volume: string;
+	volumeUsd: string;
+	poolId: number;
+	startTimestampSeconds: number;
+	timestampSeconds: number;
+}
+
+export interface PoolConversionRatesPayload {
+	pool_id: string;
+	data: ConversionRateItem[];
+}
+
 export interface EstimatedProfitItem {
 	position_id: string;
 	realized_profit_usdc: string;

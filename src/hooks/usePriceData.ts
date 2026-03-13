@@ -14,7 +14,7 @@ export function usePriceData() {
 			if (poolId == null)
 				throw new Error(`No pool ID for ${selectedPair.id}`);
 
-			const candles = await fetchOhlcv(poolId, "1h", 24);
+			const candles = await fetchOhlcv(poolId);
 
 			if (candles.length === 0) {
 				throw new Error("No candle data available");

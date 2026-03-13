@@ -6,6 +6,7 @@ import type {
 	EstimatedProfitPayload,
 	HeraldWsMessage,
 	PriceData,
+	PoolConversionRatesPayload,
 	PositionUpdatePayload,
 	SaucerswapPricePayload,
 } from "@/types";
@@ -20,6 +21,7 @@ function processMessage(
 	invalidatePrice: () => void,
 	updateWsPrice: (payload: SaucerswapPricePayload) => void,
 	setEstimatedProfits: (items: EstimatedProfitPayload) => void,
+	updateConversionRates: (payload: PoolConversionRatesPayload) => void,
 ) {
 	try {
 		const msg = JSON.parse(data) as HeraldWsMessage;
@@ -44,6 +46,13 @@ function processMessage(
 			const payload = msg.data as EstimatedProfitPayload | undefined;
 			if (Array.isArray(payload) && payload.length > 0) {
 				setEstimatedProfits(payload);
+			}
+		} else if (msg.event === "pool_conversion_rates_update") {
+			const payload = msg.data as
+				| PoolConversionRatesPayload
+				| undefined;
+			if (payload?.data?.length) {
+				updateConversionRates(payload);
 			}
 		}
 	} catch {
@@ -98,6 +107,49 @@ export function useHeraldWebSocket() {
 		(s) => s.setEstimatedProfits,
 	);
 
+	const updateConversionRates = useCallback(
+		(payload: PoolConversionRatesPayload) => {
+			const candles = payload.data;
+			if (candles.length === 0) return;
+
+			const latest = candles[candles.length - 1];
+			const oldest = candles[0];
+
+			const price = latest.close;
+			const high24h = Math.max(
+				...candles.map((c) => Math.max(c.high, c.low)),
+			);
+			const low24h = Math.min(
+				...candles.map((c) => Math.min(c.high, c.low)),
+			);
+			const volume24h = candles.reduce(
+				(sum, c) => sum + Number(c.volumeUsd),
+				0,
+			);
+			const change24h =
+				oldest.open > 0
+					? ((price - oldest.open) / oldest.open) * 100
+					: 0;
+
+			queryClient.setQueriesData<PriceData>(
+				{ queryKey: ["priceData"] },
+				(old) => {
+					if (!old) return old;
+					return {
+						...old,
+						price,
+						change24h,
+						high24h,
+						low24h,
+						volume24h,
+						timestamp: Date.now(),
+					};
+				},
+			);
+		},
+		[queryClient],
+	);
+
 	const socketUrl = address
 		? getHeraldWebSocketUrl(address)
 		: getHeraldWebSocketUrl("");
@@ -110,9 +162,10 @@ export function useHeraldWebSocket() {
 				invalidatePrice,
 				updateWsPrice,
 				setEstimatedProfits,
+				updateConversionRates,
 			);
 		},
-		[invalidatePositions, invalidatePrice, updateWsPrice, setEstimatedProfits],
+		[invalidatePositions, invalidatePrice, updateWsPrice, setEstimatedProfits, updateConversionRates],
 	);
 
 	useWebSocket(socketUrl, {

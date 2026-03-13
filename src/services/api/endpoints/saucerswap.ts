@@ -33,23 +33,23 @@ interface SaucerswapOhlcvResponse {
 
 export async function fetchOhlcv(
 	poolId: number,
-	chartTimeframe: ChartTimeframe,
+	chartTimeframe?: ChartTimeframe,
 	limit = 200,
 ): Promise<Candle[]> {
-	const interval = INTERVAL_MAP[chartTimeframe];
-	const now = Math.floor(Date.now() / 1000);
-	const from = now - limit * SECONDS_PER_CANDLE[chartTimeframe];
+	const params: Record<string, unknown> = { inverted: true };
+
+	if (chartTimeframe) {
+		const interval = INTERVAL_MAP[chartTimeframe];
+		const now = Math.floor(Date.now() / 1000);
+		const from = now - limit * SECONDS_PER_CANDLE[chartTimeframe];
+		params.from = from;
+		params.to = now;
+		params.interval = interval;
+	}
 
 	const response = await get<SaucerswapOhlcvResponse>(
 		`/public/saucerswap/pools/${poolId}/conversion-rates`,
-		{
-			params: {
-				from,
-				to: now,
-				interval,
-				inverted: true,
-			},
-		},
+		{ params },
 	);
 
 	return response.data.map((c) => ({

@@ -38,7 +38,7 @@ export default function LeverageSlider({
 	useEffect(() => {
 		if (value > effectiveMax) onChange(effectiveMax);
 		else if (value < LEVERAGE_MIN) onChange(LEVERAGE_MIN);
-	}, [effectiveMax, value, onChange]);
+	}, [effectiveMax]);
 
 	const presets = useMemo<number[]>(() => {
 		return generateSliderMarks(LEVERAGE_MIN, effectiveMax, LEVERAGE_STEP);
