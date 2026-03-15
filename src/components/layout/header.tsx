@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { RESET_LAYOUT_EVENT } from "@/pages/home";
 import WalletDropdown from "./WalletDropdown";
 import { useUiStore } from "@/stores/uiStore";
+import { ROUTES } from "@/configs";
 
 function resetDashboardLayout() {
 	window.dispatchEvent(new CustomEvent(RESET_LAYOUT_EVENT));
@@ -17,7 +18,7 @@ export default function Header() {
 	return (
 		<header className="flex sticky top-0 z-50 items-center justify-between gap-4 px-4 py-2 border-b border-(--border) bg-(--bg-secondary) shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
 			<div className="flex items-center gap-3">
-				<Link to="/">
+				<Link to={ROUTES.LANDING}>
 					<motion.img
 						src="/images/logo.png"
 						alt="Herald"
@@ -36,7 +37,9 @@ export default function Header() {
 					whileTap={{ scale: 0.9 }}
 					transition={{ type: "spring", stiffness: 400, damping: 17 }}
 					className="p-2 rounded-lg text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--bg-tertiary) transition-colors cursor-pointer"
-					title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+					title={
+						theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+					}
 				>
 					{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
 				</motion.button>

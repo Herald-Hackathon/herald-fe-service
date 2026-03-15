@@ -71,7 +71,7 @@ export default function HowItWorksSection() {
 								"Close your position and withdraw directly to your wallet. No delays, no hidden fees.",
 						},
 					].map((item, idx) => {
-						const Icon = item.icon;
+						// const Icon = item.icon;
 						return (
 							<motion.div
 								key={idx}
@@ -82,9 +82,9 @@ export default function HowItWorksSection() {
 								className="group flex gap-6 p-8 rounded-2xl bg-(--glass-bg) border border-(--border) backdrop-blur-sm hover:border-(--green)/50 transition-all duration-300"
 							>
 								<div className="shrink-0">
-									<div className="w-14 h-14 rounded-xl bg-linear-to-br from-(--green) to-(--green-bright) flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+									{/* <div className="w-14 h-14 rounded-xl bg-linear-to-br from-(--green) to-(--green-bright) flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
 										<Icon className="w-7 h-7 text-white" />
-									</div>
+									</div> */}
 									<div className="text-4xl font-bold bg-linear-to-br from-(--green) to-(--green-bright) bg-clip-text text-transparent opacity-30 group-hover:opacity-100 transition-opacity">
 										{item.step}
 									</div>

@@ -7,20 +7,21 @@ import HomePage from "./pages/home";
 import LandingPage from "@/pages/landing";
 import TermsOfUsePage from "@/pages/terms";
 import PrivacyPolicyPage from "@/pages/privacy";
+import { ROUTES } from "./configs";
 
 function App() {
 	return (
 		<>
 			<Routes>
 				<Route
-					path="/"
+					path={ROUTES.APP}
 					element={
 						<Layout>
 							<HomePage />
 						</Layout>
 					}
 				/>
-				<Route path="/landing" element={<LandingPage />} />
+				<Route path={ROUTES.LANDING} element={<LandingPage />} />
 				<Route
 					path="/terms"
 					element={

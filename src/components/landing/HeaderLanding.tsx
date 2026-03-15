@@ -1,3 +1,4 @@
+import { ROUTES } from "@/configs";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useUiStore } from "@/stores/uiStore";
 import { cn } from "@/utils/cn";
@@ -39,7 +40,7 @@ export default function HeaderLanding() {
 			)}
 		>
 			<div className="flex items-center gap-6">
-				<Link to="/">
+				<Link to={ROUTES.LANDING}>
 					<motion.img
 						src="/images/logo.png"
 						alt="Herald"
