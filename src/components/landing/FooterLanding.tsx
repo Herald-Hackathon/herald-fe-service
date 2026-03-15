@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { motion } from "framer-motion";
 import { Rocket, FileText, FileCode, Shield, Lock } from "lucide-react";
+import { ROUTES } from "@/configs";
 
 const XIcon = () => (
 	<svg
@@ -49,7 +50,7 @@ export default function FooterLanding() {
 				<div className="max-w-7xl mx-auto px-6 py-16">
 					{/* Top Section - Logo & Tagline */}
 					<div className="text-center mb-16">
-						<Link to="/" className="inline-block mb-6 group">
+						<Link to={ROUTES.LANDING} className="inline-block mb-6 group">
 							<motion.div
 								className="flex items-center gap-3 px-6 py-3 rounded-2xl border border-(--border) bg-(--glass-bg) backdrop-blur-sm group-hover:border-(--green)/50 transition-all"
 								whileHover={{ scale: 1.02 }}
@@ -87,7 +88,7 @@ export default function FooterLanding() {
 								</h4>
 								<div className="flex items-center gap-3">
 									{[
-										{ Icon: Rocket, to: "/", label: "Launch App" },
+										{ Icon: Rocket, to: ROUTES.APP, label: "Launch App" },
 										{
 											Icon: FileText,
 											href: "#",

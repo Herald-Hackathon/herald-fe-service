@@ -4,9 +4,18 @@ import { AuroraText } from "@/components/ui/AuroraText";
 import { InteractiveHoverButton } from "@/components/ui/InteractiveHoverButton";
 import { ChevronDown } from "lucide-react";
 import { Link } from "react-router";
+import { cn } from "@/utils/cn";
+import { ROUTES } from "@/configs";
 
 export default function HeroSection() {
 	const { theme } = useUiStore();
+
+	const handleScrollDown = () => {
+		const howItWorksSection = document.getElementById("how-it-works");
+		if (howItWorksSection) {
+			howItWorksSection.scrollIntoView({ behavior: "smooth" });
+		}
+	};
 
 	return (
 		<motion.section
@@ -45,12 +54,12 @@ export default function HeroSection() {
 				</div>
 			</div>
 
-			<div className="max-w-7xl md:ml-50">
+			<div className="max-w-7xl xl:ml-30 2xl:ml-50">
 				<motion.h1
 					initial={{ opacity: 0, y: 30 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6, delay: 0.2 }}
-					className="text-6xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight"
+					className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-tight"
 				>
 					{theme === "dark" ? (
 						<span className="bg-linear-to-r from-white via-white to-(--text-secondary) bg-clip-text text-transparent">
@@ -78,7 +87,10 @@ export default function HeroSection() {
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6, delay: 0.4 }}
-					className="text-xl text-(--text-secondary) mb-4 max-w-3xl  leading-relaxed"
+					className={cn(
+						"text-base md:text-xl text-(--text-primary) md:mb-4 max-w-3xl leading-relaxed text-shadow-lg",
+						theme === "dark" && "text-shadow-white/30",
+					)}
 				>
 					Amplify your trading power on Hedera with flash-powered leverage
 					trading.
@@ -87,7 +99,10 @@ export default function HeroSection() {
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6, delay: 0.5 }}
-					className="text-xl text-(--text-secondary) mb-12 max-w-3xl  leading-relaxed"
+					className={cn(
+						"text-lg md:text-xl text-(--text-primary) mb-12 max-w-xl md:max-w-3xl leading-relaxed text-shadow-lg",
+						theme === "dark" && "text-shadow-white/30",
+					)}
 				>
 					Open leveraged positions in seconds - no intermediaries, no
 					custodians.
@@ -99,7 +114,7 @@ export default function HeroSection() {
 					transition={{ duration: 0.5, delay: 0.6 }}
 					className="flex items-center"
 				>
-					<Link to="/">
+					<Link to={ROUTES.APP}>
 						<InteractiveHoverButton className="text-lg" iconClassName="size-5">
 							<span className="flex items-center gap-2">Launch App</span>
 						</InteractiveHoverButton>
@@ -107,7 +122,10 @@ export default function HeroSection() {
 				</motion.div>
 			</div>
 
-			<div className="absolute bottom-20 left-0 w-full flex flex-col items-center cursor-pointer">
+			<div
+				className="absolute bottom-20 left-0 w-full flex flex-col items-center cursor-pointer"
+				onClick={handleScrollDown}
+			>
 				<motion.div
 					animate={{
 						opacity: [0.4, 1, 0.4],
