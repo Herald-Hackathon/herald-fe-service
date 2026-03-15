@@ -1,10 +1,23 @@
 import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useAccount, useConfig, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
-import { readContract, simulateContract, waitForTransactionReceipt } from "@wagmi/core/actions";
+import {
+	useAccount,
+	useConfig,
+	useWriteContract,
+	useWaitForTransactionReceipt,
+} from "wagmi";
+import {
+	readContract,
+	simulateContract,
+	waitForTransactionReceipt,
+} from "@wagmi/core/actions";
 import { parseUnits } from "viem";
 import { toast } from "sonner";
-import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS, USDC_ADDRESS } from "@/constants";
+import {
+	LEVERAGED_TRADING_ABI,
+	LEVERAGED_TRADING_ADDRESS,
+	USDC_ADDRESS,
+} from "@/constants";
 import { TOKENS } from "@/constants/tokens";
 import { USDC_ABI } from "@/constants/abis/usdc";
 
@@ -24,7 +37,12 @@ export function useLeveragedTrading() {
 		reset,
 	} = useWriteContract();
 
-	const { isLoading: isConfirming, isSuccess, data: transactionReceipt, error: transactionError } = useWaitForTransactionReceipt({
+	const {
+		isLoading: isConfirming,
+		isSuccess,
+		data: transactionReceipt,
+		error: transactionError,
+	} = useWaitForTransactionReceipt({
 		hash,
 	});
 
@@ -55,7 +73,10 @@ export function useLeveragedTrading() {
 			if (toastIdRef.current !== null) {
 				toast.error("Transaction failed", {
 					id: toastIdRef.current,
-					description: error?.message?.split("\n")[0] ?? transactionError?.message?.split("\n")[0] ?? "An unexpected error occurred.",
+					description:
+						error?.message?.split("\n")[0] ??
+						transactionError?.message?.split("\n")[0] ??
+						"An unexpected error occurred.",
 				});
 				toastIdRef.current = null;
 			}
@@ -68,7 +89,8 @@ export function useLeveragedTrading() {
 			if (toastIdRef.current !== null) {
 				toast.error("Transaction failed", {
 					id: toastIdRef.current,
-					description: err?.message?.split("\n")[0] ?? "An unexpected error occurred.",
+					description:
+						err?.message?.split("\n")[0] ?? "An unexpected error occurred.",
 				});
 				toastIdRef.current = null;
 			}
@@ -95,7 +117,10 @@ export function useLeveragedTrading() {
 			toast.error("Wallet not connected");
 			return;
 		}
-		const usdcAmountParsed = parseUnits(usdcAmount.toString(), TOKENS.USDC.decimals);
+		const usdcAmountParsed = parseUnits(
+			usdcAmount.toString(),
+			TOKENS.USDC.decimals,
+		);
 		const allowance = await getUsdcAllowance(address);
 		if (allowance < usdcAmountParsed) {
 			if (toastIdRef.current !== null) {
@@ -124,7 +149,9 @@ export function useLeveragedTrading() {
 					toastIdRef.current = null;
 				}
 				toast.error("Approval failed", {
-					description: (err as Error)?.message?.split("\n")[0] ?? "An unexpected error occurred.",
+					description:
+						(err as Error)?.message?.split("\n")[0] ??
+						"An unexpected error occurred.",
 				});
 				reset();
 				throw err;
@@ -141,9 +168,19 @@ export function useLeveragedTrading() {
 		await openFn();
 	};
 
-	const openLongWithUsdc = (usdcAmount: number, leverageMultiplier: number) => {
-		const usdcAmountParsed = parseUnits(usdcAmount.toString(), TOKENS.USDC.decimals);
-		const leverageMultiplierParsed = parseUnits(leverageMultiplier.toString(), 4);
+	const openLongWithUsdc = (
+		usdcAmount: number,
+		leverageMultiplier: number,
+		realizedFeeUsdc: bigint,
+	) => {
+		const usdcAmountParsed = parseUnits(
+			usdcAmount.toString(),
+			TOKENS.USDC.decimals,
+		);
+		const leverageMultiplierParsed = parseUnits(
+			leverageMultiplier.toString(),
+			4,
+		);
 
 		loadingLabelRef.current = "Opening long position…";
 		toastIdRef.current = toast.loading("Opening long position…", {
@@ -156,19 +193,39 @@ export function useLeveragedTrading() {
 				address: LEVERAGED_TRADING_ADDRESS,
 				abi: LEVERAGED_TRADING_ABI,
 				functionName: "openLongWithUsdc" as const,
-				args: [usdcAmountParsed, leverageMultiplierParsed] as const,
+				args: [
+					usdcAmountParsed,
+					leverageMultiplierParsed,
+					realizedFeeUsdc,
+				] as const,
 			};
 			const sim = await simulateContract(config, args);
 			console.log("[openLongWithUsdc] simulate result:", sim);
 			return writeContractAsync({ ...args, gas: BigInt(8000000) });
 		};
 
-		runWithErrorHandling(ensureUsdcAllowanceAndOpen(usdcAmount, openLong, "Opening long position…"));
+		runWithErrorHandling(
+			ensureUsdcAllowanceAndOpen(
+				usdcAmount,
+				openLong,
+				"Opening long position…",
+			),
+		);
 	};
 
-	const openLongWithHbar = (marginAmount: number, leverageMultiplier: number) => {
-		const marginAmountParsed = parseUnits(marginAmount.toString(), TOKENS.HBAR.decimals);
-		const leverageMultiplierParsed = parseUnits(leverageMultiplier.toString(), 4);
+	const openLongWithHbar = (
+		marginAmount: number,
+		leverageMultiplier: number,
+		realizedFeeUsdc: bigint,
+	) => {
+		const marginAmountParsed = parseUnits(
+			marginAmount.toString(),
+			TOKENS.HBAR.decimals,
+		);
+		const leverageMultiplierParsed = parseUnits(
+			leverageMultiplier.toString(),
+			4,
+		);
 
 		loadingLabelRef.current = "Opening long position…";
 		toastIdRef.current = toast.loading("Opening long position…", {
@@ -180,21 +237,38 @@ export function useLeveragedTrading() {
 			address: LEVERAGED_TRADING_ADDRESS,
 			abi: LEVERAGED_TRADING_ABI,
 			functionName: "openLongWithHbar" as const,
-			args: [marginAmountParsed, leverageMultiplierParsed] as const,
+			args: [
+				marginAmountParsed,
+				leverageMultiplierParsed,
+				realizedFeeUsdc,
+			] as const,
 			value: parseUnits(marginAmount.toString(), 18),
 		};
 		runWithErrorHandling(
 			(async () => {
 				const sim = await simulateContract(config, openLongHbarArgs);
 				console.log("[openLongWithHbar] simulate result:", sim);
-				return writeContractAsync({ ...openLongHbarArgs, gas: BigInt(8000000) });
+				return writeContractAsync({
+					...openLongHbarArgs,
+					gas: BigInt(8000000),
+				});
 			})(),
 		);
 	};
 
-	const openShortWithUsdc = (usdcAmount: number, leverageMultiplier: number) => {
-		const usdcAmountParsed = parseUnits(usdcAmount.toString(), TOKENS.USDC.decimals);
-		const leverageMultiplierParsed = parseUnits(leverageMultiplier.toString(), 4);
+	const openShortWithUsdc = (
+		usdcAmount: number,
+		leverageMultiplier: number,
+		realizedFeeUsdc: bigint,
+	) => {
+		const usdcAmountParsed = parseUnits(
+			usdcAmount.toString(),
+			TOKENS.USDC.decimals,
+		);
+		const leverageMultiplierParsed = parseUnits(
+			leverageMultiplier.toString(),
+			4,
+		);
 
 		loadingLabelRef.current = "Opening short position…";
 		toastIdRef.current = toast.loading("Opening short position…", {
@@ -207,19 +281,39 @@ export function useLeveragedTrading() {
 				address: LEVERAGED_TRADING_ADDRESS,
 				abi: LEVERAGED_TRADING_ABI,
 				functionName: "openShortWithUsdc" as const,
-				args: [usdcAmountParsed, leverageMultiplierParsed] as const,
+				args: [
+					usdcAmountParsed,
+					leverageMultiplierParsed,
+					realizedFeeUsdc,
+				] as const,
 			};
 			const sim = await simulateContract(config, args);
 			console.log("[openShortWithUsdc] simulate result:", sim);
 			return writeContractAsync({ ...args, gas: BigInt(8000000) });
 		};
 
-		runWithErrorHandling(ensureUsdcAllowanceAndOpen(usdcAmount, openShort, "Opening short position…"));
+		runWithErrorHandling(
+			ensureUsdcAllowanceAndOpen(
+				usdcAmount,
+				openShort,
+				"Opening short position…",
+			),
+		);
 	};
 
-	const openShortWithHbar = (marginAmount: number, leverageMultiplier: number) => {
-		const marginAmountParsed = parseUnits(marginAmount.toString(), TOKENS.HBAR.decimals);
-		const leverageMultiplierParsed = parseUnits(leverageMultiplier.toString(), 4);
+	const openShortWithHbar = (
+		marginAmount: number,
+		leverageMultiplier: number,
+		realizedFeeUsdc: bigint,
+	) => {
+		const marginAmountParsed = parseUnits(
+			marginAmount.toString(),
+			TOKENS.HBAR.decimals,
+		);
+		const leverageMultiplierParsed = parseUnits(
+			leverageMultiplier.toString(),
+			4,
+		);
 
 		loadingLabelRef.current = "Opening short position…";
 		toastIdRef.current = toast.loading("Opening short position…", {
@@ -231,14 +325,21 @@ export function useLeveragedTrading() {
 			address: LEVERAGED_TRADING_ADDRESS,
 			abi: LEVERAGED_TRADING_ABI,
 			functionName: "openShortWithHbar" as const,
-			args: [marginAmountParsed, leverageMultiplierParsed] as const,
+			args: [
+				marginAmountParsed,
+				leverageMultiplierParsed,
+				realizedFeeUsdc,
+			] as const,
 			value: parseUnits(marginAmount.toString(), 18),
 		};
 		runWithErrorHandling(
 			(async () => {
 				const sim = await simulateContract(config, openShortHbarArgs);
 				console.log("[openShortWithHbar] simulate result:", sim);
-				return writeContractAsync({ ...openShortHbarArgs, gas: BigInt(8000000) });
+				return writeContractAsync({
+					...openShortHbarArgs,
+					gas: BigInt(8000000),
+				});
 			})(),
 		);
 	};
@@ -254,7 +355,10 @@ export function useLeveragedTrading() {
 			address: USDC_ADDRESS,
 			abi: USDC_ABI,
 			functionName: "approve" as const,
-			args: [LEVERAGED_TRADING_ADDRESS, parseUnits(amount.toString(), TOKENS.USDC.decimals)] as const,
+			args: [
+				LEVERAGED_TRADING_ADDRESS,
+				parseUnits(amount.toString(), TOKENS.USDC.decimals),
+			] as const,
 		};
 		runWithErrorHandling(
 			(async () => {

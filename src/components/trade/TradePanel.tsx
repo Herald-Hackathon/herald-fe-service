@@ -53,7 +53,7 @@ export default function TradePanel() {
 		[maxDeposit, depositNum],
 	);
 
-	const { positionSummaryData } = useGetPositionPreview(
+	const { positionPreview, positionSummaryData } = useGetPositionPreview(
 		depositAmount,
 		depositToken,
 		leverage,
@@ -119,12 +119,16 @@ export default function TradePanel() {
 						onClick={() => {
 							const amount = Number.parseFloat(depositAmount);
 							const isUsdc = depositToken.symbol === "USDC";
+							const preview = positionPreview as { platformFeeEstimateUsdc: bigint; swapFeeEstimateUsdc: bigint; flashLoanFeeUsdc: bigint } | undefined;
+							const realizedFeeUsdc = preview
+								? preview.platformFeeEstimateUsdc + preview.swapFeeEstimateUsdc + preview.flashLoanFeeUsdc
+								: BigInt(0);
 							if (direction === "long") {
-								if (isUsdc) openLongWithUsdc(amount, leverage);
-								else openLongWithHbar(amount, leverage);
+								if (isUsdc) openLongWithUsdc(amount, leverage, realizedFeeUsdc);
+								else openLongWithHbar(amount, leverage, realizedFeeUsdc);
 							} else {
-								if (isUsdc) openShortWithUsdc(amount, leverage);
-								else openShortWithHbar(amount, leverage);
+								if (isUsdc) openShortWithUsdc(amount, leverage, realizedFeeUsdc);
+								else openShortWithHbar(amount, leverage, realizedFeeUsdc);
 							}
 						}}
 					/>

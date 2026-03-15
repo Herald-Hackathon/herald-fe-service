@@ -472,6 +472,12 @@ export const LEVERAGED_TRADING_ABI = [
 				name: "leverageBps",
 				type: "uint256",
 			},
+			{
+				indexed: false,
+				internalType: "uint256",
+				name: "realizedFeeUsdc",
+				type: "uint256",
+			},
 		],
 		name: "PositionOpened",
 		type: "event",
@@ -1033,6 +1039,11 @@ export const LEVERAGED_TRADING_ABI = [
 						name: "isUsdcMargin",
 						type: "bool",
 					},
+					{
+						internalType: "uint256",
+						name: "realizedFeeUsdc",
+						type: "uint256",
+					},
 				],
 				internalType: "struct IPositionProxy.Position",
 				name: "",
@@ -1219,6 +1230,11 @@ export const LEVERAGED_TRADING_ABI = [
 						name: "isUsdcMargin",
 						type: "bool",
 					},
+					{
+						internalType: "uint256",
+						name: "realizedFeeUsdc",
+						type: "uint256",
+					},
 				],
 				internalType: "struct IPositionProxy.Position[]",
 				name: "",
@@ -1390,6 +1406,11 @@ export const LEVERAGED_TRADING_ABI = [
 				name: "leverageBps",
 				type: "uint256",
 			},
+			{
+				internalType: "uint256",
+				name: "realizedFeeUsdc",
+				type: "uint256",
+			},
 		],
 		name: "openLongWithHbar",
 		outputs: [
@@ -1412,6 +1433,11 @@ export const LEVERAGED_TRADING_ABI = [
 			{
 				internalType: "uint256",
 				name: "leverageBps",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "realizedFeeUsdc",
 				type: "uint256",
 			},
 		],
@@ -1438,6 +1464,11 @@ export const LEVERAGED_TRADING_ABI = [
 				name: "leverageBps",
 				type: "uint256",
 			},
+			{
+				internalType: "uint256",
+				name: "realizedFeeUsdc",
+				type: "uint256",
+			},
 		],
 		name: "openShortWithHbar",
 		outputs: [
@@ -1460,6 +1491,11 @@ export const LEVERAGED_TRADING_ABI = [
 			{
 				internalType: "uint256",
 				name: "leverageBps",
+				type: "uint256",
+			},
+			{
+				internalType: "uint256",
+				name: "realizedFeeUsdc",
 				type: "uint256",
 			},
 		],
