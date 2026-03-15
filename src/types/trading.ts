@@ -66,6 +66,8 @@ export interface Position {
 	pnlNet: number;
 	pnlGross: number;
 	pnlPercent: number;
+	realizedPnlUsdc: number;
+	realizedFeeUsdc: number;
 	status: PositionStatus;
 	openedAt: number;
 	closedAt?: number;

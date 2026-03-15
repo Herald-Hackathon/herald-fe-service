@@ -2,31 +2,32 @@ import { useQuery } from "@tanstack/react-query";
 import { get } from "../core/request";
 
 export interface Position {
-	borrowed_amount: number;
-	closed_at: string | null;
-	created_at: string;
-	entry_price: number;
-	is_long: boolean;
-	leverage_amount: number;
-	leverage_level: number;
-	margin_amount: number;
-	open_tx_hash: string;
-	position_id: number;
-	status: string;
-	total_collateral: number;
-	deposit_token: string;
-	collateral_asset: string;
-	updated_at: string;
-	user: string;
 	id: number;
-	realized_profit_usdc: number;
-	collateral_returned: number;
-	debt_repaid: number;
+	position_id: string;
+	user: string;
+	is_long: boolean;
+	status: string;
+	collateral_asset: string;
+	deposit_token?: string;
+	margin_amount: string;
+	leverage_amount: string;
+	leverage_level: number;
+	total_collateral: string;
+	borrowed_amount: string;
+	entry_price: string;
+	realized_profit_usdc: string;
+	realized_fee_usdc?: string;
 	proxy_address: string;
-	close_tx_hash: string;
-	exit_price: string;
-	claimable_amount: string;
-	claimable_token: string;
+	open_tx_hash: string;
+	close_tx_hash?: string;
+	created_at: string;
+	updated_at: string;
+	closed_at: string | null;
+	exit_price?: string;
+	collateral_returned?: string;
+	debt_repaid?: string;
+	claimable_amount?: string;
+	claimable_token?: string;
 }
 
 export interface GetPositionsResponse {
