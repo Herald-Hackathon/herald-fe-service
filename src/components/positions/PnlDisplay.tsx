@@ -109,7 +109,7 @@ export default function PnlDisplay({
 							<span
 								className="text-xs text-(--text-secondary) cursor-help"
 								style={dashedUnderline}
-								title="Includes trading fee and hourly borrow fee"
+								title="Profit or loss already recorded, including fees paid and any finalized gains or losses"
 							>
 								Realized PnL
 							</span>
@@ -126,7 +126,7 @@ export default function PnlDisplay({
 							<span
 								className="text-xs text-(--text-secondary) cursor-help"
 								style={dashedUnderline}
-								title="Estimated profit based on oracle price and entry price"
+								title="Estimated profit or loss of your position based on the current market price and entry price"
 							>
 								Unrealized PnL
 							</span>
