@@ -119,7 +119,12 @@ export default function PositionRow({
 			case "pnl":
 				return (
 					<td key={colId} className="pl-6 px-3 py-3">
-						<PnlDisplay amount={position.pnlNet} roiPercent={position.pnlPercent} />
+						<PnlDisplay
+							amount={position.pnlNet}
+							roiPercent={position.pnlPercent}
+							realizedPnlUsdc={position.realizedPnlUsdc}
+							realizedFeeUsdc={position.realizedFeeUsdc}
+						/>
 					</td>
 				);
 			case "openClose":

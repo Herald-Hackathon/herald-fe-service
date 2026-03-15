@@ -28,8 +28,9 @@ function mapApiPositions(
 ): Position[] {
 	const price = Number(currentPrice) || 0;
 	return apiPositions.map((pos) => {
-		const isUsdcPosition =
-			pos.deposit_token === TOKENS.USDC.address.toLowerCase();
+		const isUsdcPosition = pos.deposit_token
+			? pos.deposit_token === TOKENS.USDC.address.toLowerCase()
+			: pos.collateral_asset === TOKENS.USDC.address.toLowerCase();
 		const entryPrice = Number(formatUnits(BigInt(pos.entry_price), 18)) || 0;
 		const marginAmount =
 			formatUnits(
@@ -57,14 +58,15 @@ function mapApiPositions(
 			pos.status === "liquidated" ||
 			pos.status === "claimed";
 		const wsEstimated = estimatedProfitByPositionId[pos.position_id.toString()];
+		const apiRealizedPnlUsdc = Number(
+			formatUnits(
+				BigInt(pos.realized_profit_usdc ?? "0"),
+				TOKENS.USDC.decimals,
+			),
+		);
 		const realizedProfitUsdc = wsEstimated
 			? wsEstimated.realizedProfitUsdc
-			: Number(
-					formatUnits(
-						BigInt(pos.realized_profit_usdc ?? 0),
-						TOKENS.USDC.decimals,
-					),
-				);
+			: apiRealizedPnlUsdc;
 		const effectivePrice = wsEstimated?.currentPrice ?? price;
 		const pnlGross =
 			wsEstimated || isClosed
@@ -93,6 +95,13 @@ function mapApiPositions(
 			pnlNet: pnlGross,
 			pnlGross,
 			pnlPercent: marginAmountNum > 0 ? (pnlGross / marginAmountNum) * 100 : 0,
+			realizedPnlUsdc: apiRealizedPnlUsdc,
+			realizedFeeUsdc: Number(
+				formatUnits(
+					BigInt(pos.realized_fee_usdc ?? "0"),
+					TOKENS.USDC.decimals,
+				),
+			),
 			status: pos.status as PositionStatus,
 			openedAt: new Date(pos.created_at).getTime(),
 			closedAt: pos.closed_at ? new Date(pos.closed_at).getTime() : undefined,
