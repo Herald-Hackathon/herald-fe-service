@@ -4,7 +4,7 @@ import { formatUnits } from "viem";
 import { useMemo, useState, useRef } from "react";
 import type { Abi } from "viem";
 import { useAccount, useReadContracts } from "wagmi";
-import { ArrowLeftRight, GripVertical } from "lucide-react";
+import { ArrowLeftRight, GripVertical, Info } from "lucide-react";
 import { motion } from "framer-motion";
 import ClosePositionModal from "./ClosePositionModal";
 import ClaimPositionModal from "./ClaimPositionModal";
@@ -36,7 +36,7 @@ const HISTORY_COLUMNS: ColumnDef[] = [
 	{ id: "deposit", label: "Deposit", defaultVisible: true },
 	{ id: "entryPrice", label: "Entry Price", defaultVisible: true },
 	{ id: "exitPrice", label: "Exit Price", defaultVisible: true },
-	{ id: "pnl", label: "PnL(ROI %)", defaultVisible: true },
+	{ id: "pnl", label: "Realized PnL", defaultVisible: true },
 	{ id: "openClose", label: "Open / Close", defaultVisible: true },
 ];
 
@@ -140,6 +140,19 @@ export default function PositionsTable({
 	}, [liquidationResults, positions]);
 
 	const renderHeaderContent = (colId: string) => {
+		if (colId === "pnl" && isHistoryTab) {
+			return (
+				<div className="flex items-center gap-1">
+					<span>Realized PnL</span>
+					<span className="relative group/tip">
+						<Info size={12} className="opacity-50 cursor-help" />
+						<span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 text-[10px] rounded bg-(--bg-primary) border border-(--border) text-(--text-primary) whitespace-nowrap opacity-0 pointer-events-none group-hover/tip:opacity-100 transition-opacity z-50 font-normal normal-case">
+							Net profit or loss after all fees for closed positions
+						</span>
+					</span>
+				</div>
+			);
+		}
 		if (colId === "size") {
 			return (
 				<div className="flex items-center gap-1.5">
