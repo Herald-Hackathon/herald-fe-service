@@ -91,7 +91,7 @@ jobs:
         id: vars
         run: |
           SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
-          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-herald
+          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           if [[ "${{ github.ref_name }}" == "mainnet" ]]; then
             TAG=mainnet-latest
           elif [[ "${{ github.ref_name }}" == "dev" ]]; then
