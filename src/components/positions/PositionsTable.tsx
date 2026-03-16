@@ -242,6 +242,7 @@ export default function PositionsTable({
 							liquidationPrice={
 								liquidationPriceByPositionId.get(position.id) ?? 0
 							}
+							isHistoryTab={isHistoryTab}
 							onCloseClick={
 								showClose && !isHistoryTab ? handleCloseClick : undefined
 							}

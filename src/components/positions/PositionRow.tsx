@@ -17,6 +17,7 @@ interface PositionRowProps {
 	columns: string[];
 	positionSizeDisplayToken: "HBAR" | "USDC";
 	liquidationPrice: number;
+	isHistoryTab?: boolean;
 	onCloseClick?: (position: Position) => void;
 	onClaimClick?: (position: Position) => void;
 }
@@ -27,6 +28,7 @@ export default function PositionRow({
 	columns,
 	positionSizeDisplayToken,
 	liquidationPrice,
+	isHistoryTab = false,
 	onCloseClick,
 	onClaimClick,
 }: PositionRowProps) {
@@ -124,6 +126,7 @@ export default function PositionRow({
 							roiPercent={position.pnlPercent}
 							realizedPnlUsdc={position.realizedPnlUsdc}
 							realizedFeeUsdc={position.realizedFeeUsdc}
+							realizedOnly={isHistoryTab}
 						/>
 					</td>
 				);
