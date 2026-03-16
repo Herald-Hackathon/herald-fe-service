@@ -6,7 +6,7 @@ on:
     branches:
       - feat/cicd
       - dev
-      - staging
+      - mainnet
 
 env:
   REGISTRY: ghcr.io
@@ -39,8 +39,8 @@ jobs:
 
       - name: Create .env file
         run: |
-          if [[ "${{ github.ref_name }}" == "staging" ]]; then
-            echo "${{ secrets.STAGING_ENV }}" > .env
+          if [[ "${{ github.ref_name }}" == "mainnet" ]]; then
+            echo "${{ secrets.MAINNET_ENV }}" > .env
           else
             echo "${{ secrets.DEV_ENV }}" > .env
           fi
@@ -90,11 +90,17 @@ jobs:
       - name: Set image tag
         id: vars
         run: |
-          TAG=$(echo "${{ github.ref_name }}" | tr '/' '-')
           SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
           IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          if [[ "${{ github.ref_name }}" == "mainnet" ]]; then
+            TAG=mainnet-latest
+          elif [[ "${{ github.ref_name }}" == "dev" ]]; then
+            TAG=latest
+          else
+            TAG=${SHORT_SHA}
+          fi
           echo "image=${IMAGE,,}:${TAG}" >> $GITHUB_OUTPUT
-          echo "tags=${IMAGE,,}:${TAG},${IMAGE,,}:${SHORT_SHA}" >> $GITHUB_OUTPUT
+          echo "tags=${IMAGE,,}:${TAG}" >> $GITHUB_OUTPUT
 
       - name: Build and push
         uses: docker/build-push-action@v5
@@ -131,8 +137,8 @@ jobs:
             echo "Pulling image..."
             docker pull ${FE_IMAGE}
 
-            if [[ "$BRANCH_NAME" == "staging" ]]; then
-              cd ${{ secrets.REMOTE_STAGING_WORK_DIR }}
+            if [[ "$BRANCH_NAME" == "mainnet" ]]; then
+              cd ${{ secrets.REMOTE_MAINNET_WORK_DIR }}
             else
               cd ${{ secrets.REMOTE_DEV_WORK_DIR }}
             fi
