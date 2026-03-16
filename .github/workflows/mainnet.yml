@@ -36,12 +36,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Create .env file
-        run: |
-          if [[ "${{ github.ref_name }}" == "staging" ]]; then
-            echo "${{ secrets.STAGING_ENV }}" > .env
-          else
-            echo "${{ secrets.MAINNET_ENV }}" > .env
-          fi
+        run: echo "${{ secrets.MAINNET_ENV }}" > .env
 
       - name: Build
         run: pnpm build
