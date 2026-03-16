@@ -1,11 +1,13 @@
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useBalance } from "wagmi";
 import { formatUnits } from "viem";
 import { DEPOSIT_TOKENS } from "@/constants";
 import { useWallet } from "@/hooks/useWallet";
 import type { Token } from "@/types";
 import { cn } from "@/utils/cn";
+import { prettyNumber } from "@/utils/format";
 
 interface DepositTokenSelectProps {
 	value: Token;
@@ -31,44 +33,55 @@ export default function DepositTokenSelect({
 	}, []);
 
 	return (
-		<div className="space-y-1">
-			<span className="text-xs text-(--text-secondary)">Deposit Token</span>
+		<div className="space-y-1.5">
+			<span className="text-xs text-(--text-secondary) uppercase tracking-wider">
+				Deposit Token
+			</span>
 			<div ref={ref} className="relative">
 				<button
 					type="button"
 					onClick={() => setIsOpen(!isOpen)}
 					className={cn(
 						"flex items-center justify-between gap-2 w-full rounded-lg border border-(--border) bg-(--bg-primary) px-3 py-2 text-sm cursor-pointer",
-						"hover:border-(--accent) transition-colors",
-						isOpen && "border-(--accent)",
+						"hover:border-(--hover-border) hover:shadow-(--hover-shadow) transition-all duration-200",
+						isOpen && "border-(--focus-border) shadow-(--focus-shadow)",
 					)}
 				>
-					<span className="text-(--text-primary)">{value.symbol}</span>
-					<ChevronDown
-						size={16}
-						className={cn(
-							"text-(--text-secondary) transition-transform",
-							isOpen && "rotate-180",
-						)}
-					/>
+					<span className="text-(--text-primary) font-medium">
+						{value.symbol}
+					</span>
+					<motion.div
+						animate={{ rotate: isOpen ? 180 : 0 }}
+						transition={{ duration: 0.2 }}
+					>
+						<ChevronDown size={16} className="text-(--text-secondary)" />
+					</motion.div>
 				</button>
 
-				{isOpen && (
-					<div className="absolute z-50 mt-1 w-full rounded-lg border border-(--border) bg-(--bg-secondary) py-1 shadow-lg">
-						{DEPOSIT_TOKENS.map((token) => (
-							<TokenOption
-								key={token.symbol}
-								token={token}
-								address={address}
-								isSelected={token.symbol === value.symbol}
-								onClick={() => {
-									onChange(token);
-									setIsOpen(false);
-								}}
-							/>
-						))}
-					</div>
-				)}
+				<AnimatePresence>
+					{isOpen && (
+						<motion.div
+							initial={{ opacity: 0, y: -8, scale: 0.96 }}
+							animate={{ opacity: 1, y: 0, scale: 1 }}
+							exit={{ opacity: 0, y: -8, scale: 0.96 }}
+							transition={{ duration: 0.15, ease: "easeOut" }}
+							className="absolute z-50 mt-1 w-full rounded-lg border border-(--border) bg-(--bg-secondary) py-1 shadow-(--shadow-dropdown) overflow-hidden"
+						>
+							{DEPOSIT_TOKENS.map((token) => (
+								<TokenOption
+									key={token.symbol}
+									token={token}
+									address={address}
+									isSelected={token.symbol === value.symbol}
+									onClick={() => {
+										onChange(token);
+										setIsOpen(false);
+									}}
+								/>
+							))}
+						</motion.div>
+					)}
+				</AnimatePresence>
 			</div>
 		</div>
 	);
@@ -94,32 +107,31 @@ function TokenOption({
 	});
 
 	const displayBalance = balance
-		? `${Number(formatUnits(balance.value, balance.decimals)).toFixed(2)}`
-		: "0.00";
+		? `${prettyNumber(Number(formatUnits(balance.value, balance.decimals)))}`
+		: "0.000";
 
 	return (
 		<button
 			type="button"
 			onClick={onClick}
 			className={cn(
-				"w-full px-3 py-2 text-left text-sm transition-colors cursor-pointer",
+				"w-full px-3 py-2.5 text-left text-sm transition-all duration-150 cursor-pointer",
 				"hover:bg-(--bg-tertiary)",
+				isSelected && "bg-(--bg-tertiary)",
 			)}
 		>
 			<div
 				className={cn(
 					"font-medium",
-					isSelected ? "text-(--accent)" : "text-(--text-primary)",
+					isSelected ? "text-(--green)" : "text-(--text-primary)",
 				)}
 			>
 				{token.symbol}
 			</div>
 			<div className="text-xs mt-0.5">
 				<span className="text-(--text-secondary)">Balance: </span>
-				<span>
-					<span className="text-(--green)">{displayBalance}</span>{" "}
-					{token.symbol}
-				</span>
+				<span className="text-(--green) font-medium">{displayBalance}</span>{" "}
+				<span className="text-(--text-secondary)">{token.symbol}</span>
 			</div>
 		</button>
 	);

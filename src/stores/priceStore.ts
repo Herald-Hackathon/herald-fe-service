@@ -1,23 +1,23 @@
 import { create } from "zustand";
-import type { Candle, PriceData } from "@/types";
+import type { Candle } from "@/types";
 
 interface PriceState {
-	/** Latest price per pair (from WebSocket). */
-	prices: Record<string, PriceData>;
+	/** Latest SaucerSwap price per asset from WebSocket. */
+	wsPrice: Record<string, number>;
 	/** Latest candle tick per pair+timeframe key (from WebSocket). */
 	lastCandle: Record<string, Candle>;
 
-	setPrice: (pair: string, data: PriceData) => void;
+	setWsPrice: (asset: string, price: number) => void;
 	setLastCandle: (key: string, candle: Candle) => void;
 }
 
 export const usePriceStore = create<PriceState>((set) => ({
-	prices: {},
+	wsPrice: {},
 	lastCandle: {},
 
-	setPrice: (pair, data) =>
+	setWsPrice: (asset, price) =>
 		set((state) => ({
-			prices: { ...state.prices, [pair]: data },
+			wsPrice: { ...state.wsPrice, [asset]: price },
 		})),
 
 	setLastCandle: (key, candle) =>

@@ -13,7 +13,7 @@ export type ChartPeriod =
 	| "5Y"
 	| "All";
 
-export type PositionStatus = "open" | "closed" | "liquidated";
+export type PositionStatus = "open" | "closed" | "liquidated" | "claimed";
 
 export interface Token {
 	symbol: string;
@@ -58,17 +58,22 @@ export interface Position {
 	depositToken: string;
 	depositAmount: number;
 	leverage: number;
-	positionSize: number;
-	positionValue: number;
+	positionSizeHbar: number;
+	positionSizeUsdc: number;
 	entryPrice: number;
 	currentPrice: number;
 	estLiquidationPrice: number;
 	pnlNet: number;
 	pnlGross: number;
 	pnlPercent: number;
+	realizedPnlUsdc: number;
+	realizedFeeUsdc: number;
 	status: PositionStatus;
 	openedAt: number;
 	closedAt?: number;
+	exitPrice?: number;
+	openTxHash?: string;
+	closeTxHash?: string;
 }
 
 export interface TradeFormState {

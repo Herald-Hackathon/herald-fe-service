@@ -1,8 +1,10 @@
 import { createAppKit } from "@reown/appkit/react";
 import { WagmiAdapter } from "@reown/appkit-adapter-wagmi";
 import { hederaTestnet, hedera } from "@reown/appkit/networks";
+import { http } from "viem";
 
 const projectId = import.meta.env.VITE_REOWN_PROJECT_ID;
+const customRpcUrl = import.meta.env.VITE_RPC_URL;
 
 const isMainnet = import.meta.env.VITE_HEDERA_NETWORK === "mainnet";
 
@@ -24,6 +26,11 @@ const metadata = {
 const wagmiAdapter = new WagmiAdapter({
 	networks: [network],
 	projectId,
+	...(customRpcUrl && {
+		transports: {
+			[network.id]: http(customRpcUrl),
+		},
+	}),
 });
 
 export const wagmiConfig = wagmiAdapter.wagmiConfig;

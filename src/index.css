@@ -1,21 +1,65 @@
 @import "tailwindcss";
 @import "react-grid-layout/css/styles.css";
 
-:root {
-	--bg-primary: #131216;
-	--bg-secondary: #1D1C1F;
-	--bg-tertiary: #16213e;
-	--border: #2a2a3e;
-	--text-primary: #e0e0e0;
-	--text-secondary: #8888a0;
-	--green: #26a69a;
-	--red: #ef5350;
-	--accent: #646cff;
+/* Override react-grid-layout drag placeholder */
+.react-grid-layout .react-grid-placeholder {
+	background: transparent !important;
+	border: 1px solid rgba(255, 255, 255, 0.15) !important;
+	border-radius: 8px;
+	opacity: 1 !important;
+}
 
-	font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+:root {
+	--bg-primary: #0e0e0e;
+	--bg-secondary: #181818;
+	--bg-tertiary: #242424;
+	--bg-card: rgba(24, 24, 24, 0.8);
+	--border: #2a2a2a;
+	--border-hover: #3a3a3a;
+	--text-primary: #ffffff;
+	--text-secondary: #8c8c8c;
+	--green: #00b07c;
+	--green-bright: #00d490;
+	--green-dim: rgba(0, 176, 124, 0.12);
+	--red: #f6465d;
+	--red-bright: #ff6b6b;
+	--red-dim: rgba(246, 70, 93, 0.12);
+	--accent: #00b07c;
+	--accent-secondary: #00d490;
+	--accent-dim: rgba(0, 176, 124, 0.08);
+	--gradient-accent: linear-gradient(135deg, #00b07c, #00d490);
+	--gradient-green: linear-gradient(135deg, #00b07c, #00d490);
+	--gradient-red: linear-gradient(135deg, #f6465d, #ff6b6b);
+	--glow-accent:
+		0 0 20px rgba(0, 176, 124, 0.3), 0 0 40px rgba(0, 176, 124, 0.1);
+	--glow-green:
+		0 0 20px rgba(0, 176, 124, 0.3), 0 0 40px rgba(0, 176, 124, 0.1);
+	--glow-red: 0 0 20px rgba(246, 70, 93, 0.3), 0 0 40px rgba(246, 70, 93, 0.1);
+	--glass-bg: rgba(24, 24, 24, 0.7);
+	--glass-border: rgba(0, 176, 124, 0.08);
+
+	/* RGB channels for use in rgba() */
+	--green-rgb: 0, 176, 124;
+	--red-rgb: 246, 70, 93;
+
+	/* Interactive state shadows & borders */
+	--focus-border: rgba(0, 176, 124, 0.4);
+	--hover-border: rgba(0, 176, 124, 0.3);
+	--focus-shadow:
+		0 0 15px rgba(0, 176, 124, 0.12), inset 0 0 10px rgba(0, 176, 124, 0.03);
+	--hover-shadow: 0 0 12px rgba(0, 176, 124, 0.08);
+	--shadow-card: 0 1px 4px rgba(0, 0, 0, 0.04);
+	--shadow-dropdown:
+		0 8px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 176, 124, 0.06);
+
+	color-scheme: dark;
+	font-family:
+		"Inter",
+		system-ui,
+		-apple-system,
+		sans-serif;
 	line-height: 1.5;
 	font-weight: 400;
-	color-scheme: dark;
 	color: var(--text-primary);
 	background-color: var(--bg-primary);
 	font-synthesis: none;
@@ -24,10 +68,95 @@
 	-moz-osx-font-smoothing: grayscale;
 }
 
+[data-theme="light"] {
+	/* Layered whites — subtle cool tint for depth */
+	--bg-primary: #f8f9fb;
+	--bg-secondary: #ffffff;
+	--bg-tertiary: #eef1f5;
+	--bg-card: rgba(255, 255, 255, 0.95);
+	--border: #e2e5eb;
+	--border-hover: #c9cdd6;
+	--text-primary: #0f172a;
+	--text-secondary: #64748b;
+
+	/* Trading colors — vivid but not harsh on white */
+	--green: #059669;
+	--green-bright: #10b981;
+	--green-dim: rgba(5, 150, 105, 0.08);
+	--red: #dc2626;
+	--red-bright: #ef4444;
+	--red-dim: rgba(220, 38, 38, 0.08);
+
+	/* Accent — rich emerald */
+	--accent: #059669;
+	--accent-secondary: #10b981;
+	--accent-dim: rgba(5, 150, 105, 0.05);
+
+	/* Gradients — softer, more elegant */
+	--gradient-accent: linear-gradient(135deg, #059669, #10b981);
+	--gradient-green: linear-gradient(135deg, #059669, #10b981);
+	--gradient-red: linear-gradient(135deg, #dc2626, #ef4444);
+
+	/* Shadows instead of glows — feels premium on light */
+	--glow-accent:
+		0 1px 3px rgba(5, 150, 105, 0.12), 0 4px 12px rgba(5, 150, 105, 0.06);
+	--glow-green:
+		0 1px 3px rgba(5, 150, 105, 0.12), 0 4px 12px rgba(5, 150, 105, 0.06);
+	--glow-red:
+		0 1px 3px rgba(220, 38, 38, 0.12), 0 4px 12px rgba(220, 38, 38, 0.06);
+
+	/* Glass — frosted white */
+	--glass-bg: rgba(255, 255, 255, 0.85);
+	--glass-border: rgba(5, 150, 105, 0.08);
+
+	/* RGB channels */
+	--green-rgb: 5, 150, 105;
+	--red-rgb: 220, 38, 38;
+
+	/* Interactive states — softer for light */
+	--focus-border: rgba(5, 150, 105, 0.35);
+	--hover-border: rgba(5, 150, 105, 0.25);
+	--focus-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+	--hover-shadow: 0 1px 4px rgba(5, 150, 105, 0.06);
+	--shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+	--shadow-dropdown:
+		0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+
+	color-scheme: light;
+}
+
+@theme inline {
+	--animate-aurora: aurora 8s ease-in-out infinite alternate;
+
+	@keyframes aurora {
+		0% {
+			background-position: 0% 50%;
+			transform: rotate(-5deg) scale(0.9);
+		}
+		25% {
+			background-position: 50% 100%;
+			transform: rotate(5deg) scale(1.1);
+		}
+		50% {
+			background-position: 100% 50%;
+			transform: rotate(-3deg) scale(0.95);
+		}
+		75% {
+			background-position: 50% 0%;
+			transform: rotate(3deg) scale(1.05);
+		}
+		100% {
+			background-position: 0% 50%;
+			transform: rotate(-5deg) scale(0.9);
+		}
+	}
+}
+
 body {
 	margin: 0;
 	min-width: 320px;
 	min-height: 100vh;
+	background: var(--bg-primary);
 }
 
 #root {
@@ -37,4 +166,301 @@ body {
 * {
 	scrollbar-width: thin;
 	scrollbar-color: var(--border) transparent;
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+input[type="number"] {
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
+/* Glassmorphism utility */
+.glass {
+	background: var(--glass-bg);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border: 1px solid var(--glass-border);
+}
+
+/* Gradient border utility */
+.gradient-border {
+	position: relative;
+}
+.gradient-border::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1px;
+	background: linear-gradient(
+		135deg,
+		rgba(var(--green-rgb), 0.3),
+		rgba(var(--green-rgb), 0.05)
+	);
+	-webkit-mask:
+		linear-gradient(#fff 0 0) content-box,
+		linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	opacity: 0.6;
+	transition: opacity 0.3s;
+}
+.gradient-border:hover::before {
+	opacity: 1;
+}
+
+/* Neon glow utility classes */
+.neon-green {
+	box-shadow:
+		0 0 10px rgba(var(--green-rgb), 0.2),
+		0 0 30px rgba(var(--green-rgb), 0.1);
+}
+.neon-green-strong {
+	box-shadow:
+		0 0 15px rgba(var(--green-rgb), 0.35),
+		0 0 45px rgba(var(--green-rgb), 0.15),
+		0 0 80px rgba(var(--green-rgb), 0.05);
+}
+.neon-red {
+	box-shadow:
+		0 0 10px rgba(var(--red-rgb), 0.2),
+		0 0 30px rgba(var(--red-rgb), 0.1);
+}
+.neon-red-strong {
+	box-shadow:
+		0 0 15px rgba(var(--red-rgb), 0.35),
+		0 0 45px rgba(var(--red-rgb), 0.15),
+		0 0 80px rgba(var(--red-rgb), 0.05);
+}
+.neon-border-green {
+	border-color: rgba(var(--green-rgb), 0.4);
+	box-shadow:
+		0 0 12px rgba(var(--green-rgb), 0.15),
+		inset 0 0 12px rgba(var(--green-rgb), 0.03);
+}
+.neon-border-red {
+	border-color: rgba(var(--red-rgb), 0.4);
+	box-shadow:
+		0 0 12px rgba(var(--red-rgb), 0.15),
+		inset 0 0 12px rgba(var(--red-rgb), 0.03);
+}
+
+/* Neon text glow */
+.tx-glow-green {
+	text-shadow:
+		0 0 8px rgba(0, 176, 124, 0.5),
+		0 0 20px rgba(0, 176, 124, 0.2);
+}
+.tx-glow-red {
+	text-shadow:
+		0 0 8px rgba(246, 70, 93, 0.5),
+		0 0 20px rgba(246, 70, 93, 0.2);
+}
+
+/* Marquee ticker */
+@keyframes marquee {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
+}
+.animate-marquee {
+	animation: marquee 30s linear infinite;
+}
+
+/* Animated background gradient */
+@keyframes bg-shift {
+	0%,
+	100% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+}
+
+.animated-bg {
+	background: linear-gradient(
+		-45deg,
+		var(--bg-primary),
+		#0f1412,
+		var(--bg-primary),
+		#0e1210
+	);
+	background-size: 400% 400%;
+	animation: bg-shift 20s ease infinite;
+}
+
+/* Shimmer effect for skeletons */
+@keyframes shimmer {
+	0% {
+		background-position: -200% 0;
+	}
+	100% {
+		background-position: 200% 0;
+	}
+}
+
+/* Landing page animations */
+@keyframes float {
+	0%,
+	100% {
+		transform: translate(0, 0);
+	}
+	25% {
+		transform: translate(20px, -20px);
+	}
+	50% {
+		transform: translate(-10px, 10px);
+	}
+	75% {
+		transform: translate(15px, 5px);
+	}
+}
+
+@keyframes particle {
+	0% {
+		transform: translateY(0) translateX(0);
+		opacity: 0;
+	}
+	10% {
+		opacity: 0.3;
+	}
+	90% {
+		opacity: 0.3;
+	}
+	100% {
+		transform: translateY(-100vh) translateX(50px);
+		opacity: 0;
+	}
+}
+
+@keyframes gridMove {
+	0% {
+		transform: translateY(0);
+	}
+	100% {
+		transform: translateY(80px);
+	}
+}
+
+@keyframes fadeInOut {
+	0%,
+	100% {
+		opacity: 0;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+.shimmer {
+	background: linear-gradient(
+		90deg,
+		var(--bg-tertiary) 25%,
+		rgba(var(--green-rgb), 0.06) 50%,
+		var(--bg-tertiary) 75%
+	);
+	background-size: 200% 100%;
+	animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+	0%,
+	100% {
+		box-shadow: 0 0 5px rgba(var(--green-rgb), 0.15);
+	}
+	50% {
+		box-shadow:
+			0 0 20px rgba(var(--green-rgb), 0.4),
+			0 0 40px rgba(var(--green-rgb), 0.15);
+	}
+}
+
+@keyframes pulse-glow-red {
+	0%,
+	100% {
+		box-shadow: 0 0 5px rgba(var(--red-rgb), 0.15);
+	}
+	50% {
+		box-shadow:
+			0 0 20px rgba(var(--red-rgb), 0.4),
+			0 0 40px rgba(var(--red-rgb), 0.15);
+	}
+}
+
+/* Neon flicker for headings */
+@keyframes neon-flicker {
+	0%,
+	19%,
+	21%,
+	23%,
+	25%,
+	54%,
+	56%,
+	100% {
+		text-shadow:
+			0 0 4px rgba(var(--green-rgb), 0.3),
+			0 0 11px rgba(var(--green-rgb), 0.2),
+			0 0 19px rgba(var(--green-rgb), 0.1);
+	}
+	20%,
+	24%,
+	55% {
+		text-shadow: none;
+	}
+}
+
+/* Selection color */
+::selection {
+	background: rgba(var(--green-rgb), 0.3);
+	color: var(--text-primary);
+}
+
+/* Sonner toast overrides */
+[data-sonner-toaster] [data-sonner-toast] {
+	background: var(--bg-secondary) !important;
+	border: 1px solid rgba(var(--green-rgb), 0.15) !important;
+	color: var(--text-primary) !important;
+	box-shadow: 0 0 20px rgba(var(--green-rgb), 0.08) !important;
+}
+
+/* ========== Light theme overrides ========== */
+
+[data-theme="light"] .react-grid-layout .react-grid-placeholder {
+	border: 1px solid rgba(var(--green-rgb), 0.25) !important;
+	background: rgba(var(--green-rgb), 0.04) !important;
+}
+
+[data-theme="light"] .glass {
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid var(--border);
+	box-shadow: var(--shadow-card);
+}
+
+/* Remove text glow in light mode — solid color is enough */
+[data-theme="light"] .tx-glow-green,
+[data-theme="light"] .tx-glow-red {
+	text-shadow: none;
+}
+
+[data-theme="light"] .animated-bg {
+	background: linear-gradient(
+		-45deg,
+		var(--bg-primary),
+		#f0faf5,
+		var(--bg-primary),
+		#eef8f3
+	);
+	background-size: 400% 400%;
+	animation: bg-shift 20s ease infinite;
 }

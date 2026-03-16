@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { TRADING_PAIRS } from "@/constants";
 import { useTradingStore } from "@/stores/tradingStore";
 import { cn } from "@/utils/cn";
@@ -25,87 +26,101 @@ export default function PairSelector() {
 				type="button"
 				onClick={() => setIsOpen(!isOpen)}
 				className={cn(
-					"flex items-center gap-2 px-3 py-2 rounded-lg bg-(--bg-tertiary) text-(--text-primary) text-sm font-medium cursor-pointer",
-					"hover:bg-(--bg-primary) transition-colors",
+					"flex items-center gap-2 sm:w-auto w-full justify-between px-3 py-2 rounded-lg bg-(--bg-tertiary) text-(--text-primary) text-sm font-medium cursor-pointer",
+					"hover:brightness-95 hover:shadow-(--hover-shadow) transition-all duration-200",
 				)}
 			>
-				<div className="flex items-center -space-x-1">
-					<img
-						src={selectedPair.baseToken.logoUrl}
-						alt={selectedPair.baseToken.symbol}
-						className="w-6 h-6 rounded-full z-0"
-					/>
-					<img
-						src={selectedPair.quoteToken.logoUrl}
-						alt={selectedPair.quoteToken.symbol}
-						className="w-6 h-6 rounded-full"
-					/>
+				<div className="flex items-center gap-2">
+					<div className="flex items-center -space-x-1">
+						<img
+							src={selectedPair.baseToken.logoUrl}
+							alt={selectedPair.baseToken.symbol}
+							className="w-6 h-6 rounded-full z-0 ring-2 ring-(--bg-tertiary)"
+						/>
+						<img
+							src={selectedPair.quoteToken.logoUrl}
+							alt={selectedPair.quoteToken.symbol}
+							className="w-6 h-6 rounded-full ring-2 ring-(--bg-tertiary)"
+						/>
+					</div>
+					<span className="font-semibold">{selectedPair.id}</span>
 				</div>
-				<span>{selectedPair.id}</span>
-				<ChevronDown
-					size={14}
-					className={cn("transition-transform", isOpen && "rotate-180")}
-				/>
+				<motion.div
+					animate={{ rotate: isOpen ? 180 : 0 }}
+					transition={{ duration: 0.2 }}
+				>
+					<ChevronDown size={14} />
+				</motion.div>
 			</button>
 
-			{isOpen && (
-				<div className="absolute z-50 mt-1 w-full rounded-lg border border-(--border) bg-(--bg-secondary) py-1 shadow-lg">
-					{TRADING_PAIRS.map((pair) => {
-						const isDisabled = pair.isComingSoon;
-						const isActive = pair.id === selectedPair.id && !isDisabled;
+			<AnimatePresence>
+				{isOpen && (
+					<motion.div
+						initial={{ opacity: 0, y: -8, scale: 0.96 }}
+						animate={{ opacity: 1, y: 0, scale: 1 }}
+						exit={{ opacity: 0, y: -8, scale: 0.96 }}
+						transition={{ duration: 0.15, ease: "easeOut" }}
+						className="absolute z-50 mt-1 w-full rounded-lg border border-(--border) bg-(--bg-secondary) py-1 shadow-(--shadow-dropdown) overflow-hidden"
+					>
+						{TRADING_PAIRS.map((pair) => {
+							const isDisabled = pair.isComingSoon;
+							const isActive = pair.id === selectedPair.id && !isDisabled;
 
-						return (
-							<button
-								type="button"
-								key={pair.id}
-								onClick={() => {
-									if (!isDisabled) {
-										setSelectedPair(pair);
-										setIsOpen(false);
-									}
-								}}
-								disabled={isDisabled}
-								className={cn(
-									"w-full px-2 py-3 text-left text-sm transition-colors text-(--text-primary) flex items-center gap-3",
-									!isDisabled && "cursor-pointer hover:bg-(--bg-tertiary)",
-									isDisabled && "opacity-70 cursor-not-allowed",
-								)}
-							>
-								<div className="flex items-center -space-x-1 shrink-0">
-									<img
-										src={pair.baseToken.logoUrl}
-										alt={pair.baseToken.symbol}
-										className="size-6 rounded-full z-0"
-									/>
-									<img
-										src={pair.quoteToken.logoUrl}
-										alt={pair.quoteToken.symbol}
-										className="size-6 rounded-full"
-									/>
-								</div>
-								<div className="flex-1 min-w-0">
-									<div
-										className={cn(
-											"font-medium",
-											isDisabled
-												? "text-(--text-secondary)"
-												: "text-(--text-primary)",
-											isActive && "text-(--accent)",
-										)}
-									>
-										{pair.id}
-									</div>
-									{isDisabled && (
-										<div className="text-xs italic text-(--text-secondary)">
-											Coming Soon
-										</div>
+							return (
+								<button
+									type="button"
+									key={pair.id}
+									onClick={() => {
+										if (!isDisabled) {
+											setSelectedPair(pair);
+											setIsOpen(false);
+										}
+									}}
+									disabled={isDisabled}
+									className={cn(
+										"w-full px-2 py-3 text-left text-sm transition-all text-(--text-primary) flex items-center gap-3",
+										!isDisabled &&
+											"cursor-pointer hover:bg-(--bg-tertiary)",
+										isDisabled && "opacity-50 cursor-not-allowed",
+										isActive && "bg-(--bg-tertiary)",
 									)}
-								</div>
-							</button>
-						);
-					})}
-				</div>
-			)}
+								>
+									<div className="flex items-center -space-x-1 shrink-0">
+										<img
+											src={pair.baseToken.logoUrl}
+											alt={pair.baseToken.symbol}
+											className="size-6 rounded-full z-0 ring-2 ring-(--bg-secondary)"
+										/>
+										<img
+											src={pair.quoteToken.logoUrl}
+											alt={pair.quoteToken.symbol}
+											className="size-6 rounded-full ring-2 ring-(--bg-secondary)"
+										/>
+									</div>
+									<div className="flex-1 min-w-0">
+										<div
+											className={cn(
+												"font-medium",
+												isDisabled
+													? "text-(--text-secondary)"
+													: "text-(--text-primary)",
+												isActive && "text-(--green)",
+											)}
+										>
+											{pair.id}
+										</div>
+										{isDisabled && (
+											<div className="text-xs italic text-(--text-secondary)">
+												Coming Soon
+											</div>
+										)}
+									</div>
+								</button>
+							);
+						})}
+					</motion.div>
+				)}
+			</AnimatePresence>
 		</div>
 	);
 }
