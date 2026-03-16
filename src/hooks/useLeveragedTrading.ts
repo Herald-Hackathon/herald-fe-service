@@ -20,6 +20,7 @@ import {
 } from "@/constants";
 import { TOKENS } from "@/constants/tokens";
 import { USDC_ABI } from "@/constants/abis/usdc";
+import { formatContractError, logContractError } from "@/utils/error";
 
 export function useLeveragedTrading() {
 	const config = useConfig();
@@ -70,27 +71,29 @@ export function useLeveragedTrading() {
 
 	useEffect(() => {
 		if (error || transactionError) {
+			const err = error ?? transactionError;
+			const shortDesc = err
+				? formatContractError(err)
+				: "An unexpected error occurred.";
 			if (toastIdRef.current !== null) {
 				toast.error("Transaction failed", {
 					id: toastIdRef.current,
-					description:
-						error?.message?.split("\n")[0] ??
-						transactionError?.message?.split("\n")[0] ??
-						"An unexpected error occurred.",
+					description: shortDesc,
 				});
 				toastIdRef.current = null;
 			}
+			if (err) logContractError(err);
 		}
 	}, [error, transactionError]);
 
 	const runWithErrorHandling = (promise: Promise<unknown>) => {
 		return promise.catch((err) => {
-			console.error("Transaction failed", err);
+			const shortDesc = formatContractError(err);
+			logContractError(err);
 			if (toastIdRef.current !== null) {
 				toast.error("Transaction failed", {
 					id: toastIdRef.current,
-					description:
-						err?.message?.split("\n")[0] ?? "An unexpected error occurred.",
+					description: shortDesc,
 				});
 				toastIdRef.current = null;
 			}
@@ -148,10 +151,10 @@ export function useLeveragedTrading() {
 					toast.dismiss(toastIdRef.current);
 					toastIdRef.current = null;
 				}
+				const shortDesc = formatContractError(err);
+				logContractError(err);
 				toast.error("Approval failed", {
-					description:
-						(err as Error)?.message?.split("\n")[0] ??
-						"An unexpected error occurred.",
+					description: shortDesc,
 				});
 				reset();
 				throw err;
