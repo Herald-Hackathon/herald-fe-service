@@ -99,6 +99,7 @@ export function useGetPositionPreview(
 		if (!positionPreview) return undefined;
 		return transformPreviewToSummary(positionPreview as PositionPreviewRaw);
 	}, [positionPreview]);
+	const isPreviewStale = depositAmount !== debouncedAmount || leverage !== debouncedLeverage;
 
-	return { positionPreview, positionSummaryData, ...rest };
+	return { positionPreview, positionSummaryData, isPreviewStale, ...rest };
 }

@@ -37,7 +37,9 @@ export default function PnlDisplay({
 	const triggerRef = useRef<HTMLDivElement>(null);
 	const popoverRef = useRef<HTMLDivElement>(null);
 
-	const displayAmount = realizedOnly ? (realizedPnlUsdc ?? amount) : amount;
+	const displayAmount = realizedOnly
+		? (realizedPnlUsdc ?? 0) - (realizedFeeUsdc ?? 0)
+		: amount;
 	const amountUnits = BigInt(Math.round(displayAmount * 10 ** USDC_DECIMALS));
 	const isPositive = amountUnits > 0n;
 	const isNegative = amountUnits < 0n;
@@ -113,7 +115,7 @@ export default function PnlDisplay({
 									<span className="text-xs font-semibold text-(--text-primary)">Realized PnL</span>
 								</div>
 								<div className="flex items-center justify-between py-1.5">
-									<span className="flex items-center gap-1 text-xs text-(--text-secondary)">
+									<span className="flex items-center gap-1  text-xs text-(--text-secondary) underline decoration-dashed underline-offset-[3px]">
 										Closed PnL
 										<span className="relative group/tip">
 											<Info className="size-3 opacity-50 cursor-help" />
@@ -125,17 +127,17 @@ export default function PnlDisplay({
 									<span
 										className={cn(
 											"text-xs font-semibold",
-											getPnlColorClass((realizedPnlUsdc ?? 0) + (realizedFeeUsdc ?? 0)),
+											getPnlColorClass(realizedPnlUsdc ?? 0),
 										)}
 									>
-										{formatPnlAmount((realizedPnlUsdc ?? 0) + (realizedFeeUsdc ?? 0))}
+										{formatPnlAmount(realizedPnlUsdc ?? 0)}
 									</span>
 								</div>
 								<div
 									className="flex items-center justify-between py-1.5"
 									style={{ borderBottom: "1px dashed var(--border)" }}
 								>
-									<span className="flex items-center gap-1 text-xs text-(--text-secondary)">
+									<span className="flex items-center gap-1  text-xs text-(--text-secondary) underline decoration-dashed underline-offset-[3px]">
 										Total Fees
 										<span className="relative group/tip">
 											<Info className="size-3 opacity-50 cursor-help" />
