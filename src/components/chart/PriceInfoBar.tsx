@@ -83,7 +83,7 @@ export default function PriceInfoBar() {
 			<PriceBlock
 				label="SaucerSwap Price"
 				tooltip="Price provided by SaucerSwap DEX pool HBAR/USDC on Hedera, used for trade execution."
-				price={saucerPrice != null ? formatPrice(saucerPrice, 5) : "--"}
+				price={saucerPrice != null ? formatPrice(saucerPrice, 6) : "--"}
 				change={
 					change24h != null
 						? {
@@ -98,7 +98,7 @@ export default function PriceInfoBar() {
 			<PriceBlock
 				label="Bonzo's Oracle Price"
 				tooltip="Oracle price provided by Bonzo Finance, used for liquidation and risk calculations."
-				price={oraclePrice != null ? formatPrice(oraclePrice, 5) : "--"}
+				price={oraclePrice != null ? formatPrice(oraclePrice, 6) : "--"}
 			/>
 
 			{/* Spacer */}
@@ -108,11 +108,11 @@ export default function PriceInfoBar() {
 			<div className="flex items-center gap-1 text-(--text-secondary)">
 				<StatBlock
 					label="24h High"
-					value={hasApiData ? formatPrice(priceData.high24h, 5) : "--"}
+					value={hasApiData ? formatPrice(priceData.high24h, 6) : "--"}
 				/>
 				<StatBlock
 					label="24h Low"
-					value={hasApiData ? formatPrice(priceData.low24h, 5) : "--"}
+					value={hasApiData ? formatPrice(priceData.low24h, 6) : "--"}
 				/>
 				<StatBlock
 					label="24h Vol"
