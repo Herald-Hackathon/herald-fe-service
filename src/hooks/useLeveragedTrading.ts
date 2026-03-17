@@ -51,7 +51,7 @@ export function useLeveragedTrading() {
 		if (hash && toastIdRef.current !== null && loadingLabelRef.current) {
 			toast.loading(loadingLabelRef.current, {
 				id: toastIdRef.current,
-				description: "Confirming transaction on-chain.",
+				description: "Confirming transaction.",
 			});
 		}
 	}, [hash]);
@@ -61,7 +61,7 @@ export function useLeveragedTrading() {
 			if (toastIdRef.current !== null) {
 				toast.success(successLabelRef.current, {
 					id: toastIdRef.current,
-					description: "Transaction confirmed on-chain.",
+					description: "Transaction confirmed.",
 				});
 				toastIdRef.current = null;
 			}
