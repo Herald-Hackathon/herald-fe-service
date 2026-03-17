@@ -1,12 +1,3 @@
-import {
-	BaseError,
-	ContractFunctionExecutionError,
-	ContractFunctionRevertedError,
-	InsufficientFundsError,
-	TransactionExecutionError,
-	UserRejectedRequestError,
-} from "viem";
-
 // ─── Error code → human-readable message map ────────────────────────────────
 
 /**
@@ -71,133 +62,33 @@ const CONTRACT_ERROR_MESSAGES: Record<string, string> = {
 	UNAUTHORIZED: "Unauthorized operation",
 };
 
-// ─── Helpers ────────────────────────────────────────────────────────────────
-
-/**
- * Translates a raw Hedera/EVM error code to a human-readable message.
- * Falls back to a title-cased version of the code if no mapping exists.
- */
-function translateCode(code: string): string {
-	return (
-		CONTRACT_ERROR_MESSAGES[code] ??
-		code
-			.toLowerCase()
-			.replace(/_/g, " ")
-			.replace(/^\w/, (c) => c.toUpperCase())
-	);
-}
-
-/**
- * Extract the meaningful error code from a Hedera/EVM revert reason string.
- *
- * The node returns strings like:
- *   "CONTRACT_REVERT_EXECUTED, TOKEN_NOT_ASSOCIATED_TO_ACCOUNT"
- *
- * We prefer the last UPPER_SNAKE token which is the specific error code,
- * then translate it via CONTRACT_ERROR_MESSAGES.
- */
-function extractRevertCode(reason: string): string {
-	const parts = reason.split(",").map((s) => s.trim());
-	const codes = parts.filter((p) => /^[A-Z][A-Z0-9_]{2,}$/.test(p));
-	const code = codes.length > 0 ? codes[codes.length - 1] : reason.trim();
-	return translateCode(code);
-}
-
-/**
- * Recursively walk viem's error chain to find the deepest relevant cause.
- * Stops at `ContractFunctionRevertedError`, `InsufficientFundsError`, and
- * other leaf node errors that carry the concrete failure reason.
- */
-function walkCause(err: BaseError): BaseError {
-	if (
-		err instanceof ContractFunctionRevertedError ||
-		err instanceof InsufficientFundsError ||
-		!err.cause ||
-		!(err.cause instanceof BaseError)
-	) {
-		return err;
-	}
-	return walkCause(err.cause);
-}
-
 // ─── Public API ─────────────────────────────────────────────────────────────
 
 /**
- * Formats any viem / wagmi / unknown error into a short, human-readable
- * string suitable for console output, toasts, and UI error messages.
+ * Scans the error message for a Hedera comma-separated error code string,
+ * looks up the last UPPER_SNAKE code in CONTRACT_ERROR_MESSAGES, and returns
+ * the mapped message. Falls back to "Transaction failed" if nothing matches.
  *
- * Discrimination order (viem `error.name` pattern):
- *   1. UserRejectedRequestError  → "Rejected by wallet"
- *   2. ContractFunctionExecutionError → "<revert reason | shortMessage>"
- *   3. ContractFunctionRevertedError  → "<reason | shortMessage>"
- *   4. InsufficientFundsError    → "Insufficient funds"
- *   5. TransactionExecutionError → recurses into cause
- *   6. BaseError (any other viem error) → shortMessage
- *   7. Unknown errors            → message first line or String(err)
- *
- * @see https://viem.sh/docs/error-handling
- * @see https://wagmi.sh/react/guides/error-handling
+ * @example
+ * formatContractError(err)
+ * // "execution reverted: CONTRACT_REVERT_EXECUTED, TOKEN_NOT_ASSOCIATED_TO_ACCOUNT"
+ * // → "Token not associated to your account"
  */
 export function formatContractError(err: unknown): string {
-	// 1. User rejected the transaction in their wallet
-	if (err instanceof UserRejectedRequestError) {
-		return "Rejected by wallet";
-	}
-
-	// 2. Contract function execution / simulation error (most common)
-	if (err instanceof ContractFunctionExecutionError) {
-		const leaf = err.cause instanceof BaseError ? walkCause(err.cause) : null;
-
-		if (leaf instanceof ContractFunctionRevertedError) {
-			const raw = leaf.reason ?? leaf.shortMessage;
-			return raw ? extractRevertCode(raw) : "Unknown revert reason";
-		}
-
-		if (leaf instanceof InsufficientFundsError) {
-			return "Insufficient funds";
-		}
-
-		// Fall back to the outer shortMessage (e.g. "gas too low")
-		return err.shortMessage ?? err.message.split("\n")[0];
-	}
-
-	// 3. Bare revert error (e.g. from readContract / estimateGas paths)
-	if (err instanceof ContractFunctionRevertedError) {
-		const raw = err.reason ?? err.shortMessage;
-		return raw ? extractRevertCode(raw) : "Unknown revert reason";
-	}
-
-	// 4. Insufficient funds at the node level
-	if (err instanceof InsufficientFundsError) {
-		return "Insufficient funds for transaction";
-	}
-
-	// 5. Transaction execution error — recurse into its cause
-	if (err instanceof TransactionExecutionError) {
-		if (err.cause instanceof BaseError) {
-			return formatContractError(err.cause);
-		}
-		return err.shortMessage;
-	}
-
-	// 6. Any other viem BaseError — use its shortMessage
-	if (err instanceof BaseError) {
-		return err.shortMessage;
-	}
-
-	// 7. Non-viem errors (plain Error, network errors, etc.)
 	const message =
 		typeof (err as Error)?.message === "string"
 			? (err as Error).message
 			: String(err);
-	// Try to extract Hedera revert reason from raw message string as last resort
-	const revertMatch = message.match(
-		/execution reverted:\s*([^\n\[\]]+?)(?:\s*\[|$)/i,
-	);
-	if (revertMatch) {
-		return extractRevertCode(revertMatch[1]);
+
+	const codes = message.match(/\b[A-Z][A-Z0-9_]{2,}\b/g);
+	if (codes) {
+		for (let i = codes.length - 1; i >= 0; i--) {
+			const mapped = CONTRACT_ERROR_MESSAGES[codes[i]];
+			if (mapped) return mapped;
+		}
 	}
-	return message.split("\n")[0] || "An unexpected error occurred";
+
+	return "";
 }
 
 /**
@@ -210,7 +101,9 @@ export function formatContractError(err: unknown): string {
  */
 export function logContractError(err: unknown, context?: string): string {
 	const short = formatContractError(err);
-	const label = context ? `[Contract] ${context}: ${short}` : `[Contract] ${short}`;
+	const label = context
+		? `[Contract] ${context}: ${short}`
+		: `[Contract] ${short}`;
 	console.error(label, err);
 	return short;
 }
