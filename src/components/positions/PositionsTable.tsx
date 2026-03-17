@@ -179,91 +179,89 @@ export default function PositionsTable({
 		return col?.label ?? colId;
 	};
 
-	if (positions.length === 0) {
-		return (
-			<div className="flex items-center justify-center py-12 text-sm text-(--text-secondary)">
-				No positions found
-			</div>
-		);
-	}
-
 	return (
 		<div className="min-w-0">
-			<table className="w-full min-w-[600px]">
-				<thead>
-					<tr className="border-b border-(--border)">
-						{filteredColumns.map((colId) => (
-							<th
-								key={colId}
-								draggable
-								onDragStart={() => {
-									setDragColId(colId);
-									dragRef.current = colId;
-								}}
-								onDragEnd={() => {
-									setDragColId(null);
-									setDragOverColId(null);
-									dragRef.current = null;
-								}}
-								onDragOver={(e) => {
-									e.preventDefault();
-									setDragOverColId(colId);
-								}}
-								onDrop={(e) => {
-									e.preventDefault();
-									if (dragRef.current) {
-										reorderColumns(dragRef.current, colId);
-									}
-									setDragColId(null);
-									setDragOverColId(null);
-									dragRef.current = null;
-								}}
-								className={`sticky top-0 z-10 bg-(--bg-secondary) px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider cursor-grab active:cursor-grabbing select-none group/col transition-colors hover:bg-(--bg-tertiary) hover:text-(--text-primary) ${
-									dragColId === colId ? "opacity-40" : ""
-								} ${
-									dragOverColId === colId && dragColId !== colId
-										? "bg-(--bg-tertiary)"
-										: ""
-								}`}
-							>
-								<div className="flex items-center">
-									<span className="overflow-hidden opacity-0 group-hover/col:opacity-100 transition-all duration-150 text-(--text-secondary) shrink-0">
-										<GripVertical size={12} />
-									</span>
-									{renderHeaderContent(colId)}
-								</div>
+			{positions.length === 0 ? (
+				<div className="flex items-center justify-center py-12 text-sm text-(--text-secondary)">
+					No positions found
+				</div>
+			) : (
+				<table className="w-full min-w-[600px]">
+					<thead>
+						<tr className="border-b border-(--border)">
+							{filteredColumns.map((colId) => (
+								<th
+									key={colId}
+									draggable
+									onDragStart={() => {
+										setDragColId(colId);
+										dragRef.current = colId;
+									}}
+									onDragEnd={() => {
+										setDragColId(null);
+										setDragOverColId(null);
+										dragRef.current = null;
+									}}
+									onDragOver={(e) => {
+										e.preventDefault();
+										setDragOverColId(colId);
+									}}
+									onDrop={(e) => {
+										e.preventDefault();
+										if (dragRef.current) {
+											reorderColumns(dragRef.current, colId);
+										}
+										setDragColId(null);
+										setDragOverColId(null);
+										dragRef.current = null;
+									}}
+									className={`sticky top-0 z-10 bg-(--bg-secondary) px-3 py-2.5 text-left text-xs font-medium text-(--text-secondary) uppercase tracking-wider cursor-grab active:cursor-grabbing select-none group/col transition-colors hover:bg-(--bg-tertiary) hover:text-(--text-primary) ${
+										dragColId === colId ? "opacity-40" : ""
+									} ${
+										dragOverColId === colId && dragColId !== colId
+											? "bg-(--bg-tertiary)"
+											: ""
+									}`}
+								>
+									<div className="flex items-center">
+										<span className="overflow-hidden opacity-0 group-hover/col:opacity-100 transition-all duration-150 text-(--text-secondary) shrink-0">
+											<GripVertical size={12} />
+										</span>
+										{renderHeaderContent(colId)}
+									</div>
+								</th>
+							))}
+							<th className="sticky top-0 z-10 bg-(--bg-secondary) px-2 py-2.5 w-10 text-right">
+								<ColumnSettingsPopover
+									columns={allColumns}
+									isHidden={isHidden}
+									onToggle={toggleColumn}
+									onReorder={setColumnOrder}
+								/>
 							</th>
-						))}
-						<th className="sticky top-0 z-10 bg-(--bg-secondary) px-2 py-2.5 w-10 text-right">
-							<ColumnSettingsPopover
-								columns={allColumns}
-								isHidden={isHidden}
-								onToggle={toggleColumn}
-								onReorder={setColumnOrder}
+						</tr>
+					</thead>
+					<tbody>
+						{positions.map((position, i) => (
+							<PositionRow
+								key={position.id}
+								position={position}
+								index={i}
+								columns={filteredColumns}
+								positionSizeDisplayToken={positionSizeDisplayToken}
+								liquidationPrice={
+									liquidationPriceByPositionId.get(position.id) ?? 0
+								}
+								isHistoryTab={isHistoryTab}
+								onCloseClick={
+									showClose && !isHistoryTab ? handleCloseClick : undefined
+								}
+								onClaimClick={isHistoryTab ? handleClaimClick : undefined}
 							/>
-						</th>
-					</tr>
-				</thead>
-				<tbody>
-					{positions.map((position, i) => (
-						<PositionRow
-							key={position.id}
-							position={position}
-							index={i}
-							columns={filteredColumns}
-							positionSizeDisplayToken={positionSizeDisplayToken}
-							liquidationPrice={
-								liquidationPriceByPositionId.get(position.id) ?? 0
-							}
-							isHistoryTab={isHistoryTab}
-							onCloseClick={
-								showClose && !isHistoryTab ? handleCloseClick : undefined
-							}
-							onClaimClick={isHistoryTab ? handleClaimClick : undefined}
-						/>
-					))}
-				</tbody>
-			</table>
+						))}
+					</tbody>
+				</table>
+			)}
 			<ClosePositionModal
 				position={selectedPosition}
 				open={modalOpen}

@@ -53,7 +53,7 @@ export default function TradePanel() {
 		[maxDeposit, depositNum],
 	);
 
-	const { positionPreview, positionSummaryData } = useGetPositionPreview(
+	const { positionPreview, positionSummaryData, isFetching: isPreviewLoading, isPreviewStale } = useGetPositionPreview(
 		depositAmount,
 		depositToken,
 		leverage,
@@ -115,14 +115,14 @@ export default function TradePanel() {
 				{isConnected ? (
 					<SubmitButton
 						direction={direction}
-						disabled={!isValid || exceedsMax || isPending || isConfirming}
+						loading={isPreviewLoading || isPreviewStale}
+						disabled={!isValid || exceedsMax || isPending || isConfirming || !positionPreview || isPreviewStale}
 						onClick={() => {
+							const preview = positionPreview as { platformFeeEstimateUsdc: bigint; swapFeeEstimateUsdc: bigint; flashLoanFeeUsdc: bigint } | undefined;
+							if (!preview) return;
 							const amount = Number.parseFloat(depositAmount);
 							const isUsdc = depositToken.symbol === "USDC";
-							const preview = positionPreview as { platformFeeEstimateUsdc: bigint; swapFeeEstimateUsdc: bigint; flashLoanFeeUsdc: bigint } | undefined;
-							const realizedFeeUsdc = preview
-								? preview.platformFeeEstimateUsdc + preview.swapFeeEstimateUsdc + preview.flashLoanFeeUsdc
-								: BigInt(0);
+							const realizedFeeUsdc = preview.platformFeeEstimateUsdc + preview.swapFeeEstimateUsdc + preview.flashLoanFeeUsdc;
 							if (direction === "long") {
 								if (isUsdc) openLongWithUsdc(amount, leverage, realizedFeeUsdc);
 								else openLongWithHbar(amount, leverage, realizedFeeUsdc);
