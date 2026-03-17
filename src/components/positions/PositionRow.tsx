@@ -118,18 +118,28 @@ export default function PositionRow({
 						{formatPrice(liquidationPrice)}
 					</td>
 				);
-			case "pnl":
+			case "pnl": {
+				const netRealized = position.realizedPnlUsdc - position.realizedFeeUsdc;
+				const depositInUsdc =
+					position.depositToken === "USDC"
+						? position.depositAmount
+						: position.depositAmount * position.entryPrice;
+				const realizedRoiPercent =
+					isHistoryTab && depositInUsdc > 0
+						? (netRealized / depositInUsdc) * 100
+						: position.pnlPercent;
 				return (
 					<td key={colId} className="pl-6 px-3 py-3">
 						<PnlDisplay
 							amount={position.pnlNet}
-							roiPercent={position.pnlPercent}
+							roiPercent={realizedRoiPercent}
 							realizedPnlUsdc={position.realizedPnlUsdc}
 							realizedFeeUsdc={position.realizedFeeUsdc}
 							realizedOnly={isHistoryTab}
 						/>
 					</td>
 				);
+			}
 			case "openClose":
 				return (
 					<td key={colId} className="pl-6 px-3 py-3 text-sm">
