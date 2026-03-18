@@ -14,6 +14,17 @@ import LeverageSlider from "./LeverageSlider";
 import PositionSummary from "./PositionSummary";
 import SubmitButton from "./SubmitButton";
 
+const EMPTY_SUMMARY = {
+	positionSize: 0,
+	positionSizeUnit: "HBAR" as const,
+	positionValue: 0,
+	entryPrice: 0,
+	estLiquidationPrice: 0,
+	platformFee: 0,
+	tradingFee: 0,
+	hourlyBorrowFee: 0,
+};
+
 export default function TradePanel() {
 	const { isConnected, address, connect } = useWallet();
 	const {
@@ -60,16 +71,7 @@ export default function TradePanel() {
 		direction,
 	);
 
-	const displaySummary = positionSummaryData ?? {
-		positionSize: 0,
-		positionSizeUnit: "HBAR",
-		positionValue: 0,
-		entryPrice: 0,
-		estLiquidationPrice: 0,
-		platformFee: 0,
-		tradingFee: 0,
-		hourlyBorrowFee: 0,
-	};
+	const displaySummary = positionSummaryData ?? EMPTY_SUMMARY;
 
 	const handleMax = () => {
 		if (balance) {

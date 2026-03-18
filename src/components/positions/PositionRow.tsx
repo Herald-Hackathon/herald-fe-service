@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { motion } from "framer-motion";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
@@ -22,7 +23,7 @@ interface PositionRowProps {
 	onClaimClick?: (position: Position) => void;
 }
 
-export default function PositionRow({
+export default memo(function PositionRow({
 	position,
 	index,
 	columns,
@@ -75,7 +76,9 @@ export default function PositionRow({
 			case "pair":
 				return (
 					<td key={colId} className="pl-6 px-3 py-3 text-sm">
-						<div className="font-medium text-(--text-primary)">{position.pair}</div>
+						<div className="font-medium text-(--text-primary)">
+							{position.pair}
+						</div>
 						<Badge variant={isLong ? "green" : "red"}>
 							{isLong ? "Long" : "Short"} {position.leverage}x
 						</Badge>
@@ -96,19 +99,28 @@ export default function PositionRow({
 				);
 			case "deposit":
 				return (
-					<td key={colId} className="pl-6 px-3 py-3 text-sm text-(--text-primary)">
+					<td
+						key={colId}
+						className="pl-6 px-3 py-3 text-sm text-(--text-primary)"
+					>
 						{position.depositAmount} {position.depositToken}
 					</td>
 				);
 			case "entryPrice":
 				return (
-					<td key={colId} className="pl-6 px-3 py-3 text-sm text-(--text-primary)">
+					<td
+						key={colId}
+						className="pl-6 px-3 py-3 text-sm text-(--text-primary)"
+					>
 						{formatPrice(position.entryPrice)}
 					</td>
 				);
 			case "exitPrice":
 				return (
-					<td key={colId} className="pl-6 px-3 py-3 text-sm text-(--text-primary)">
+					<td
+						key={colId}
+						className="pl-6 px-3 py-3 text-sm text-(--text-primary)"
+					>
 						{position.exitPrice != null ? formatPrice(position.exitPrice) : "—"}
 					</td>
 				);
@@ -211,4 +223,4 @@ export default function PositionRow({
 			<td className="w-10 pl-6" />
 		</motion.tr>
 	);
-}
+});

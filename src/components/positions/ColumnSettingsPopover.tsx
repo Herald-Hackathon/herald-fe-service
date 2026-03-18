@@ -67,7 +67,9 @@ function ReorderItem({
 						alwaysVisible && "opacity-40",
 					)}
 				>
-					{!hidden && <Check size={11} strokeWidth={3} className="text-white" />}
+					{!hidden && (
+						<Check size={11} strokeWidth={3} className="text-white" />
+					)}
 				</div>
 				<span
 					className={cn(
@@ -91,7 +93,11 @@ export default function ColumnSettingsPopover({
 	const [open, setOpen] = useState(false);
 	const buttonRef = useRef<HTMLButtonElement>(null);
 	const panelRef = useRef<HTMLDivElement>(null);
-	const [pos, setPos] = useState<{ top?: number; bottom?: number; right: number }>({
+	const [pos, setPos] = useState<{
+		top?: number;
+		bottom?: number;
+		right: number;
+	}>({
 		right: -9999,
 	});
 
@@ -121,7 +127,11 @@ export default function ColumnSettingsPopover({
 		if (spaceBelow >= panelHeight || spaceBelow >= spaceAbove) {
 			setPos({ top: rect.bottom + gap, bottom: undefined, right });
 		} else {
-			setPos({ bottom: window.innerHeight - rect.top + gap, top: undefined, right });
+			setPos({
+				bottom: window.innerHeight - rect.top + gap,
+				top: undefined,
+				right,
+			});
 		}
 	}, []);
 

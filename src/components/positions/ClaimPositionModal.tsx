@@ -10,7 +10,10 @@ import { formatTokenAmount } from "@/utils/format";
 import { formatUnits } from "viem";
 import { TOKENS } from "@/constants";
 
-function getTokenByAddress(address: `0x${string}`): { symbol: string; decimals: number } {
+function getTokenByAddress(address: `0x${string}`): {
+	symbol: string;
+	decimals: number;
+} {
 	const addr = address?.toLowerCase() ?? "";
 	if (addr === TOKENS.USDC.address.toLowerCase()) {
 		return { symbol: TOKENS.USDC.symbol, decimals: TOKENS.USDC.decimals };
@@ -30,7 +33,9 @@ export default function ClaimPositionModal({
 	onOpenChange,
 }: ClaimPositionModalProps) {
 	const positionId = position ? Number(position.id) : null;
-	const { claimable, isLoading } = useGetClaimableAmount(open ? positionId : null);
+	const { claimable, isLoading } = useGetClaimableAmount(
+		open ? positionId : null,
+	);
 	const { claim, isPending, isConfirming, isSuccess, error, reset } =
 		useLeveragedTrading();
 
@@ -42,7 +47,11 @@ export default function ClaimPositionModal({
 		: { symbol: "—", decimals: 18 };
 	const amountFormatted =
 		claimable && claimable.amount > 0n
-			? formatTokenAmount(Number(formatUnits(claimable.amount, decimals)), symbol, decimals)
+			? formatTokenAmount(
+					Number(formatUnits(claimable.amount, decimals)),
+					symbol,
+					decimals,
+				)
 			: null;
 
 	useEffect(() => {
@@ -69,7 +78,12 @@ export default function ClaimPositionModal({
 	};
 
 	return (
-		<Dialog open={open} onOpenChange={(next) => { if (!isBusy) onOpenChange(next); }}>
+		<Dialog
+			open={open}
+			onOpenChange={(next) => {
+				if (!isBusy) onOpenChange(next);
+			}}
+		>
 			<DialogContent
 				className="claim-position-modal"
 				title="Claim Position"
@@ -90,7 +104,9 @@ export default function ClaimPositionModal({
 						<>
 							{position && (
 								<div className="flex items-center justify-between py-2.5 border-b border-(--border)/50">
-									<span className="text-sm text-(--text-secondary)">Deposit</span>
+									<span className="text-sm text-(--text-secondary)">
+										Deposit
+									</span>
 									<span className="text-sm font-medium text-(--text-primary)">
 										{position.depositAmount} {position.depositToken}
 									</span>
@@ -123,7 +139,12 @@ export default function ClaimPositionModal({
 						variant="primary"
 						className="flex-1"
 						onClick={handleClaim}
-						disabled={isBusy || isLoading || !amountFormatted || (claimable?.amount ?? 0n) === 0n}
+						disabled={
+							isBusy ||
+							isLoading ||
+							!amountFormatted ||
+							(claimable?.amount ?? 0n) === 0n
+						}
 					>
 						{isBusy ? (
 							<span className="flex items-center justify-center gap-2">

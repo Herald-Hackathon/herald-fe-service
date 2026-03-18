@@ -27,7 +27,12 @@ function ProfitRow({
 	return (
 		<div className="flex items-center justify-between py-2.5 border-b border-(--border)/50 last:border-0">
 			<span className="text-sm text-(--text-secondary)">{label}</span>
-			<span className={cn("text-sm font-medium text-(--text-primary)", valueClassName)}>
+			<span
+				className={cn(
+					"text-sm font-medium text-(--text-primary)",
+					valueClassName,
+				)}
+			>
 				{value}
 			</span>
 		</div>
@@ -48,7 +53,9 @@ export default function ClosePositionModal({
 	const isBusy = isPending || isConfirming;
 
 	const profitUsdc = profit ? Number(formatUnits(profit.profitUsdc, 6)) : null;
-	const currentPrice = profit ? Number(formatUnits(profit.currentPrice, 18)) : null;
+	const currentPrice = profit
+		? Number(formatUnits(profit.currentPrice, 18))
+		: null;
 	const entryPrice = profit ? Number(formatUnits(profit.entryPrice, 18)) : null;
 
 	const isProfitable = profitUsdc !== null && profitUsdc >= 0;
@@ -77,12 +84,17 @@ export default function ClosePositionModal({
 	};
 
 	return (
-		<Dialog open={open} onOpenChange={(next) => { if (!isBusy) onOpenChange(next); }}>
-		<DialogContent
-			className="close-position-modal"
-			title="Close Position"
-			disableClose={isBusy}
-			description={
+		<Dialog
+			open={open}
+			onOpenChange={(next) => {
+				if (!isBusy) onOpenChange(next);
+			}}
+		>
+			<DialogContent
+				className="close-position-modal"
+				title="Close Position"
+				disableClose={isBusy}
+				description={
 					position
 						? `${position.pair} · ${isLong ? "Long" : "Short"} ${position.leverage.toFixed(2)}x`
 						: undefined
@@ -133,8 +145,7 @@ export default function ClosePositionModal({
 											<TrendingDown size={14} />
 										)}
 										{isProfitable ? "+" : ""}
-										{formatPrice(profitUsdc)}{" "}
-										USDC
+										{formatPrice(profitUsdc)} USDC
 									</div>
 								</div>
 							)}

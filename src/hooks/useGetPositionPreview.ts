@@ -27,7 +27,6 @@ const USDC_ADDRESS = TOKENS.USDC.address.toLowerCase();
 const USDC_DECIMALS = 6;
 
 function transformPreviewToSummary(preview: PositionPreviewRaw): PositionSummaryData {
-	console.log("preview", preview);
 	const entryPriceNum = Number(formatUnits(preview.entryPrice, PRICE_DECIMALS));
 	const liquidationPriceNum = Number(
 		formatUnits(preview.liquidationPrice, PRICE_DECIMALS),
@@ -56,7 +55,6 @@ function transformPreviewToSummary(preview: PositionPreviewRaw): PositionSummary
 	const hourlyBorrowFee = Number(
 		formatUnits(preview.borrowCostPerHourUsdc, USDC_DECIMALS),
 	);
-	console.log("hourlyBorrowFee", hourlyBorrowFee);
 
 	return {
 		positionSize,
@@ -81,7 +79,7 @@ export function useGetPositionPreview(
 	const amount = Number.parseFloat(debouncedAmount) || 0;
 	const shouldFetchPreview = amount > 0 && debouncedLeverage > 0;
 
-	const { data: positionPreview, ...rest } = useReadContract({
+	const { data: positionPreview, isFetching } = useReadContract({
 		address: LEVERAGED_TRADING_ADDRESS,
 		abi: LEVERAGED_TRADING_ABI,
 		functionName: "getPositionPreview",
@@ -93,6 +91,13 @@ export function useGetPositionPreview(
 					depositToken.symbol === "USDC",
 				]
 			: undefined,
+		query: {
+			enabled: shouldFetchPreview,
+			staleTime: 30_000,
+			gcTime: 60_000,
+			refetchOnWindowFocus: false,
+			refetchOnMount: false,
+		},
 	});
 
 	const positionSummaryData = useMemo((): PositionSummaryData | undefined => {
@@ -101,5 +106,5 @@ export function useGetPositionPreview(
 	}, [positionPreview]);
 	const isPreviewStale = depositAmount !== debouncedAmount || leverage !== debouncedLeverage;
 
-	return { positionPreview, positionSummaryData, isPreviewStale, ...rest };
+	return { positionPreview, positionSummaryData, isPreviewStale, isFetching };
 }
