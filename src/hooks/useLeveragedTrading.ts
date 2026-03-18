@@ -29,6 +29,7 @@ export function useLeveragedTrading() {
 	const toastIdRef = useRef<string | number | null>(null);
 	const successLabelRef = useRef<string>("Transaction confirmed");
 	const loadingLabelRef = useRef<string>("");
+	const skipNextReceiptRef = useRef(false);
 
 	const {
 		data: hash,
@@ -58,6 +59,10 @@ export function useLeveragedTrading() {
 
 	useEffect(() => {
 		if (transactionReceipt) {
+			if (skipNextReceiptRef.current) {
+				skipNextReceiptRef.current = false;
+				return;
+			}
 			if (toastIdRef.current !== null) {
 				toast.success(successLabelRef.current, {
 					id: toastIdRef.current,
@@ -126,6 +131,7 @@ export function useLeveragedTrading() {
 		);
 		const allowance = await getUsdcAllowance(address);
 		if (allowance < usdcAmountParsed) {
+			const savedSuccessLabel = successLabelRef.current;
 			if (toastIdRef.current !== null) {
 				toast.dismiss(toastIdRef.current);
 				toastIdRef.current = null;
@@ -134,7 +140,6 @@ export function useLeveragedTrading() {
 			toastIdRef.current = toast.loading("Approving USDC…", {
 				description: "Waiting for wallet approval.",
 			});
-			successLabelRef.current = "USDC approved";
 			try {
 				const approveArgs = {
 					address: USDC_ADDRESS,
@@ -145,6 +150,7 @@ export function useLeveragedTrading() {
 				const approveSim = await simulateContract(config, approveArgs);
 				console.log("[approve] simulate result:", approveSim);
 				const approveHash = await writeContractAsync(approveArgs);
+				skipNextReceiptRef.current = true;
 				await waitForTransactionReceipt(config, { hash: approveHash });
 			} catch (err) {
 				if (toastIdRef.current !== null) {
@@ -163,6 +169,8 @@ export function useLeveragedTrading() {
 				toast.dismiss(toastIdRef.current);
 				toastIdRef.current = null;
 			}
+			toast.success("USDC approved", { description: "Token approval confirmed." });
+			successLabelRef.current = savedSuccessLabel;
 			loadingLabelRef.current = loadingLabel;
 			toastIdRef.current = toast.loading(loadingLabel, {
 				description: "Waiting for wallet approval.",
