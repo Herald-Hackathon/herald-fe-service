@@ -144,5 +144,4 @@ jobs:
             fi
 
             echo "Restarting service..."
-            docker compose rm -s -f herald-fe || true
             docker compose up -d herald-fe
