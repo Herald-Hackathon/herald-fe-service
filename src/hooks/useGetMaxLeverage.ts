@@ -1,6 +1,6 @@
 import { LEVERAGE_MAX } from "@/constants";
-import { LEVERAGED_TRADING_ABI } from "@/constants/abis/leveragedTrading";
-import { LEVERAGED_TRADING_ADDRESS } from "@/constants/contracts";
+import { VIEW_HELPER_ABI } from "@/constants/abis/viewHelper";
+import { VIEW_HELPER_ADDRESS } from "@/constants/contracts";
 import type { TradeDirection } from "@/types";
 import { useEffect, useMemo, useRef } from "react";
 import { parseUnits } from "viem";
@@ -20,24 +20,34 @@ export function useGetMaxLeverageForAmount(
 ) {
 	const debouncedAmount = useDebouncedValue(depositAmount, 500);
 	const amount = Number.parseFloat(debouncedAmount) || 0;
+	const hasAmount = amount > 0;
 	const decimals = isUSDCMargin ? 6 : 8;
 	const marginAmountRaw = useMemo(() => {
-		if (amount <= 0) return undefined;
+		if (!hasAmount) return undefined;
 		try {
 			return parseUnits(debouncedAmount, decimals);
 		} catch {
 			return undefined;
 		}
-	}, [debouncedAmount, amount, decimals]);
+	}, [debouncedAmount, decimals, hasAmount]);
 
-	const { data, ...rest } = useReadContract({
-		address: LEVERAGED_TRADING_ADDRESS,
-		abi: LEVERAGED_TRADING_ABI,
+	const enabled = marginAmountRaw !== undefined;
+	const isLong = direction === "long";
+
+	const { data, isFetching } = useReadContract({
+		address: VIEW_HELPER_ADDRESS,
+		abi: VIEW_HELPER_ABI,
 		functionName: "getMaxLeverageForAmount",
-		args:
-			marginAmountRaw !== undefined
-				? [marginAmountRaw, direction === "long", isUSDCMargin]
-				: undefined,
+		args: enabled
+			? [marginAmountRaw, isLong, isUSDCMargin]
+			: undefined,
+		query: {
+			enabled,
+			staleTime: 30_000,
+			gcTime: 60_000,
+			refetchOnWindowFocus: false,
+			refetchOnMount: false,
+		},
 	});
 
 	const maxLeverage = useMemo(
@@ -48,14 +58,14 @@ export function useGetMaxLeverageForAmount(
 	// Keep previous max leverage while refetching to avoid resetting slider
 	const prevMaxLeverageRef = useRef(maxLeverage);
 	useEffect(() => {
-		if (!rest.isFetching && maxLeverage > 1) {
+		if (!isFetching && maxLeverage > 1) {
 			prevMaxLeverageRef.current = maxLeverage;
 		}
-	}, [maxLeverage, rest.isFetching]);
+	}, [maxLeverage, isFetching]);
 
-	const stableMaxLeverage = rest.isFetching
+	const stableMaxLeverage = isFetching
 		? prevMaxLeverageRef.current
 		: maxLeverage;
 
-	return { maxLeverage: stableMaxLeverage, hasAmount: amount > 0, ...rest };
+	return { maxLeverage: stableMaxLeverage, hasAmount };
 }

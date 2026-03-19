@@ -94,13 +94,16 @@ function mapApiPositions(
 			estLiquidationPrice: 0,
 			pnlNet: pnlGross,
 			pnlGross,
-			pnlPercent: marginAmountNum > 0 ? (pnlGross / marginAmountNum) * 100 : 0,
+			pnlPercent: isUsdcPosition
+				? marginAmountNum > 0
+					? (pnlGross / marginAmountNum) * 100
+					: 0
+				: marginAmountNum > 0 && entryPrice > 0
+					? (pnlGross / (marginAmountNum * entryPrice)) * 100
+					: 0,
 			realizedPnlUsdc: apiRealizedPnlUsdc,
 			realizedFeeUsdc: Number(
-				formatUnits(
-					BigInt(pos.realized_fee_usdc ?? "0"),
-					TOKENS.USDC.decimals,
-				),
+				formatUnits(BigInt(pos.realized_fee_usdc ?? "0"), TOKENS.USDC.decimals),
 			),
 			status: pos.status as PositionStatus,
 			openedAt: new Date(pos.created_at).getTime(),

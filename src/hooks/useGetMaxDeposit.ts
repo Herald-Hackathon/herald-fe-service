@@ -1,5 +1,5 @@
-import { LEVERAGED_TRADING_ABI } from "@/constants/abis/leveragedTrading";
-import { LEVERAGED_TRADING_ADDRESS } from "@/constants/contracts";
+import { VIEW_HELPER_ABI } from "@/constants/abis/viewHelper";
+import { VIEW_HELPER_ADDRESS } from "@/constants/contracts";
 import type { TradeDirection } from "@/types";
 import { useMemo } from "react";
 import { formatUnits } from "viem";
@@ -14,15 +14,23 @@ export function useGetMaxDeposit(
 	const debouncedLeverage = useDebouncedValue(leverage, 500);
 	const leverageBps = Math.round(debouncedLeverage * 10000);
 	const decimals = isUSDCMargin ? 6 : 8;
+	const enabled = leverageBps > 0;
+	const isLong = direction === "long";
 
-	const { data, ...rest } = useReadContract({
-		address: LEVERAGED_TRADING_ADDRESS,
-		abi: LEVERAGED_TRADING_ABI,
+	const { data } = useReadContract({
+		address: VIEW_HELPER_ADDRESS,
+		abi: VIEW_HELPER_ABI,
 		functionName: "getMaxDepositForLeverage",
-		args:
-			leverageBps > 0
-				? [BigInt(leverageBps), direction === "long", isUSDCMargin]
-				: undefined,
+		args: enabled
+			? [BigInt(leverageBps), isLong, isUSDCMargin]
+			: undefined,
+		query: {
+			enabled,
+			staleTime: 30_000,
+			gcTime: 60_000,
+			refetchOnWindowFocus: false,
+			refetchOnMount: false,
+		},
 	});
 
 	const maxDeposit = useMemo(() => {
@@ -30,5 +38,5 @@ export function useGetMaxDeposit(
 		return Number(formatUnits(data as bigint, decimals));
 	}, [data, decimals]);
 
-	return { maxDeposit, ...rest };
+	return { maxDeposit };
 }

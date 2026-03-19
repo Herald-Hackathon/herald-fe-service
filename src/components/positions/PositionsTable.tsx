@@ -1,7 +1,7 @@
 import { LEVERAGED_TRADING_ABI, LEVERAGED_TRADING_ADDRESS } from "@/constants";
 import type { Position } from "@/types";
 import { formatUnits } from "viem";
-import { useMemo, useState, useRef } from "react";
+import { useMemo, useState, useRef, useCallback } from "react";
 import type { Abi } from "viem";
 import { useAccount, useReadContracts } from "wagmi";
 import { ArrowLeftRight, GripVertical, Info } from "lucide-react";
@@ -83,25 +83,25 @@ export default function PositionsTable({
 	const [dragOverColId, setDragOverColId] = useState<string | null>(null);
 	const dragRef = useRef<string | null>(null);
 
-	const handleCloseClick = (position: Position) => {
+	const handleCloseClick = useCallback((position: Position) => {
 		setSelectedPosition(position);
 		setModalOpen(true);
-	};
+	}, []);
 
-	const handleModalOpenChange = (open: boolean) => {
+	const handleModalOpenChange = useCallback((open: boolean) => {
 		setModalOpen(open);
 		if (!open) setSelectedPosition(null);
-	};
+	}, []);
 
-	const handleClaimModalOpenChange = (open: boolean) => {
+	const handleClaimModalOpenChange = useCallback((open: boolean) => {
 		setClaimModalOpen(open);
 		if (!open) setSelectedPositionForClaim(null);
-	};
+	}, []);
 
-	const handleClaimClick = (position: Position) => {
+	const handleClaimClick = useCallback((position: Position) => {
 		setSelectedPositionForClaim(position);
 		setClaimModalOpen(true);
-	};
+	}, []);
 
 	const contracts = useMemo(
 		() =>

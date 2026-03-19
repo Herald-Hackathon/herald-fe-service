@@ -1,4 +1,10 @@
-import { useState, useRef, useCallback, useLayoutEffect, useEffect } from "react";
+import {
+	useState,
+	useRef,
+	useCallback,
+	useLayoutEffect,
+	useEffect,
+} from "react";
 import { createPortal } from "react-dom";
 import { Info } from "lucide-react";
 import { cn } from "@/utils/cn";
@@ -84,7 +90,8 @@ export default function PnlDisplay({
 				className={cn(
 					"text-sm font-semibold",
 					colorClass,
-					hasPopover && "cursor-pointer underline decoration-dashed underline-offset-[3px]",
+					hasPopover &&
+						"cursor-pointer underline decoration-dashed underline-offset-[3px]",
 				)}
 				onClick={hasPopover ? () => setShowPopover((p) => !p) : undefined}
 			>
@@ -94,7 +101,8 @@ export default function PnlDisplay({
 				className={cn(
 					"text-xs opacity-70",
 					colorClass,
-					hasPopover && "cursor-pointer underline decoration-dashed underline-offset-[3px]",
+					hasPopover &&
+						"cursor-pointer underline decoration-dashed underline-offset-[3px]",
 				)}
 				onClick={hasPopover ? () => setShowPopover((p) => !p) : undefined}
 			>
@@ -111,8 +119,13 @@ export default function PnlDisplay({
 					>
 						{realizedOnly ? (
 							<>
-								<div className="pb-1.5 mb-0.5" style={{ borderBottom: "1px dashed var(--border)" }}>
-									<span className="text-xs font-semibold text-(--text-primary)">Realized PnL</span>
+								<div
+									className="pb-1.5 mb-0.5"
+									style={{ borderBottom: "1px dashed var(--border)" }}
+								>
+									<span className="text-xs font-semibold text-(--text-primary)">
+										Realized PnL
+									</span>
 								</div>
 								<div className="flex items-center justify-between py-1.5">
 									<span className="flex items-center gap-1  text-xs text-(--text-secondary) underline decoration-dashed underline-offset-[3px]">
@@ -142,7 +155,8 @@ export default function PnlDisplay({
 										<span className="relative group/tip">
 											<Info className="size-3 opacity-50 cursor-help" />
 											<span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 text-[10px] rounded bg-(--bg-primary) border border-(--border) text-(--text-primary) whitespace-nowrap opacity-0 pointer-events-none group-hover/tip:opacity-100 transition-opacity z-50">
-												Total fees paid including trading, platform, and borrow fees
+												Total fees paid including trading, platform, and borrow
+												fees
 											</span>
 										</span>
 									</span>
@@ -156,7 +170,9 @@ export default function PnlDisplay({
 									</span>
 								</div>
 								<p className="text-[10px] text-(--text-secondary) pt-2 leading-relaxed opacity-70">
-									Fee calculations may not include rebates. In exceptional circumstances, fees charged after a position is closed may not be reflected.
+									Fee calculations may not include rebates. In exceptional
+									circumstances, fees charged after a position is closed may not
+									be reflected.
 								</p>
 							</>
 						) : (
@@ -170,7 +186,8 @@ export default function PnlDisplay({
 										<span className="relative group/tip">
 											<Info className="size-3 opacity-50 cursor-help" />
 											<span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 text-[10px] rounded bg-(--bg-primary) border border-(--border) text-(--text-primary) whitespace-nowrap opacity-0 pointer-events-none group-hover/tip:opacity-100 transition-opacity z-50">
-												Profit or loss already recorded, including fees paid and any finalized gains or losses
+												Profit or loss already recorded, including fees paid and
+												any finalized gains or losses
 											</span>
 										</span>
 									</span>
@@ -189,7 +206,8 @@ export default function PnlDisplay({
 										<span className="relative group/tip">
 											<Info className="size-3 opacity-50 cursor-help" />
 											<span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 text-[10px] rounded bg-(--bg-primary) border border-(--border) text-(--text-primary) whitespace-nowrap opacity-0 pointer-events-none group-hover/tip:opacity-100 transition-opacity z-50">
-												Estimated profit or loss of your position based on the current market price and entry price
+												Estimated profit or loss of your position based on the
+												current market price and entry price
 											</span>
 										</span>
 									</span>
