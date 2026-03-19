@@ -144,4 +144,4 @@ jobs:
             fi
 
             echo "Restarting service..."
-            docker compose up -d herald-fe
+            docker compose up -d --pull always --force-recreate herald-fe
