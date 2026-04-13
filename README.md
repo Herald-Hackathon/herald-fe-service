@@ -143,3 +143,5 @@ ESLint + Prettier with: tab indentation, double quotes, semicolons, trailing com
 ```bash
 pnpm lint && pnpm format:check
 ```
+
+From VarMeta with love!
